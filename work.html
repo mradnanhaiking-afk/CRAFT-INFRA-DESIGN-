@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11110f">
+<title>Our Work | Craft Infra & Design</title>
+<meta name="description" content="Explore architecture, interiors, construction and design work by Craft Infra & Design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--bg:#11110f;
+--panel:#191916;
+--gold:#c9a96a;
+--gold-light:#ead7a9;
+--text:#f4f0e8;
+--muted:#aaa69c;
+--line:rgba(201,169,106,.24);
+--serif:"Playfair Display",Georgia,serif;
+--sans:"DM Sans",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+img{display:block;width:100%}
+.container{width:min(1160px,calc(100% - 44px));margin:auto}
+.topline{height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+header{position:sticky;top:0;z-index:50;background:rgba(17,17,15,.88);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;flex-direction:column;font-size:15px;line-height:1.2;font-weight:700;letter-spacing:.13em}
+.brand small{color:var(--gold);font-size:9px;letter-spacing:.24em;margin-top:7px}
+.gold{color:var(--gold-light)}
+.nav-links{display:flex;align-items:center;gap:25px;font-size:12px;color:#d2cec5}
+.nav-links a{transition:color .3s}
+.nav-links a:hover,.nav-links a.active{color:var(--gold-light)}
+.nav-cta{padding:11px 17px;border:1px solid var(--gold);color:var(--gold-light);font-size:11px;transition:.3s}
+.nav-cta:hover{background:var(--gold);color:#171612}
+.menu-toggle{display:none;background:transparent;color:var(--gold-light);border:1px solid var(--line);padding:9px 12px;cursor:pointer}
+
+/* HERO */
+.hero{position:relative;min-height:590px;display:flex;align-items:center;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 75% 45%,rgba(201,169,106,.15),transparent 38%),linear-gradient(115deg,#11110f,#1d1b16)}
+.hero:before{content:"PROJECTS";position:absolute;left:-3%;bottom:-90px;white-space:nowrap;font-size:clamp(120px,22vw,300px);font-weight:700;letter-spacing:-.09em;color:rgba(255,255,255,.025);animation:wordFloat 9s ease-in-out infinite alternate}
+.hero:after{content:"";position:absolute;top:-40%;left:-30%;width:35%;height:180%;background:linear-gradient(90deg,transparent,rgba(201,169,106,.08),transparent);transform:rotate(20deg);animation:lightSweep 9s ease-in-out infinite}
+.hero-content{position:relative;z-index:2;padding:95px 0}
+.eyebrow{display:flex;align-items:center;gap:12px;color:var(--gold);font-size:10px;letter-spacing:.28em;text-transform:uppercase}
+.eyebrow:before{content:"";width:35px;height:1px;background:var(--gold)}
+.hero h1{font:600 clamp(55px,8vw,100px)/1.02 var(--serif);letter-spacing:-.05em;margin:25px 0;max-width:850px}
+.hero h1 span{color:var(--gold-light);font-style:italic}
+.hero-copy{max-width:540px;color:var(--muted);font-size:14px;line-height:1.9}
+.hero-meta{display:flex;gap:35px;margin-top:42px;flex-wrap:wrap}
+.meta-item strong{display:block;color:var(--gold-light);font:500 24px var(--serif)}
+.meta-item span{font-size:9px;color:var(--muted);letter-spacing:.15em;text-transform:uppercase}
+
+/* INTRO */
+.intro{padding:100px 0 65px}
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:end}
+.intro h2{font:600 clamp(35px,5vw,58px)/1.15 var(--serif);margin:18px 0 0}
+.intro p{color:var(--muted);font-size:13px;line-height:1.9;margin:0}
+
+/* FILTERS */
+.gallery-section{padding:25px 0 110px}
+.filter-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:38px}
+.filter-btn{background:transparent;border:1px solid var(--line);color:var(--muted);padding:11px 18px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:.3s}
+.filter-btn:hover,.filter-btn.active{background:var(--gold);color:#171612;border-color:var(--gold)}
+.project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.project-card{position:relative;overflow:hidden;background:var(--panel);border:1px solid rgba(201,169,106,.12);transition:transform .5s,border-color .4s,opacity .4s}
+.project-card:hover{transform:translateY(-8px);border-color:rgba(201,169,106,.6)}
+.project-card.hide{display:none}
+.project-image{height:390px;position:relative;overflow:hidden;background:#24231f}
+.project-image img{height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1),filter .6s;filter:saturate(.8) brightness(.88)}
+.project-card:hover .project-image img{transform:scale(1.08);filter:saturate(1) brightness(1)}
+.project-image:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.55));pointer-events:none}
+.project-index{position:absolute;top:18px;left:18px;z-index:2;color:#fff;font-size:10px;letter-spacing:.14em;background:rgba(17,17,15,.75);padding:9px 12px;border:1px solid rgba(255,255,255,.2)}
+.project-arrow{position:absolute;right:18px;bottom:18px;z-index:2;width:42px;height:42px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.65);border-radius:50%;color:white;transition:.3s}
+.project-card:hover .project-arrow{background:var(--gold);border-color:var(--gold);color:#171612;transform:rotate(45deg)}
+.project-info{padding:24px 25px 27px;display:flex;justify-content:space-between;align-items:center;gap:15px}
+.project-info h3{font:500 25px var(--serif);margin:0 0 6px}
+.project-info p{font-size:10px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin:0}
+.project-type{color:var(--gold);font-size:9px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+
+/* FEATURE */
+.feature{padding:90px 0;background:#191916;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden}
+.feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}
+.feature-image{height:460px;overflow:hidden;position:relative}
+.feature-image img{height:100%;object-fit:cover;transition:transform 1s}
+.feature-image:hover img{transform:scale(1.05)}
+.feature-copy h2{font:600 clamp(37px,5vw,57px)/1.13 var(--serif);margin:18px 0}
+.feature-copy p{font-size:13px;color:var(--muted);line-height:1.9}
+.feature-link{display:inline-block;margin-top:22px;color:var(--gold-light);font-size:10px;letter-spacing:.15em;text-transform:uppercase;border-bottom:1px solid var(--gold);padding-bottom:8px}
+
+/* CTA */
+.cta{padding:90px 0;text-align:center;background:radial-gradient(ellipse at center,rgba(201,169,106,.12),transparent 60%)}
+.cta h2{font:600 clamp(38px,6vw,65px)/1.12 var(--serif);margin:18px 0}
+.cta p{color:var(--muted);font-size:13px}
+.cta-button{display:inline-flex;margin-top:22px;padding:15px 24px;background:var(--gold);color:#171612;font-size:10px;letter-spacing:.13em;text-transform:uppercase;transition:.3s}
+.cta-button:hover{background:var(--gold-light);transform:translateY(-4px)}
+
+/* FOOTER */
+footer{padding:43px 0 23px;background:#0d0d0c}
+.footer-top{display:flex;justify-content:space-between;gap:35px;padding-bottom:30px;border-bottom:1px solid var(--line)}
+.footer-brand p{color:var(--muted);font-size:12px;max-width:300px;margin-top:15px}
+.footer-links{display:flex;gap:18px;flex-wrap:wrap;align-content:start;font-size:11px;color:#c5c0b5}
+.footer-links a:hover{color:var(--gold-light)}
+.footer-bottom{display:flex;justify-content:space-between;gap:20px;padding-top:20px;color:#77746d;font-size:10px}
+.whatsapp{position:fixed;right:22px;bottom:22px;z-index:40;width:54px;height:54px;display:grid;place-items:center;border-radius:50%;background:#25d366;color:#fff;box-shadow:0 8px 28px #0006;transition:.3s}
+.whatsapp:hover{transform:translateY(-5px) scale(1.04)}
+.whatsapp svg{width:26px;height:26px;fill:currentColor}
+
+/* ANIMATIONS */
+.reveal{opacity:0;transform:translateY(35px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.hero .eyebrow,.hero h1,.hero-copy,.hero-meta{animation:heroIn 1s both}
+.hero h1{animation-delay:.15s}
+.hero-copy{animation-delay:.3s}
+.hero-meta{animation-delay:.45s}
+.project-card:nth-child(even){transition-delay:.08s}
+@keyframes heroIn{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes lightSweep{0%,15%{left:-40%;opacity:0}35%{opacity:1}70%,100%{left:120%;opacity:0}}
+@keyframes wordFloat{from{transform:translateX(0)}to{transform:translateX(35px)}}
+@media(prefers-reduced-motion:reduce){
+*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+.reveal{opacity:1;transform:none}
+}
+
+@media(max-width:900px){
+.nav-links{display:none;position:absolute;top:82px;left:0;right:0;padding:24px;background:#141411;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:18px}
+.nav-links.open{display:flex}
+.menu-toggle{display:block}
+.nav-cta{display:none}
+.intro-grid,.feature-grid{grid-template-columns:1fr;gap:25px}
+.project-image{height:330px}
+}
+@media(max-width:600px){
+.container{width:calc(100% - 32px)}
+.nav{min-height:72px}
+.nav-links{top:72px}
+.hero{min-height:520px}
+.hero-content{padding:75px 0}
+.hero-meta{gap:23px}
+.intro{padding:75px 0 40px}
+.gallery-section{padding-bottom:75px}
+.project-grid{grid-template-columns:1fr;gap:20px}
+.project-image{height:290px}
+.project-info{padding:20px}
+.project-info h3{font-size:22px}
+.feature{padding:70px 0}
+.feature-image{height:310px}
+.footer-top,.footer-bottom{flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+<div class="topline"></div>
+
+<header>
+<div class="container nav">
+<a class="brand" href="index.html">
+CRAFT INFRA <span class="gold">&amp; DESIGN</span>
+<small>TURNING VISIONS INTO REALITY</small>
+</a>
+<nav class="nav-links" id="navLinks">
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="services.html">Services</a>
+<a href="work.html" class="active">Our Work</a>
+<a href="process.html">Process</a>
+<a href="contact.html">Contact</a>
+</nav>
+<a class="nav-cta" href="contact.html">Start a Project ↗</a>
+<button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+</div>
+</header>
+
+<main>
+<section class="hero">
+<div class="container hero-content">
+<div class="eyebrow">Selected Work &amp; Portfolio</div>
+<h1>Spaces made<br>with <span>intention.</span></h1>
+<p class="hero-copy">Explore our design and project visuals — from architectural concepts and interiors to construction and finishing details. Every space starts with an idea.</p>
+<div class="hero-meta">
+<div class="meta-item"><strong>01</strong><span>Architecture</span></div>
+<div class="meta-item"><strong>02</strong><span>Interiors</span></div>
+<div class="meta-item"><strong>03</strong><span>Construction</span></div>
+</div>
+</div>
+</section>
+
+<section class="intro">
+<div class="container intro-grid">
+<div class="reveal">
+<div class="eyebrow">The Portfolio</div>
+<h2>A closer look at<br><span class="gold">what we create.</span></h2>
+</div>
+<p class="reveal">Good design is visible in the big picture and in the smallest details. Browse the work below and explore the different areas of our design and construction approach.</p>
+</div>
+</section>
+
+<section class="gallery-section">
+<div class="container">
+<div class="filter-bar reveal" role="group" aria-label="Filter projects">
+<button class="filter-btn active" data-filter="all">All Work</button>
+<button class="filter-btn" data-filter="architecture">Architecture</button>
+<button class="filter-btn" data-filter="interior">Interiors</button>
+<button class="filter-btn" data-filter="construction">Construction</button>
+<button class="filter-btn" data-filter="renovation">Renovation</button>
+</div>
+
+<div class="project-grid" id="projectGrid">
+
+<article class="project-card reveal" data-category="architecture">
+<div class="project-image">
+<img src="1794231761624.jpg" alt="Contemporary villa exterior architecture" loading="lazy">
+<span class="project-index">PROJECT / 01</span>
+<span class="project-arrow">↗</span>
+</div>
+<div class="project-info">
+<div><h3>Contemporary Residence</h3><p>Modern Exterior Concept</p></div>
+<span class="project-type">Architecture</span>
+</div>
+</article>
+
+<article class="project-card reveal" data-category="construction">
+<div class="project-image">
+<img src="file_00000000c7a88211903240506bc1a716.png" alt="Active construction site" loading="lazy">
+<span class="project-index">PROJECT / 02</span>
+<span class="project-arrow">↗</span>
+</div>
+<div class="project-info">
+<div><h3>On-Site Execution</h3><p>Construction &amp; Development</p></div>
+<span class="project-type">Construction</span>
+</div>
+</article>
+
+<article class="project-card reveal" data-category="architecture">
+<div class="project-image">
+<img src="IMG-20261110-WA0001.jpg" alt="Architectural floor plan drawing" loading="lazy">
+<span class="project-index">PROJECT / 03</span>
+<span class="project-arrow">↗</span>
+</div>
+<div class="project-info">
+<div><h3>Architectural Planning</h3><p>Space Planning &amp; Layout</p></div>
+<span class="project-type">Architecture</span>
+</div>
+</article>
+
+<article class="project-card reveal" data-category="interior">
+<div class="project-image">
+<img src="IMG-20261110-WA0002.jpg" alt="Interior living room design" loading="lazy">
+<span class="project-index">PROJECT / 04</span>
+<span class="project-arrow">↗</span>
+</div>
+<div class="project-info">
+<div><h3>Living Space</h3><p>Interior Design</p></div>
+<span class="project-type">Interiors</span>
+</div>
+</article>
+
+<article class="project-card reveal" data-category="renovation">
+<div class="project-image">
+<img src="IMG-20261110-WA0000.jpg" alt="Renovation before and after" loading="lazy">
+<span class="project-index">PROJECT / 05</span>
+<span class="project-arrow">↗</span>
+</div>
+<div class="project-info">
+<div><h3>Space Transformation</h3><p>Renovation &amp; Remodeling</p></div>
+<span class="project-type">Renovation</span>
+</div>
+</article>
+
+<article class="project-card reveal" data-category="architecture">
+<div class="project-image">
+<img src="IMG-20261109-WA0004.jpg" alt="Three dimensional house elevation design" loading="lazy">
+<span class="project-index">PROJECT / 06</span>
+<span class="project-arrow">↗</span>
+</div>
+<div class="project-info">
+<div><h3>3D House Elevation</h3><p>Exterior Visualization</p></div>
+<span class="project-type">Architecture</span>
+</div>
+</article>
+
+<article class="project-card reveal" data-category="interior">
+<div class="project-image">
+<img src="WhatsApp Image 2026-11-09 at 4.53.11 PM (1).jpeg" alt="Modern staircase and glass railing detail" loading="lazy">
+<span class="project-index">PROJECT / 07</span>
+<span class="project-arrow">↗</span>
+</div>
+<div class="project-info">
+<div><h3>Architectural Details</h3><p>Staircase &amp; Railing Design</p></div>
+<span class="project-type">Interiors</span>
+</div>
+</article>
+
+</div>
+</div>
+</section>
+
+<section class="feature">
+<div class="container feature-grid">
+<div class="feature-image reveal">
+<img src="IMG-20261109-WA0004.jpg" alt="Detailed 3D architectural house elevation" loading="lazy">
+</div>
+<div class="feature-copy reveal">
+<div class="eyebrow">Beyond the Drawing</div>
+<h2>Design is where the vision <span class="gold">takes shape.</span></h2>
+<p>From the first layout to the final visual details, every stage contributes to a more complete picture. Our focus is on bringing design thinking and practical execution together.</p>
+<a href="services.html" class="feature-link">Explore Our Services ↗</a>
+</div>
+</div>
+</section>
+
+<section class="cta">
+<div class="container reveal">
+<div class="eyebrow" style="justify-content:center">Your Project Starts Here</div>
+<h2>Let's create something<br><span class="gold">remarkable.</span></h2>
+<p>Have a vision? Let's discuss how to bring it to life.</p>
+<a class="cta-button" href="contact.html">Discuss Your Project ↗</a>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="container">
+<div class="footer-top">
+<div class="footer-brand">
+<a class="brand" href="index.html">CRAFT INFRA <span class="gold">&amp; DESIGN</span><small>TURNING VISIONS INTO REALITY</small></a>
+<p>Thoughtful spaces. Considered design. Craftsmanship in every detail.</p>
+</div>
+<div class="footer-links">
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="services.html">Services</a>
+<a href="work.html">Our Work</a>
+<a href="process.html">Process</a>
+<a href="contact.html">Contact</a>
+<a href="https://www.instagram.com/craftinfra.ranchi?vrfl=eDRmZzF1d2h2cXBu" target="_blank" rel="noopener">Instagram ↗</a>
+</div>
+</div>
+<div class="footer-bottom">
+<span>© <span id="year"></span> Craft Infra &amp; Design. All rights reserved.</span>
+<span>Designed with intention.</span>
+</div>
+</div>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/918521579125" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+<svg viewBox="0 0 32 32" aria-hidden="true">
+<path d="M16.02 3.2A12.7 12.7 0 0 0 5.1 22.38L3.3 28.8l6.57-1.72A12.7 12.7 0 1 0 16.02 3.2Zm0 23.1c-2.02 0-4-.54-5.73-1.56l-.41-.24-3.9 1.02 1.04-3.8-.27-.43a10.34 10.34 0 1 1 9.27 5.01Zm5.68-7.75c-.31-.16-1.83-.9-2.11-1-.28-.1-.49-.16-.7.16-.2.31-.8 1-.98 1.2-.18.2-.36.23-.67.08-.31-.16-1.3-.48-2.48-1.52-.92-.82-1.54-1.83-1.72-2.14-.18-.31-.02-.48.14-.64.14-.14.31-.36.46-.54.16-.18.21-.31.31-.52.1-.2.05-.39-.03-.54-.08-.16-.7-1.69-.96-2.31-.25-.6-.51-.52-.7-.53h-.6c-.2 0-.54.08-.82.39-.28.31-1.07 1.05-1.07 2.57s1.1 2.98 1.25 3.18c.16.2 2.17 3.31 5.26 4.64.73.31 1.3.5 1.75.64.74.23 1.41.2 1.94.12.59-.09 1.83-.75 2.09-1.48.26-.73.26-1.36.18-1.49-.08-.13-.28-.2-.59-.36Z"/>
+</svg>
+</a>
+
+<script>
+const menuToggle=document.getElementById("menuToggle");
+const navLinks=document.getElementById("navLinks");
+
+menuToggle.addEventListener("click",()=>{
+const open=navLinks.classList.toggle("open");
+menuToggle.setAttribute("aria-expanded",String(open));
+menuToggle.textContent=open?"✕":"☰";
+});
+
+navLinks.querySelectorAll("a").forEach(link=>{
+link.addEventListener("click",()=>{
+navLinks.classList.remove("open");
+menuToggle.setAttribute("aria-expanded","false");
+menuToggle.textContent="☰";
+});
+});
+
+document.getElementById("year").textContent=new Date().getFullYear();
+
+/* SCROLL REVEAL */
+const revealObserver=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("visible");
+revealObserver.unobserve(entry.target);
+}
+});
+},{threshold:.12});
+
+document.querySelectorAll(".reveal").forEach(el=>revealObserver.observe(el));
+
+/* CATEGORY FILTER */
+const filterButtons=document.querySelectorAll(".filter-btn");
+const projectCards=document.querySelectorAll(".project-card");
+
+filterButtons.forEach(button=>{
+button.addEventListener("click",()=>{
+filterButtons.forEach(item=>item.classList.remove("active"));
+button.classList.add("active");
+
+const filter=button.dataset.filter;
+
+projectCards.forEach(card=>{
+const matches=filter==="all"||card.dataset.category===filter;
+card.classList.toggle("hide",!matches);
+if(matches){
+card.classList.remove("visible");
+requestAnimationFrame(()=>card.classList.add("visible"));
+}
+});
+});
+});
+
+/* FALLBACK FOR OLDER BROWSERS */
+if(!("IntersectionObserver" in window)){
+document.querySelectorAll(".reveal").forEach(el=>el.classList.add("visible"));
+}
+</script>
+</body>
+</html>
