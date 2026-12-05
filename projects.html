@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#11110f">
+<title>Project Inspirations | CRAFT INFRA & DESIGN</title>
+<meta name="description" content="Explore architectural design inspirations, luxury homes, interiors, commercial spaces and construction ideas by CRAFT INFRA & DESIGN.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --bg:#11110f;
+ --panel:#191916;
+ --panel2:#201f1a;
+ --gold:#c8a66a;
+ --gold2:#e7ce9e;
+ --white:#f4f0e8;
+ --muted:#a49e91;
+ --line:rgba(200,166,106,.2);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ background:var(--bg);
+ color:var(--white);
+ font-family:'DM Sans',sans-serif;
+ overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+::selection{background:var(--gold);color:#111}
+.container{width:min(1200px,90%);margin:auto}
+
+/* LOADER */
+.loader{
+ position:fixed;inset:0;background:#0c0c0b;z-index:9999;
+ display:grid;place-items:center;
+ animation:loaderOut 1s ease 1.2s forwards;
+ pointer-events:none;
+}
+.loader-inner{text-align:center}
+.loader-logo{
+ font-family:'Playfair Display',serif;
+ color:var(--gold2);font-size:clamp(24px,5vw,42px);
+ letter-spacing:7px;
+ animation:loaderPulse 1s infinite alternate;
+}
+.loader-line{width:160px;height:2px;background:#333;margin:20px auto;overflow:hidden}
+.loader-line:after{content:"";display:block;height:100%;width:40%;background:var(--gold);animation:load 1s infinite}
+@keyframes load{from{transform:translateX(-100%)}to{transform:translateX(300%)}}
+@keyframes loaderPulse{to{opacity:.45}}
+@keyframes loaderOut{to{opacity:0;visibility:hidden}}
+
+/* NAVIGATION */
+header{
+ position:fixed;top:0;left:0;width:100%;z-index:1000;
+ background:rgba(15,15,13,.88);
+ backdrop-filter:blur(18px);
+ border-bottom:1px solid rgba(255,255,255,.07);
+}
+.nav{
+ min-height:82px;display:flex;align-items:center;
+ justify-content:space-between;gap:25px;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{
+ width:43px;height:43px;border:1px solid var(--gold);
+ display:grid;place-items:center;color:var(--gold);
+ font-family:'Playfair Display',serif;font-size:20px;
+ transform:rotate(45deg);
+}
+.brand-mark span{transform:rotate(-45deg)}
+.brand-name{font-size:13px;font-weight:700;letter-spacing:2px}
+.brand-name small{display:block;font-size:9px;color:var(--gold);letter-spacing:3px;margin-top:4px}
+.nav-links{display:flex;align-items:center;gap:27px}
+.nav-links a{font-size:12px;color:#c9c4b9;transition:.3s}
+.nav-links a:hover,.nav-links a.active{color:var(--gold2)}
+.nav-cta{
+ padding:12px 18px;border:1px solid var(--gold);
+ color:var(--gold2);font-size:11px;letter-spacing:1px;
+ transition:.3s;
+}
+.nav-cta:hover{background:var(--gold);color:#111}
+.menu-btn{display:none;background:none;border:0;color:white;font-size:27px;cursor:pointer}
+
+/* HERO */
+.hero{
+ min-height:690px;padding:170px 0 100px;
+ position:relative;display:flex;align-items:center;overflow:hidden;
+ background:
+ linear-gradient(90deg,rgba(12,12,11,.98),rgba(12,12,11,.75) 52%,rgba(12,12,11,.35)),
+ url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2000&q=85') center/cover;
+}
+.hero:before{
+ content:"PROJECTS";position:absolute;right:-4%;bottom:-50px;
+ font-size:clamp(100px,19vw,260px);font-weight:700;
+ color:rgba(255,255,255,.035);white-space:nowrap;
+ letter-spacing:-12px;pointer-events:none;
+ animation:wordMove 16s ease-in-out infinite alternate;
+}
+@keyframes wordMove{to{transform:translateX(-7%)}}
+.hero:after{
+ content:"";position:absolute;top:0;left:-30%;height:100%;width:20%;
+ background:linear-gradient(90deg,transparent,rgba(200,166,106,.07),transparent);
+ transform:skewX(-20deg);animation:lightSweep 8s infinite;
+}
+@keyframes lightSweep{0%,55%{left:-40%}100%{left:130%}}
+.hero-content{position:relative;z-index:2;max-width:760px}
+.eyebrow{
+ color:var(--gold);font-size:11px;letter-spacing:4px;
+ text-transform:uppercase;margin-bottom:24px;
+ display:flex;align-items:center;gap:12px;
+}
+.eyebrow:before{content:"";width:38px;height:1px;background:var(--gold)}
+.hero h1{
+ font-family:'Playfair Display',serif;
+ font-size:clamp(52px,8vw,100px);
+ font-weight:500;line-height:1.04;letter-spacing:-2px;
+}
+.hero h1 span{color:var(--gold2);font-style:italic}
+.hero p{max-width:560px;color:#c0baae;line-height:1.9;margin:28px 0 34px;font-size:14px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.btn{
+ display:inline-flex;align-items:center;justify-content:center;
+ padding:15px 23px;font-size:11px;letter-spacing:1.4px;
+ text-transform:uppercase;transition:.35s;
+}
+.btn-gold{background:var(--gold);color:#14130f}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-4px);box-shadow:0 12px 30px #c8a66a30}
+.btn-outline{border:1px solid #82704e;color:var(--gold2)}
+.btn-outline:hover{background:#c8a66a18;transform:translateY(-4px)}
+
+/* INTRO */
+.intro{padding:100px 0 55px}
+.section-top{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:45px}
+.kicker{font-size:10px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:15px}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(34px,5vw,57px);font-weight:500;line-height:1.15}
+.section-title span{color:var(--gold2);font-style:italic}
+.section-copy{max-width:430px;color:var(--muted);font-size:13px;line-height:1.9}
+
+/* FILTERS */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:35px}
+.filter{
+ border:1px solid var(--line);background:transparent;color:#bdb6a9;
+ padding:11px 17px;font-size:10px;letter-spacing:1px;
+ text-transform:uppercase;cursor:pointer;transition:.3s;
+}
+.filter:hover,.filter.active{background:var(--gold);color:#14130f;border-color:var(--gold)}
+
+/* PROJECT GRID */
+.projects-grid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:28px;
+}
+.project-card{
+ background:var(--panel);border:1px solid rgba(255,255,255,.07);
+ overflow:hidden;transition:transform .5s,border-color .4s;
+}
+.project-card:hover{transform:translateY(-8px);border-color:#c8a66a70}
+.project-image{height:330px;position:relative;overflow:hidden;background:#24231e}
+.project-image img{
+ width:100%;height:100%;object-fit:cover;
+ transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .6s;
+ filter:brightness(.83);
+}
+.project-card:hover .project-image img{transform:scale(1.07);filter:brightness(1)}
+.image-label{
+ position:absolute;top:17px;left:17px;
+ background:rgba(12,12,11,.83);border:1px solid #c8a66a80;
+ color:var(--gold2);padding:9px 12px;
+ font-size:9px;letter-spacing:1.3px;text-transform:uppercase;
+ backdrop-filter:blur(10px);
+}
+.image-number{
+ position:absolute;right:18px;bottom:12px;
+ font-family:'Playfair Display',serif;
+ font-size:55px;color:rgba(255,255,255,.55);
+}
+.project-info{padding:27px}
+.project-category{font-size:9px;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+.project-info h3{font-family:'Playfair Display',serif;font-size:28px;font-weight:500;margin-bottom:13px}
+.project-info>p{font-size:12px;color:var(--muted);line-height:1.85;margin-bottom:21px}
+.details{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:12px;padding:18px 0;border-top:1px solid var(--line);
+ border-bottom:1px solid var(--line);margin-bottom:20px;
+}
+.detail strong{display:block;font-size:10px;color:var(--gold2);font-weight:500;margin-bottom:6px}
+.detail span{font-size:11px;color:#aaa397;line-height:1.5}
+.project-link{
+ display:inline-flex;align-items:center;gap:12px;
+ color:var(--gold2);font-size:10px;letter-spacing:1.5px;
+ text-transform:uppercase;transition:.3s;
+}
+.project-link span{font-size:18px;transition:.3s}
+.project-link:hover{color:white}
+.project-link:hover span{transform:translateX(7px)}
+
+/* NOTE */
+.note{
+ margin-top:30px;padding:18px 20px;
+ background:#c8a66a0c;border-left:2px solid var(--gold);
+ color:#aaa397;font-size:11px;line-height:1.8;
+}
+
+/* DESIGN JOURNEY */
+.journey{padding:110px 0;background:#171713;margin-top:100px}
+.journey-grid{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}
+.journey-image{height:510px;position:relative}
+.journey-image img{width:100%;height:100%;object-fit:cover}
+.journey-image:after{content:"";position:absolute;inset:18px -18px -18px 18px;border:1px solid var(--gold);z-index:0;pointer-events:none}
+.journey-image img{position:relative;z-index:1}
+.journey-copy p{font-size:13px;color:var(--muted);line-height:2;margin:23px 0}
+.journey-points{display:grid;gap:18px;margin:30px 0}
+.journey-point{display:flex;gap:15px;align-items:flex-start}
+.point-num{font-family:'Playfair Display',serif;color:var(--gold);font-size:22px}
+.journey-point strong{display:block;font-size:12px;font-weight:600;margin-bottom:5px}
+.journey-point small{font-size:11px;color:var(--muted);line-height:1.7}
+
+/* CTA */
+.cta{padding:110px 0;text-align:center;position:relative;overflow:hidden}
+.cta:before{
+ content:"CRAFT";position:absolute;left:50%;top:50%;
+ transform:translate(-50%,-50%);font-size:clamp(100px,20vw,260px);
+ font-weight:700;color:rgba(255,255,255,.025);white-space:nowrap;
+}
+.cta-inner{position:relative;z-index:1}
+.cta h2{font-family:'Playfair Display',serif;font-size:clamp(37px,6vw,65px);font-weight:500}
+.cta h2 span{color:var(--gold2);font-style:italic}
+.cta p{color:var(--muted);font-size:13px;line-height:1.8;max-width:520px;margin:20px auto 30px}
+
+/* FOOTER */
+footer{background:#0b0b0a;border-top:1px solid var(--line);padding:55px 0 25px}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-bottom:40px}
+.footer-brand p{max-width:320px;color:var(--muted);font-size:12px;line-height:1.9;margin-top:20px}
+.footer-col h4{font-size:11px;letter-spacing:2px;color:var(--gold);margin-bottom:20px}
+.footer-col a,.footer-col p{display:block;color:#aaa397;font-size:11px;margin:12px 0;line-height:1.7;transition:.3s}
+.footer-col a:hover{color:var(--gold2)}
+.copyright{border-top:1px solid #ffffff12;padding-top:20px;color:#777166;font-size:10px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+
+/* WHATSAPP */
+.whatsapp{
+ position:fixed;right:24px;bottom:24px;z-index:900;
+ width:56px;height:56px;border-radius:50%;
+ display:grid;place-items:center;background:#1da96b;color:white;
+ font-size:25px;box-shadow:0 0 0 0 #1da96b70;
+ animation:whPulse 2.5s infinite;
+ transition:.3s;
+}
+.whatsapp:hover{transform:scale(1.1)}
+@keyframes whPulse{70%{box-shadow:0 0 0 14px transparent}100%{box-shadow:0 0 0 0 transparent}}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(35px);transition:opacity .8s ease,transform .8s ease}
+.reveal.show{opacity:1;transform:translateY(0)}
+.project-card.hide{display:none}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+ .nav-links{
+  display:none;position:absolute;top:82px;left:0;width:100%;
+  background:#11110f;padding:25px 5%;border-bottom:1px solid var(--line);
+  flex-direction:column;align-items:flex-start;gap:20px;
+ }
+ .nav-links.open{display:flex}
+ .menu-btn{display:block}
+ .nav-cta{display:none}
+ .journey-grid{grid-template-columns:1fr;gap:45px}
+ .journey-image{height:400px;max-width:650px}
+}
+@media(max-width:650px){
+ .nav{min-height:72px}
+ .brand-name{font-size:11px}
+ .brand-mark{width:37px;height:37px}
+ .nav-links{top:72px}
+ .hero{min-height:650px;padding:145px 0 85px}
+ .hero h1{font-size:53px}
+ .hero p{font-size:12px}
+ .section-top{display:block}
+ .section-copy{margin-top:20px}
+ .projects-grid{grid-template-columns:1fr;gap:20px}
+ .project-image{height:260px}
+ .project-info{padding:22px}
+ .project-info h3{font-size:25px}
+ .journey{padding:80px 0;margin-top:70px}
+ .journey-image{height:310px}
+ .cta{padding:85px 0}
+ .footer-grid{grid-template-columns:1fr;gap:30px}
+ .copyright{display:block;line-height:2}
+ .whatsapp{width:51px;height:51px;right:16px;bottom:16px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+ .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+
+<body>
+
+<div class="loader">
+ <div class="loader-inner">
+  <div class="loader-logo">CRAFT</div>
+  <div class="loader-line"></div>
+ </div>
+</div>
+
+<header>
+ <div class="container nav">
+  <a class="brand" href="index.html">
+   <div class="brand-mark"><span>C</span></div>
+   <div class="brand-name">CRAFT INFRA & DESIGN<small>TURNING VISIONS INTO REALITY</small></div>
+  </a>
+
+  <nav class="nav-links" id="navLinks">
+   <a href="index.html">Home</a>
+   <a href="about.html">About</a>
+   <a href="services.html">Services</a>
+   <a href="work.html">Our Work</a>
+   <a href="projects.html" class="active">Projects</a>
+   <a href="process.html">Process</a>
+   <a href="contact.html">Contact</a>
+  </nav>
+
+  <a class="nav-cta" href="contact.html">START A PROJECT ↗</a>
+  <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+ </div>
+</header>
+
+<main>
+
+<section class="hero">
+ <div class="container">
+  <div class="hero-content">
+   <div class="eyebrow">DESIGN INSPIRATION / PROJECT IDEAS</div>
+   <h1>Explore Ideas.<br>Imagine <span>Your Space.</span></h1>
+   <p>
+    Every great project starts with an idea. Explore architectural styles,
+    modern homes, interiors and commercial spaces to discover the possibilities
+    for your next project.
+   </p>
+   <div class="hero-actions">
+    <a href="#inspirations" class="btn btn-gold">EXPLORE DESIGNS ↗</a>
+    <a href="contact.html" class="btn btn-outline">DISCUSS YOUR PROJECT</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="intro" id="inspirations">
+ <div class="container">
+  <div class="section-top reveal">
+   <div>
+    <div class="kicker">FIND YOUR DESIGN DIRECTION</div>
+    <h2 class="section-title">Ideas That Inspire.<br><span>Spaces That Matter.</span></h2>
+   </div>
+   <p class="section-copy">
+    Browse different design directions and understand the elements that can
+    shape your future home, workspace or commercial property.
+   </p>
+  </div>
+
+  <div class="filters reveal">
+   <button class="filter active" data-filter="all">All Ideas</button>
+   <button class="filter" data-filter="residential">Residential</button>
+   <button class="filter" data-filter="villa">Luxury Villas</button>
+   <button class="filter" data-filter="interior">Interiors</button>
+   <button class="filter" data-filter="commercial">Commercial</button>
+   <button class="filter" data-filter="renovation">Renovation</button>
+  </div>
+
+  <div class="projects-grid">
+
+   <article class="project-card reveal" data-category="residential">
+    <div class="project-image">
+     <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85" alt="Modern contemporary house exterior" loading="lazy">
+     <span class="image-label">Design Inspiration</span>
+     <span class="image-number">01</span>
+    </div>
+    <div class="project-info">
+     <div class="project-category">01 / RESIDENTIAL ARCHITECTURE</div>
+     <h3>Modern Contemporary Home</h3>
+     <p>A clean, modern home concept with geometric forms, balanced proportions and a combination of natural textures.</p>
+     <div class="details">
+      <div class="detail"><strong>DESIGN STYLE</strong><span>Contemporary / Minimal</span></div>
+      <div class="detail"><strong>KEY ELEMENTS</strong><span>Open spaces, clean facade</span></div>
+      <div class="detail"><strong>EXTERIOR</strong><span>Glass, stone, textured walls</span></div>
+      <div class="detail"><strong>IDEAL FOR</strong><span>Independent family homes</span></div>
+     </div>
+     <a class="project-link" href="contact.html">DISCUSS THIS STYLE <span>↗</span></a>
+    </div>
+   </article>
+
+   <article class="project-card reveal" data-category="villa">
+    <div class="project-image">
+     <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85" alt="Luxury villa architectural inspiration" loading="lazy">
+     <span class="image-label">Design Inspiration</span>
+     <span class="image-number">02</span>
+    </div>
+    <div class="project-info">
+     <div class="project-category">02 / LUXURY RESIDENCE</div>
+     <h3>Contemporary Luxury Villa</h3>
+     <p>A sophisticated villa direction featuring layered elevations, large windows, outdoor living and elegant lighting.</p>
+     <div class="details">
+      <div class="detail"><strong>DESIGN STYLE</strong><span>Modern Luxury</span></div>
+      <div class="detail"><strong>KEY ELEMENTS</strong><span>Double-height spaces</span></div>
+      <div class="detail"><strong>EXTERIOR</strong><span>Premium stone and glass</span></div>
+      <div class="detail"><strong>IDEAL FOR</strong><span>Large residential plots</span></div>
+     </div>
+     <a class="project-link" href="contact.html">DISCUSS THIS STYLE <span>↗</span></a>
+    </div>
+   </article>
+
+   <article class="project-card reveal" data-category="interior">
+    <div class="project-image">
+     <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85" alt="Modern luxury living room interior" loading="lazy">
+     <span class="image-label">Design Inspiration</span>
+     <span class="image-number">03</span>
+    </div>
+    <div class="project-info">
+     <div class="project-category">03 / INTERIOR DESIGN</div>
+     <h3>Elegant Living Interiors</h3>
+     <p>A warm interior concept with thoughtful furniture placement, layered lighting and a refined combination of finishes.</p>
+     <div class="details">
+      <div class="detail"><strong>DESIGN STYLE</strong><span>Modern / Elegant</span></div>
+      <div class="detail"><strong>KEY ELEMENTS</strong><span>Custom furniture, lighting</span></div>
+      <div class="detail"><strong>FINISHES</strong><span>Wood, stone, soft textures</span></div>
+      <div class="detail"><strong>IDEAL FOR</strong><span>Living rooms and apartments</span></div>
+     </div>
+     <a class="project-link" href="contact.html">DISCUSS THIS STYLE <span>↗</span></a>
+    </div>
+   </article>
+
+   <article class="project-card reveal" data-category="commercial">
+    <div class="project-image">
+     <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85" alt="Modern commercial office interior" loading="lazy">
+     <span class="image-label">Design Inspiration</span>
+     <span class="image-number">04</span>
+    </div>
+    <div class="project-info">
+     <div class="project-category">04 / COMMERCIAL SPACE</div>
+     <h3>Modern Office Environment</h3>
+     <p>A professional workspace concept designed around functionality, circulation, natural light and a consistent visual identity.</p>
+     <div class="details">
+      <div class="detail"><strong>DESIGN STYLE</strong><span>Contemporary Corporate</span></div>
+      <div class="detail"><strong>KEY ELEMENTS</strong><span>Work zones, meeting areas</span></div>
+      <div class="detail"><strong>FINISHES</strong><span>Glass, wood, neutral tones</span></div>
+      <div class="detail"><strong>IDEAL FOR</strong><span>Offices and studios</span></div>
+     </div>
+     <a class="project-link" href="contact.html">DISCUSS THIS STYLE <span>↗</span></a>
+    </div>
+   </article>
+
+   <article class="project-card reveal" data-category="residential">
+    <div class="project-image">
+     <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=85" alt="Modern duplex home design" loading="lazy">
+     <span class="image-label">Design Inspiration</span>
+     <span class="image-number">05</span>
+    </div>
+    <div class="project-info">
+     <div class="project-category">05 / DUPLEX DESIGN</div>
+     <h3>Modern Duplex Residence</h3>
+     <p>A practical multi-level home concept combining privacy, comfortable family spaces and a distinctive street-facing elevation.</p>
+     <div class="details">
+      <div class="detail"><strong>DESIGN STYLE</strong><span>Modern Duplex</span></div>
+      <div class="detail"><strong>KEY ELEMENTS</strong><span>Terrace, balcony, staircase</span></div>
+      <div class="detail"><strong>EXTERIOR</strong><span>Geometric facade details</span></div>
+      <div class="detail"><strong>IDEAL FOR</strong><span>Urban residential plots</span></div>
+     </div>
+     <a class="project-link" href="contact.html">DISCUSS THIS STYLE <span>↗</span></a>
+    </div>
+   </article>
+
+   <article class="project-card reveal" data-category="renovation">
+    <div class="project-image">
+     <img src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1200&q=85" alt="Refined renovated home interior" loading="lazy">
+     <span class="image-label">Design Inspiration</span>
+     <span class="image-number">06</span>
+    </div>
+    <div class="project-info">
+     <div class="project-category">06 / RENOVATION CONCEPT</div>
+     <h3>Refined Space Transformation</h3>
+     <p>A renovation direction focused on refreshing existing spaces through better planning, updated finishes and improved functionality.</p>
+     <div class="details">
+      <div class="detail"><strong>DESIGN STYLE</strong><span>Contemporary Refresh</span></div>
+      <div class="detail"><strong>KEY ELEMENTS</strong><span>Space optimisation</span></div>
+      <div class="detail"><strong>FINISHES</strong><span>Updated surfaces and lighting</span></div>
+      <div class="detail"><strong>IDEAL FOR</strong><span>Existing homes and interiors</span></div>
+     </div>
+     <a class="project-link" href="contact.html">DISCUSS THIS STYLE <span>↗</span></a>
+    </div>
+   </article>
+
+  </div>
+
+  <div class="note reveal">
+   <strong style="color:var(--gold2)">IMAGE & PROJECT DISCLAIMER:</strong>
+   The photographs on this page are visual references for design inspiration.
+   They are not represented as completed projects of CRAFT INFRA & DESIGN.
+   Final design, materials, layout and estimated cost depend on the actual site,
+   requirements, approvals and project scope.
+  </div>
+ </div>
+</section>
+
+<section class="journey">
+ <div class="container journey-grid">
+  <div class="journey-image reveal">
+   <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85" alt="Architectural design concept" loading="lazy">
+  </div>
+  <div class="journey-copy reveal">
+   <div class="kicker">FROM IDEA TO EXECUTION</div>
+   <h2 class="section-title">Your Vision.<br><span>Our Design Approach.</span></h2>
+   <p>
+    Found a style you like? Use it as a starting point. Our team can discuss
+    your requirements and help shape a design direction around your site,
+    preferences and project scope.
+   </p>
+   <div class="journey-points">
+    <div class="journey-point">
+     <div class="point-num">01</div>
+     <div><strong>Share Your Inspiration</strong><small>Tell us which design, layout or architectural style interests you.</small></div>
+    </div>
+    <div class="journey-point">
+     <div class="point-num">02</div>
+     <div><strong>Discuss Your Requirements</strong><small>Talk about your site, space, needs and preferred project direction.</small></div>
+    </div>
+    <div class="journey-point">
+     <div class="point-num">03</div>
+     <div><strong>Plan Your Project</strong><small>Explore suitable design and execution possibilities for your project.</small></div>
+    </div>
+   </div>
+   <a href="process.html" class="btn btn-outline">EXPLORE OUR PROCESS ↗</a>
+  </div>
+ </div>
+</section>
+
+<section class="cta">
+ <div class="container cta-inner reveal">
+  <div class="kicker">LET'S CREATE SOMETHING MEANINGFUL</div>
+  <h2>Have a Project <span>in Mind?</span></h2>
+  <p>
+   Tell us what you want to build. Share your requirements and let's discuss
+   the right design direction for your space.
+  </p>
+  <a href="contact.html" class="btn btn-gold">START YOUR PROJECT ↗</a>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <div class="container">
+  <div class="footer-grid">
+   <div class="footer-brand">
+    <a class="brand" href="index.html">
+     <div class="brand-mark"><span>C</span></div>
+     <div class="brand-name">CRAFT INFRA & DESIGN<small>TURNING VISIONS INTO REALITY</small></div>
+    </a>
+    <p>Thoughtful architecture, design and construction solutions shaped around your vision and project requirements.</p>
+   </div>
+   <div class="footer-col">
+    <h4>QUICK LINKS</h4>
+    <a href="index.html">Home</a>
+    <a href="about.html">About Us</a>
+    <a href="services.html">Our Services</a>
+    <a href="work.html">Our Work</a>
+    <a href="projects.html">Project Inspirations</a>
+    <a href="process.html">Our Process</a>
+   </div>
+   <div class="footer-col">
+    <h4>GET IN TOUCH</h4>
+    <p>Er. Saif Ali</p>
+    <a href="mailto:craftinfradesign.rmc@gmail.com">craftinfradesign.rmc@gmail.com</a>
+    <a href="tel:+918521579125">+91 85215 79125</a>
+    <a href="https://www.instagram.com/craftinfra.ranchi/" target="_blank" rel="noopener">Instagram ↗</a>
+   </div>
+  </div>
+  <div class="copyright">
+   <span>© 2026 CRAFT INFRA & DESIGN. ALL RIGHTS RESERVED.</span>
+   <span>DESIGNED WITH PURPOSE.</span>
+  </div>
+ </div>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/918521579125?text=Hello%20CRAFT%20INFRA%20%26%20DESIGN%2C%20I%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">◉</a>
+
+<script>
+/* MOBILE MENU */
+const menuBtn=document.getElementById('menuBtn');
+const navLinks=document.getElementById('navLinks');
+
+menuBtn.addEventListener('click',()=>{
+ navLinks.classList.toggle('open');
+ menuBtn.textContent=navLinks.classList.contains('open')?'×':'☰';
+});
+
+navLinks.querySelectorAll('a').forEach(link=>{
+ link.addEventListener('click',()=>{
+  navLinks.classList.remove('open');
+  menuBtn.textContent='☰';
+ });
+});
+
+/* PROJECT FILTERS */
+const filterButtons=document.querySelectorAll('.filter');
+const projectCards=document.querySelectorAll('.project-card');
+
+filterButtons.forEach(button=>{
+ button.addEventListener('click',()=>{
+  filterButtons.forEach(btn=>btn.classList.remove('active'));
+  button.classList.add('active');
+
+  const selected=button.dataset.filter;
+
+  projectCards.forEach(card=>{
+   const match=selected==='all'||card.dataset.category===selected;
+   card.classList.toggle('hide',!match);
+  });
+ });
+});
+
+/* SCROLL REVEAL */
+const revealObserver=new IntersectionObserver((entries)=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add('show');
+   revealObserver.unobserve(entry.target);
+  }
+ });
+},{threshold:.12});
+
+document.querySelectorAll('.reveal').forEach(element=>{
+ revealObserver.observe(element);
+});
+
+/* STAGGERED PROJECT REVEAL */
+document.querySelectorAll('.project-card').forEach((card,index)=>{
+ card.style.transitionDelay=(index%2)*100+'ms';
+});
+</script>
+
+</body>
+</html>
