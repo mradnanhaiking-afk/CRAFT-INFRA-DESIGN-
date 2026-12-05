@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#11110f">
+<title>Contact Us | Craft Infra & Design</title>
+<meta name="description" content="Contact Craft Infra & Design to discuss your architecture, interior design or construction project.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--bg:#11110f;
+--panel:#191916;
+--gold:#c9a96a;
+--gold-light:#e7d2a2;
+--text:#f4f0e8;
+--muted:#aaa69c;
+--line:rgba(201,169,106,.24);
+--serif:"Playfair Display",Georgia,serif;
+--sans:"DM Sans",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+.container{width:min(1160px,calc(100% - 44px));margin:auto}
+.topline{height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+header{position:sticky;top:0;z-index:20;background:rgba(17,17,15,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.brand{display:flex;flex-direction:column;line-height:1.2;font-size:15px;font-weight:700;letter-spacing:.13em}
+.brand small{color:var(--gold);font-size:9px;letter-spacing:.24em;margin-top:7px}
+.gold{color:var(--gold-light)}
+.nav-links{display:flex;align-items:center;gap:26px;font-size:12px;color:#d2cec5}
+.nav-links a:hover,.nav-links a.active{color:var(--gold-light)}
+.nav-cta{border:1px solid var(--gold);padding:11px 17px;color:var(--gold-light);font-size:11px}
+.nav-cta:hover{background:var(--gold);color:#171612}
+.menu-toggle{display:none;background:transparent;color:var(--gold-light);border:1px solid var(--line);padding:9px 12px}
+
+.hero{position:relative;overflow:hidden;padding:90px 0 85px;background:radial-gradient(ellipse at 85% 40%,rgba(201,169,106,.13),transparent 40%),linear-gradient(110deg,#11110f,#1b1a16);border-bottom:1px solid var(--line)}
+.hero:after{content:"CONTACT";position:absolute;right:-3%;bottom:-75px;font-size:clamp(100px,20vw,270px);font-weight:700;letter-spacing:-.08em;color:rgba(255,255,255,.025);pointer-events:none}
+.hero-content{position:relative;z-index:1}
+.eyebrow{display:flex;align-items:center;gap:12px;color:var(--gold);font-size:10px;letter-spacing:.28em;text-transform:uppercase}
+.eyebrow:before{content:"";width:34px;height:1px;background:var(--gold)}
+h1,h2,h3,p{margin-top:0}
+.hero h1{font:600 clamp(48px,7vw,78px)/1.08 var(--serif);letter-spacing:-.035em;margin:23px 0}
+.hero p{max-width:590px;color:var(--muted);font-size:14px}
+
+.contact-section{padding:90px 0}
+.contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:65px;align-items:start}
+.contact-info h2{font:600 clamp(34px,4vw,48px)/1.15 var(--serif);margin:18px 0}
+.contact-info>p{color:var(--muted);font-size:13px;margin-bottom:35px}
+.info-item{padding:19px 0;border-bottom:1px solid var(--line)}
+.info-label{display:block;color:var(--gold);font-size:10px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:7px}
+.info-value{font-size:14px;color:#e8e3d9;overflow-wrap:anywhere}
+.info-value a:hover{color:var(--gold-light)}
+.social-note{margin-top:30px;color:var(--muted);font-size:12px}
+.social-note a{color:var(--gold-light);border-bottom:1px solid var(--gold)}
+
+.form-card{background:linear-gradient(145deg,#1c1c18,#151512);border:1px solid var(--line);padding:38px}
+.form-heading{margin-bottom:30px}
+.form-heading h2{font:600 32px var(--serif);margin-bottom:7px}
+.form-heading p{color:var(--muted);font-size:12px;margin:0}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:21px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field.full{grid-column:1/-1}
+label{font-size:11px;color:#ded8cc;letter-spacing:.04em}
+input,select,textarea{
+width:100%;padding:14px 14px;
+color:var(--text);background:#11110f;
+border:1px solid rgba(201,169,106,.22);
+border-radius:0;outline:none;font-size:12px;
+transition:border-color .25s,box-shadow .25s;
+}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,169,106,.08)}
+input::placeholder,textarea::placeholder{color:#77746d}
+select{color:#aaa69c;cursor:pointer}
+select option{background:#191916;color:#fff}
+textarea{min-height:130px;resize:vertical}
+.submit-btn{margin-top:25px;width:100%;padding:16px;border:1px solid var(--gold);background:var(--gold);color:#171612;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:.3s}
+.submit-btn:hover{background:transparent;color:var(--gold-light)}
+.form-note{margin:13px 0 0;color:#88847b;font-size:10px;text-align:center}
+.status{display:none;margin-top:16px;padding:12px;border:1px solid var(--line);color:var(--gold-light);font-size:12px}
+.status.show{display:block}
+
+.bottom-cta{padding:65px 0;background:linear-gradient(105deg,#29251c,#171714);border-top:1px solid var(--line)}
+.bottom-inner{display:flex;align-items:center;justify-content:space-between;gap:25px}
+.bottom-inner h2{font:600 clamp(30px,4vw,44px) var(--serif);margin-bottom:8px}
+.bottom-inner p{color:var(--muted);font-size:13px;margin:0}
+.outline-btn{display:inline-flex;padding:14px 21px;border:1px solid var(--gold);color:var(--gold-light);font-size:11px;letter-spacing:.1em;white-space:nowrap}
+.outline-btn:hover{background:var(--gold);color:#171612}
+
+footer{padding:42px 0 22px;background:#0d0d0c}
+.footer-top{display:flex;justify-content:space-between;gap:35px;padding-bottom:30px;border-bottom:1px solid var(--line)}
+.footer-brand p{color:var(--muted);font-size:12px;max-width:290px;margin-top:15px}
+.footer-links{display:flex;gap:18px;flex-wrap:wrap;align-content:start;font-size:11px;color:#c5c0b5}
+.footer-links a:hover{color:var(--gold-light)}
+.footer-bottom{display:flex;justify-content:space-between;gap:20px;padding-top:20px;color:#77746d;font-size:10px}
+.whatsapp{position:fixed;right:22px;bottom:22px;z-index:30;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:#fff;box-shadow:0 8px 28px #0006;transition:.25s}
+.whatsapp:hover{transform:translateY(-4px)}
+.whatsapp svg{width:26px;height:26px;fill:currentColor}
+
+.reveal{opacity:0;transform:translateY(22px);transition:.7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
+@media(max-width:900px){
+.nav-links{display:none;position:absolute;top:82px;left:0;right:0;padding:24px;background:#141411;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:18px}
+.nav-links.open{display:flex}
+.menu-toggle{display:block}
+.nav-cta{display:none}
+.contact-grid{grid-template-columns:1fr;gap:42px}
+}
+@media(max-width:600px){
+.container{width:calc(100% - 32px)}
+.nav{min-height:72px}
+.nav-links{top:72px}
+.hero{padding:70px 0}
+.contact-section{padding:65px 0}
+.form-card{padding:23px 18px}
+.form-grid{grid-template-columns:1fr}
+.field.full{grid-column:auto}
+.bottom-inner{align-items:flex-start;flex-direction:column}
+.footer-top,.footer-bottom{flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+<div class="topline"></div>
+
+<header>
+<div class="container nav">
+<a class="brand" href="index.html">
+CRAFT INFRA <span class="gold">&amp; DESIGN</span>
+<small>TURNING VISIONS INTO REALITY</small>
+</a>
+
+<nav class="nav-links" id="navLinks">
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="services.html">Services</a>
+<a href="work.html">Our Work</a>
+<a href="process.html">Process</a>
+<a href="contact.html" class="active">Contact</a>
+</nav>
+
+<a class="nav-cta" href="#projectForm">Start a Project ↗</a>
+<button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+</div>
+</header>
+
+<main>
+<section class="hero">
+<div class="container hero-content">
+<div class="eyebrow">Let's Start a Conversation</div>
+<h1>Let's build something<br><span class="gold">worth remembering.</span></h1>
+<p>Tell us about your vision. Share a few details and our team can connect with you to discuss the next steps for your project.</p>
+</div>
+</section>
+
+<section class="contact-section">
+<div class="container contact-grid">
+
+<div class="contact-info reveal">
+<div class="eyebrow">Get In Touch</div>
+<h2>Every great space begins with a <span class="gold">conversation.</span></h2>
+<p>Whether you're planning a new home, redesigning an interior or exploring a construction project, we'd like to hear about it.</p>
+
+<div class="info-item">
+<span class="info-label">Call Us</span>
+<div class="info-value"><a href="tel:+918521579125">+91 85215 79125</a></div>
+</div>
+
+<div class="info-item">
+<span class="info-label">Email</span>
+<div class="info-value"><a href="mailto:craftinfradesign.rmc@gmail.com">craftinfradesign.rmc@gmail.com</a></div>
+</div>
+
+<div class="info-item">
+<span class="info-label">WhatsApp</span>
+<div class="info-value"><a href="https://wa.me/918521579125" target="_blank" rel="noopener">Chat with our team ↗</a></div>
+</div>
+
+<div class="info-item">
+<span class="info-label">Instagram</span>
+<div class="info-value"><a href="https://www.instagram.com/craftinfra.ranchi?vrfl=eDRmZzF1d2h2cXBu" target="_blank" rel="noopener">@craftinfra.ranchi ↗</a></div>
+</div>
+
+<div class="social-note">Have a quick question? <a href="https://wa.me/918521579125" target="_blank" rel="noopener">Message us directly.</a></div>
+</div>
+
+<div class="form-card reveal" id="projectForm">
+<div class="form-heading">
+<div class="eyebrow">Project Enquiry</div>
+<h2>Tell us about your project.</h2>
+<p>Fill in the details below. Required fields are marked with *.</p>
+</div>
+
+<form id="contactForm">
+<div class="form-grid">
+
+<div class="field">
+<label for="name">Full Name *</label>
+<input id="name" name="name" type="text" placeholder="Your full name" autocomplete="name" required>
+</div>
+
+<div class="field">
+<label for="phone">Phone Number *</label>
+<input id="phone" name="phone" type="tel" placeholder="Your contact number" autocomplete="tel" pattern="[0-9+() -]{8,18}" required>
+</div>
+
+<div class="field">
+<label for="email">Email Address</label>
+<input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email">
+</div>
+
+<div class="field">
+<label for="city">City / Location *</label>
+<input id="city" name="city" type="text" placeholder="Project location" required>
+</div>
+
+<div class="field">
+<label for="project">Project Type *</label>
+<select id="project" name="project" required>
+<option value="">Select project type</option>
+<option>Architecture & Planning</option>
+<option>Interior Design</option>
+<option>Residential Construction</option>
+<option>Commercial Construction</option>
+<option>3D Elevation & Visualization</option>
+<option>Renovation & Remodeling</option>
+<option>Complete Turnkey Project</option>
+<option>Other</option>
+</select>
+</div>
+
+<div class="field">
+<label for="budget">Estimated Budget</label>
+<select id="budget" name="budget">
+<option value="">Select your budget</option>
+<option>Below ₹5 Lakhs</option>
+<option>₹5 Lakhs – ₹15 Lakhs</option>
+<option>₹15 Lakhs – ₹30 Lakhs</option>
+<option>₹30 Lakhs – ₹50 Lakhs</option>
+<option>₹50 Lakhs – ₹1 Crore</option>
+<option>Above ₹1 Crore</option>
+<option>Not Decided Yet</option>
+</select>
+</div>
+
+<div class="field full">
+<label for="message">Tell Us About Your Project *</label>
+<textarea id="message" name="message" placeholder="Describe your requirements, ideas, plot size or any details you would like us to know..." required></textarea>
+</div>
+
+</div>
+
+<button type="submit" class="submit-btn">Submit Project Enquiry ↗</button>
+<p class="form-note">Your details will be prepared as a WhatsApp enquiry to our team.</p>
+<div class="status" id="formStatus" role="status" aria-live="polite"></div>
+</form>
+</div>
+
+</div>
+</section>
+
+<section class="bottom-cta">
+<div class="container bottom-inner">
+<div>
+<h2>Have a project ready to begin?</h2>
+<p>Let's turn your idea into a thoughtfully designed space.</p>
+</div>
+<a class="outline-btn" href="https://wa.me/918521579125" target="_blank" rel="noopener">CHAT ON WHATSAPP ↗</a>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="container">
+<div class="footer-top">
+<div class="footer-brand">
+<a class="brand" href="index.html">CRAFT INFRA <span class="gold">&amp; DESIGN</span><small>TURNING VISIONS INTO REALITY</small></a>
+<p>Thoughtful spaces. Considered design. Craftsmanship in every detail.</p>
+</div>
+<div class="footer-links">
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="services.html">Services</a>
+<a href="work.html">Our Work</a>
+<a href="process.html">Process</a>
+<a href="contact.html">Contact</a>
+</div>
+</div>
+<div class="footer-bottom">
+<span>© <span id="year"></span> Craft Infra &amp; Design. All rights reserved.</span>
+<span>Designed with intention.</span>
+</div>
+</div>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/918521579125" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+<svg viewBox="0 0 32 32" aria-hidden="true">
+<path d="M16.02 3.2A12.7 12.7 0 0 0 5.1 22.38L3.3 28.8l6.57-1.72A12.7 12.7 0 1 0 16.02 3.2Zm0 23.1c-2.02 0-4-.54-5.73-1.56l-.41-.24-3.9 1.02 1.04-3.8-.27-.43a10.34 10.34 0 1 1 9.27 5.01Zm5.68-7.75c-.31-.16-1.83-.9-2.11-1-.28-.1-.49-.16-.7.16-.2.31-.8 1-.98 1.2-.18.2-.36.23-.67.08-.31-.16-1.3-.48-2.48-1.52-.92-.82-1.54-1.83-1.72-2.14-.18-.31-.02-.48.14-.64.14-.14.31-.36.46-.54.16-.18.21-.31.31-.52.1-.2.05-.39-.03-.54-.08-.16-.7-1.69-.96-2.31-.25-.6-.51-.52-.7-.53h-.6c-.2 0-.54.08-.82.39-.28.31-1.07 1.05-1.07 2.57s1.1 2.98 1.25 3.18c.16.2 2.17 3.31 5.26 4.64.73.31 1.3.5 1.75.64.74.23 1.41.2 1.94.12.59-.09 1.83-.75 2.09-1.48.26-.73.26-1.36.18-1.49-.08-.13-.28-.2-.59-.36Z"/>
+</svg>
+</a>
+
+<script>
+const menuToggle=document.getElementById("menuToggle");
+const navLinks=document.getElementById("navLinks");
+
+menuToggle.addEventListener("click",()=>{
+const open=navLinks.classList.toggle("open");
+menuToggle.setAttribute("aria-expanded",String(open));
+menuToggle.textContent=open?"✕":"☰";
+});
+
+navLinks.querySelectorAll("a").forEach(link=>{
+link.addEventListener("click",()=>{
+navLinks.classList.remove("open");
+menuToggle.setAttribute("aria-expanded","false");
+menuToggle.textContent="☰";
+});
+});
+
+document.getElementById("year").textContent=new Date().getFullYear();
+
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("visible");
+observer.unobserve(entry.target);
+}
+});
+},{threshold:.12});
+
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+
+document.getElementById("contactForm").addEventListener("submit",function(event){
+event.preventDefault();
+
+if(!this.reportValidity())return;
+
+const data=new FormData(this);
+const name=data.get("name").trim();
+const phone=data.get("phone").trim();
+const email=data.get("email").trim()||"Not provided";
+const city=data.get("city").trim();
+const project=data.get("project");
+const budget=data.get("budget")||"Not specified";
+const message=data.get("message").trim();
+
+const whatsappMessage=
+"NEW PROJECT ENQUIRY - CRAFT INFRA & DESIGN\n\n"+
+"Name: "+name+"\n"+
+"Phone: "+phone+"\n"+
+"Email: "+email+"\n"+
+"Location: "+city+"\n"+
+"Project Type: "+project+"\n"+
+"Estimated Budget: "+budget+"\n\n"+
+"Project Details:\n"+message;
+
+const status=document.getElementById("formStatus");
+status.textContent="Your enquiry is ready. WhatsApp is opening with your filled details. Press Send there to submit it.";
+status.classList.add("show");
+
+const whatsappURL="https://wa.me/918521579125?text="+encodeURIComponent(whatsappMessage);
+window.open(whatsappURL,"_blank","noopener");
+
+});
+</script>
+</body>
+</html>
