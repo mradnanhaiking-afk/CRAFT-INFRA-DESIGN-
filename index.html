@@ -52,9 +52,10 @@ footer{padding:34px 0;border-top:1px solid var(--line);color:#89938a;font:10px v
 <section class="contact-band"><div class="wrap"><div class="eyebrow">Have a space in mind?</div><h2>LET'S MAKE<br>IT <span style="color:#61752b">MATTER.</span></h2><a class="btn" href="./contact.html">Start a conversation ↗</a></div></section>
 </main>
 <footer><div class="wrap footer-row"><span>© CRAFT INFRA & DESIGN</span><span>ARCHITECTURE · INTERIORS · CONSTRUCTION</span><a href="https://www.instagram.com/craftinfra.ranchi/" target="_blank" rel="noreferrer">INSTAGRAM ↗</a></div></footer>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+import * as THREE from "three";
+import {OrbitControls} from "three/addons/controls/OrbitControls.js";
 const host=document.querySelector('#villa3d');
 let renderer,scene,camera,controls,building,dayMode=true;
 try{
