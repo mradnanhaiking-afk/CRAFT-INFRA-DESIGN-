@@ -25,24 +25,64 @@
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const reveal = document.querySelectorAll('.reveal');
-  if (!reduced && 'IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
-      }
-    }), { threshold: 0.12 });
-    reveal.forEach(item => observer.observe(item));
-  } else reveal.forEach(item => item.classList.add('visible'));
-
   const progress = document.querySelector('.progress');
-  if (progress && !reduced) {
-    const updateProgress = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      progress.style.width = (max > 0 ? window.scrollY / max * 100 : 0) + '%';
-    };
-    window.addEventListener('scroll', updateProgress, { passive: true });
-    updateProgress();
+
+  if (!reduced && window.gsap && window.ScrollTrigger) {
+    document.documentElement.classList.add('js-motion');
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Cinematic opening: restrained image settle, then editorial typography.
+    const hero = document.querySelector('.hero, .page-hero');
+    if (hero) {
+      const heroImage = hero.querySelector('.hero-media img');
+      const heroContent = hero.querySelector('.hero-content');
+      const introTargets = heroContent ? heroContent.querySelectorAll('.eyebrow,h1,.hero-copy,.hero-actions,.hero-meta') : [];
+      const opening = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      if (heroImage) opening.fromTo(heroImage, { scale: 1.12 }, { scale: 1, duration: 1.8, ease: 'power2.out' }, 0);
+      if (introTargets.length) opening.fromTo(introTargets, { y: 28, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1, stagger: 0.12 }, 0.22);
+      const mark = hero.querySelector('.hero-mark');
+      if (mark) opening.fromTo(mark, { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: 1.2 }, 0.65);
+    }
+
+    // Scroll reveals use short travel distances to preserve reading rhythm.
+    gsap.utils.toArray('.reveal').forEach((element) => {
+      gsap.fromTo(element, { y: 34, autoAlpha: 0 }, {
+        y: 0, autoAlpha: 1, duration: 0.95, ease: 'power3.out',
+        scrollTrigger: { trigger: element, start: 'top 88%', once: true }
+      });
+    });
+
+    // Architectural photography drifts gently against the scroll, never hijacking it.
+    gsap.utils.toArray('.feature-pair .image-frame img, .project-item .image-frame img, .work-item .image-frame img, .service-photo img').forEach((image) => {
+      gsap.fromTo(image, { yPercent: -3, scale: 1.035 }, {
+        yPercent: 3, scale: 1.075, ease: 'none',
+        scrollTrigger: { trigger: image.closest('.image-frame'), start: 'top bottom', end: 'bottom top', scrub: 0.7 }
+      });
+    });
+
+    // Staggered capability rows and editorial project entries.
+    gsap.utils.toArray('.service-row, .principle, .process-step').forEach((item, index) => {
+      gsap.fromTo(item, { y: 22, autoAlpha: 0 }, {
+        y: 0, autoAlpha: 1, duration: 0.7, delay: (index % 4) * 0.055, ease: 'power2.out',
+        scrollTrigger: { trigger: item, start: 'top 91%', once: true }
+      });
+    });
+
+    if (progress) {
+      gsap.to(progress, { width: '100%', ease: 'none', scrollTrigger: {
+        trigger: document.documentElement, start: 'top top', end: 'bottom bottom', scrub: 0.2
+      }});
+    }
+  } else {
+    reveal.forEach(item => item.classList.add('visible'));
+    if (progress) {
+      const updateProgress = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        progress.style.width = (max > 0 ? window.scrollY / max * 100 : 0) + '%';
+      };
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      updateProgress();
+    }
   }
 
   document.querySelectorAll('[data-filter-group]').forEach(group => {
