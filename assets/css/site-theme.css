@@ -107,7 +107,7 @@ footer .footer-bottom,footer .footer-links,footer .footer-col{border-color:rgba(
  header .nav,.nav{min-height:68px!important}
  .nav-links{display:none!important}
  .navlinks{display:none;position:absolute;top:68px;left:0;right:0;padding:22px!important;flex-direction:column!important;gap:18px!important;background:var(--paper)!important;border:1px solid var(--line)!important}
- .navlinks.open{display:flex!important}
+ .navlinks.open,.nav-links.open{display:flex!important}
  .menu-toggle,.menu-btn,.menu{display:block!important}
  .hero,.page-hero{min-height:500px!important;padding:100px 0 60px!important}
  .section,.intro,.services-section,.gallery-section,.values-section,.process,.journey,.contact-section{padding-block:68px!important}
