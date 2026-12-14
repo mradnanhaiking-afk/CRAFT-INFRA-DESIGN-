@@ -551,3 +551,6 @@ h3{font-size:clamp(27px,3vw,42px);line-height:.95}
  .page-hero .hero-media img{opacity:.78}
  .page-hero:before{background:linear-gradient(90deg,rgba(22,25,23,.78),rgba(22,25,23,.28)),linear-gradient(0deg,rgba(22,25,23,.7),transparent 65%)}
 }
+
+/* Page-hero overlay is an independent pseudo-element because interior pages do not use .hero. */
+.page-hero:before{content:"";position:absolute;inset:0;z-index:-1}
