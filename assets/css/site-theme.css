@@ -1,6 +1,6 @@
 /* CRAFT INFRA & DESIGN — ARCHITECTURAL EDITORIAL SYSTEM
    Art direction: limestone / graphite / oxide. No template glass, no decorative gradients. */
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 :root{
  --paper:#E8EDE5;--paper-2:#DCE4DA;--white:#F6F7F1;--ink:#172B24;--ink-2:#20382F;
  --muted:#68776C;--muted-light:#AAB5A8;--line:rgba(27,28,25,.18);--line-light:rgba(232,237,229,.2);
@@ -414,4 +414,61 @@ body{background:var(--paper);color:var(--ink)}
 .field input,.field select,.field textarea{background:#20382F;border-color:rgba(232,237,229,.28)}
 .field input:focus,.field select:focus,.field textarea:focus{border-color:#C4D2C1;box-shadow:0 0 0 2px rgba(196,210,193,.16)}
 :focus-visible{outline-color:#A88B55}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+
+/* ATELIER SLATE — restrained professional identity */
+:root{
+ --paper:#F5F6F4;--paper-2:#E8EBE8;--white:#FFFFFF;
+ --ink:#18211E;--ink-2:#26332E;--muted:#64716B;--muted-light:#A2ACA6;
+ --line:rgba(24,33,30,.16);--line-light:rgba(245,246,244,.22);
+ --oxide:#356B63;--oxide-dark:#28564F;
+ --serif:'Cormorant Garamond',Georgia,serif;
+ --sans:'DM Sans',Arial,sans-serif;--display:'Manrope',Arial,sans-serif;--mono:'DM Mono',monospace;
+}
+html,body{background:var(--paper);color:var(--ink)}
+::selection{background:#356B63;color:#fff}
+.nav{background:rgba(18,29,25,.34);border-bottom-color:rgba(255,255,255,.2)}
+.brand span{color:#AFC8BF}
+.brand small{color:rgba(255,255,255,.72)}
+.nav-links a:after{background:#AFC8BF}
+.nav-cta{border-color:rgba(255,255,255,.7)}
+.hero,.home-hero,.page-hero{background:#18211E;color:#fff}
+.home-hero:before,.hero:before{background:linear-gradient(90deg,rgba(15,24,21,.88),rgba(15,24,21,.58) 44%,rgba(15,24,21,.1) 100%),linear-gradient(0deg,rgba(15,24,21,.46),transparent 60%)}
+.page-hero:before{background:linear-gradient(90deg,rgba(15,24,21,.84),rgba(15,24,21,.22)),linear-gradient(0deg,rgba(15,24,21,.7),transparent 66%)}
+.home-hero .eyebrow,.page-hero .eyebrow,.hero .eyebrow{color:#BFD3CA}
+.home-hero .eyebrow:before,.page-hero .eyebrow:before,.hero .eyebrow:before{background:#BFD3CA}
+.home-hero .accent,.page-hero .accent,.hero .accent{color:#BFD3CA}
+.home-hero .button,.button,.submit-btn,.filter.active,.filter:hover{background:#356B63;border-color:#356B63;color:#fff}
+.home-hero .button:hover,.button:hover,.submit-btn:hover{background:#28564F;border-color:#28564F;color:#fff}
+.button.secondary{background:transparent;border-color:rgba(255,255,255,.72);color:#fff}
+.button.secondary:hover{background:#fff;border-color:#fff;color:#18211E}
+.accent,.text-link,.signature{color:var(--oxide)}
+.section-intro,.home-intro p,.story-copy p,.founder-copy p,.service-copy p,.work-intro p,.contact-info>p{color:#64716B}
+.image-frame{background:#DDE2DE}
+.statement{background:#E8EBE8;color:#18211E;border-block:1px solid rgba(24,33,30,.12)}
+.statement .eyebrow,.statement .eyebrow:before{color:#356B63;background:#356B63}
+.statement h2{color:#18211E}
+.principles,.process-steps{border-color:rgba(24,33,30,.22)}
+.principle,.process-step{border-color:rgba(24,33,30,.14)}
+.service-row,.project-info,.contact-item{border-color:rgba(24,33,30,.16)}
+.service-row .number,.service-row .arrow,.service-copy .number,.project-info span,.principle .number,.process-step .number,.contact-item small{color:#356B63}
+.filter{border-color:rgba(24,33,30,.25);color:#42514A}
+.contact-form,.cta-band{background:#18211E;color:#F5F6F4}
+.form-heading .eyebrow,.cta-band .eyebrow{color:#BFD3CA}
+.form-heading .eyebrow:before,.cta-band .eyebrow:before{background:#BFD3CA}
+.form-heading h3{color:#F5F6F4}
+.field input,.field select,.field textarea{background:#26332E;border-color:rgba(245,246,244,.24);color:#F5F6F4}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#BFD3CA;box-shadow:0 0 0 2px rgba(191,211,202,.15)}
+.field label{color:#D2DAD5}
+.form-note,.status{color:#AAB8B0}
+.cta-band .accent{color:#BFD3CA}
+.cta-band .button{background:#F5F6F4;border-color:#F5F6F4;color:#18211E}
+.cta-band .button:hover{background:#BFD3CA;border-color:#BFD3CA;color:#18211E}
+.site-footer{background:#111A17;color:#F5F6F4}
+.footer-col small{color:#BFD3CA}
+.footer-col a{color:#C5CEC8}
+.footer-col a:hover{color:#fff}
+.progress{background:#356B63}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #356B63;outline-offset:4px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
