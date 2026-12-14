@@ -14,6 +14,19 @@
     const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}),{threshold:.12,rootMargin:'0px 0px -35px 0px'});
     revealEls.forEach(el=>observer.observe(el));
   }
+  const materialButtons=document.querySelectorAll('[data-material]');
+  const materialReadout=document.querySelector('.material-readout');
+  const materialNames={concrete:'01 / MINERAL CONCRETE — RAW, QUIET, TACTILE',brass:'02 / BRUSHED BRASS — WARM, SATIN, PRECISE',glass:'03 / SMOKED GLASS — REFLECTIVE, DARK, TRANSLUCENT'};
+  materialButtons.forEach(button=>{
+    const activate=()=>{
+      materialButtons.forEach(item=>{const active=item===button;item.classList.toggle('active',active);item.setAttribute('aria-pressed',String(active));});
+      const hero=document.querySelector('.hero-visual');
+      if(hero)hero.dataset.material=button.dataset.material;
+      if(materialReadout)materialReadout.textContent=materialNames[button.dataset.material];
+    };
+    button.addEventListener('click',activate);
+    button.addEventListener('focus',activate);
+  });
   const progress=document.querySelector('.progress');
   if(progress){const update=()=>{const max=document.documentElement.scrollHeight-window.innerHeight;progress.style.width=(max>0?window.scrollY/max*100:0)+'%';};window.addEventListener('scroll',update,{passive:true});update();}
   document.querySelectorAll('[data-filter-group]').forEach(group=>{
