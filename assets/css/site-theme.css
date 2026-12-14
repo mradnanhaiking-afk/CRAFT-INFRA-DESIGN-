@@ -35,6 +35,8 @@ button,a{-webkit-tap-highlight-color:transparent}
 .nav-cta{min-height:42px;padding:0 17px;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.58);color:#fff;font-size:9px;transition:.2s}
 .nav-cta:hover{background:var(--paper);border-color:var(--paper);color:var(--ink)}
 .menu-toggle{display:none;min-width:44px;min-height:44px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;font:9px var(--mono);letter-spacing:.1em;cursor:pointer}
+.hero .eyebrow,.page-hero .eyebrow{color:#e5aa96}
+.hero .accent,.page-hero .accent{color:#e5aa96}
 /* Typography and common elements */
 h1,h2,h3,h4,p{margin-top:0}
 h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.055em}
