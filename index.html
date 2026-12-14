@@ -1,785 +1,2407 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#11110f">
-<title>CRAFT INFRA & DESIGN | Turning Visions Into Reality</title>
-<meta name="description" content="CRAFT INFRA & DESIGN — Architecture, planning, interior design, 3D elevation, construction and execution. Led by Er. Saif Ali.">
+<meta name="theme-color" content="#111210">
+
+<title>CRAFT INFRA & DESIGN — Architecture Beyond Boundaries</title>
+
+<meta name="description" content="Craft Infra & Design — Architecture, engineering, interior design and construction shaped around precision and timeless design.">
+<meta name="keywords" content="Architecture, Construction, Interior Design, 3D Visualization, Craft Infra and Design">
+<meta name="author" content="Craft Infra & Design">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Italiana&display=swap" rel="stylesheet">
 
 <style>
-:root{
- --bg:#11110f;
- --bg2:#191916;
- --panel:#20201c;
- --gold:#c7a66a;
- --gold2:#e5cc98;
- --cream:#f0eadf;
- --muted:#aaa69d;
- --line:rgba(199,166,106,.22);
- --white:#fff;
+:root {
+  --bg: #111210;
+  --surface: #1b1c19;
+  --gold: #c5a46d;
+  --ivory: #ede9df;
+  --white: #f8f7f3;
+  --muted: #92928a;
+  --line: rgba(237,233,223,.14);
+  --serif: 'Italiana', serif;
+  --sans: 'DM Sans', sans-serif;
+  --container: 1440px;
 }
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
- background:var(--bg);
- color:var(--cream);
- font-family:'DM Sans',sans-serif;
- overflow-x:hidden;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
-a{text-decoration:none;color:inherit}
-img{display:block;width:100%;object-fit:cover}
-button{font:inherit}
-::selection{background:var(--gold);color:#111}
-.container{width:min(1240px,90%);margin:auto}
-.gold{color:var(--gold)}
-.eyebrow{
- display:flex;align-items:center;gap:12px;
- color:var(--gold);font-size:10px;letter-spacing:4px;
- text-transform:uppercase;font-weight:700;
+
+html {
+  scroll-behavior: auto;
 }
-.eyebrow:before{content:"";width:34px;height:1px;background:var(--gold)}
-.section{padding:110px 0}
-.section-head{max-width:720px;margin-bottom:48px}
-.section-head h2{
- font-family:'Cormorant Garamond',serif;
- font-size:clamp(42px,6vw,76px);
- line-height:.98;font-weight:500;margin:18px 0;
+
+body {
+  background: var(--bg);
+  color: var(--ivory);
+  font-family: var(--sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
-.section-head p{color:var(--muted);line-height:1.9;font-size:14px;max-width:600px}
-.btn{
- display:inline-flex;align-items:center;justify-content:center;gap:15px;
- padding:16px 23px;border:1px solid var(--gold);
- color:var(--cream);font-size:10px;letter-spacing:2px;
- text-transform:uppercase;transition:.35s;position:relative;overflow:hidden;
+
+body.menu-open {
+  overflow: hidden;
 }
-.btn:before{
- content:"";position:absolute;inset:0;background:var(--gold);
- transform:translateX(-102%);transition:.4s;z-index:0;
+
+a {
+  color: inherit;
+  text-decoration: none;
 }
-.btn span,.btn b{position:relative;z-index:1;font-weight:600}
-.btn:hover{color:#111}
-.btn:hover:before{transform:translateX(0)}
-.btn-solid{background:var(--gold);color:#111}
-.btn-solid:before{background:var(--cream)}
-.btn-solid:hover{color:#111}
-.reveal{opacity:0;transform:translateY(35px);transition:opacity .8s ease,transform .8s ease}
-.reveal.show{opacity:1;transform:translateY(0)}
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 5px;
+}
+
+.container {
+  width: min(90%, var(--container));
+  margin: auto;
+}
+
+.gold {
+  color: var(--gold);
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 28px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(44px, 6vw, 85px);
+  line-height: 1.03;
+  font-weight: 400;
+  letter-spacing: -2px;
+}
+
+.section-copy {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+  max-width: 510px;
+}
+
 /* PRELOADER */
-#loader{
- position:fixed;inset:0;background:#0c0c0a;z-index:9999;
- display:flex;align-items:center;justify-content:center;
- flex-direction:column;transition:opacity .8s,visibility .8s;
+
+.loader {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  transition: opacity .7s, visibility .7s;
 }
-#loader.hide{opacity:0;visibility:hidden}
-.loader-mark{
- font-family:'Cormorant Garamond',serif;font-size:clamp(34px,7vw,70px);
- letter-spacing:8px;color:var(--gold);
- animation:loaderPulse 1.8s infinite alternate;
+
+.loader.done {
+  opacity: 0;
+  visibility: hidden;
 }
-.loader-line{width:180px;height:1px;background:#39352d;margin-top:24px;overflow:hidden}
-.loader-line:after{content:"";display:block;width:45%;height:100%;background:var(--gold);animation:loadLine 1.3s infinite}
-@keyframes loadLine{from{transform:translateX(-100%)}to{transform:translateX(240%)}}
-@keyframes loaderPulse{to{text-shadow:0 0 28px #c7a66a66}}
-/* HEADER */
-header{
- position:fixed;top:0;left:0;width:100%;z-index:1000;
- padding:19px 0;transition:.4s;border-bottom:1px solid transparent;
+
+.loader-content {
+  text-align: center;
 }
-header.scrolled{background:rgba(15,15,13,.94);backdrop-filter:blur(18px);padding:12px 0;border-color:var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:25px}
-.logo{display:flex;align-items:center;gap:12px;min-width:210px}
-.logo-symbol{
- width:42px;height:42px;border:1px solid var(--gold);
- display:grid;place-items:center;color:var(--gold);
- font-family:'Cormorant Garamond',serif;font-size:24px;
- transform:rotate(45deg);
+
+.loader-logo {
+  font-family: var(--serif);
+  font-size: 35px;
+  letter-spacing: 4px;
 }
-.logo-symbol span{transform:rotate(-45deg)}
-.logo-text strong{display:block;font-size:13px;letter-spacing:2px}
-.logo-text small{display:block;color:var(--gold);font-size:8px;letter-spacing:3px;margin-top:5px}
-.nav-links{display:flex;align-items:center;gap:25px}
-.nav-links a{
- font-size:10px;letter-spacing:1.5px;text-transform:uppercase;
- color:#d5d0c5;transition:.3s;position:relative;
+
+.loader-line {
+  width: 180px;
+  height: 1px;
+  background: #34342e;
+  margin: 20px auto;
+  overflow: hidden;
 }
-.nav-links a:after{
- content:"";position:absolute;bottom:-8px;left:0;width:0;height:1px;
- background:var(--gold);transition:.3s;
+
+.loader-line::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--gold);
+  animation: loading 1.3s ease-in-out infinite;
+  transform-origin: left;
 }
-.nav-links a:hover{color:var(--gold)}
-.nav-links a:hover:after{width:100%}
-.nav-contact{padding:13px 17px!important}
-.menu-toggle{display:none;background:none;border:0;color:var(--gold);font-size:27px;cursor:pointer}
+
+@keyframes loading {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* NAVIGATION */
+
+.header {
+  position: fixed;
+  width: 100%;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  padding: 23px 0;
+  border-bottom: 1px solid transparent;
+  transition: .4s;
+}
+
+.header.scrolled {
+  background: rgba(17,18,16,.94);
+  backdrop-filter: blur(16px);
+  border-color: var(--line);
+  padding: 15px 0;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.logo strong {
+  font-family: var(--serif);
+  font-size: 22px;
+  letter-spacing: 2px;
+  font-weight: 400;
+}
+
+.logo span {
+  font-size: 8px;
+  letter-spacing: 4px;
+  color: var(--gold);
+  margin-top: 7px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+}
+
+.nav-links a {
+  font-size: 10px;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  color: rgba(237,233,223,.8);
+  transition: .3s;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: .3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--gold);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  width: 100%;
+}
+
+.nav-cta {
+  border: 1px solid rgba(197,164,109,.65);
+  padding: 13px 20px;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: var(--gold);
+  text-transform: uppercase;
+  transition: .3s;
+}
+
+.nav-cta:hover {
+  background: var(--gold);
+  color: var(--bg);
+}
+
+.menu-toggle {
+  display: none;
+  width: 46px;
+  height: 46px;
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--ivory);
+  font-size: 21px;
+  cursor: pointer;
+}
+
 /* HERO */
-.hero{
- min-height:100vh;position:relative;display:flex;align-items:center;
- overflow:hidden;padding:150px 0 95px;
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  background: #181a17;
 }
-.hero-bg{
- position:absolute;inset:0;
- background:
- linear-gradient(90deg,rgba(10,10,9,.94) 0%,rgba(10,10,9,.72) 48%,rgba(10,10,9,.18) 100%),
- linear-gradient(0deg,#11110f 0%,transparent 28%),
- url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2200&q=90') center/cover;
- animation:heroZoom 18s ease-in-out infinite alternate;
-}
-@keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.09)}}
-.hero-grid{
- position:absolute;inset:0;pointer-events:none;opacity:.14;
- background-image:linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px);
- background-size:90px 90px;
- mask-image:linear-gradient(90deg,black,transparent 85%);
-}
-.hero-outline{
- position:absolute;right:-3%;top:24%;
- font-family:'Cormorant Garamond',serif;font-size:clamp(100px,21vw,300px);
- color:transparent;-webkit-text-stroke:1px rgba(230,207,160,.15);
- white-space:nowrap;pointer-events:none;animation:outlineFloat 9s ease-in-out infinite alternate;
-}
-@keyframes outlineFloat{to{transform:translateX(-45px);opacity:.6}}
-.hero-content{position:relative;z-index:2;max-width:780px}
-.hero-kicker{display:flex;align-items:center;gap:14px;color:var(--gold2);font-size:10px;letter-spacing:5px;text-transform:uppercase;margin-bottom:28px}
-.hero-kicker:before{content:"";width:50px;height:1px;background:var(--gold)}
-.hero h1{
- font-family:'Cormorant Garamond',serif;
- font-size:clamp(58px,9vw,116px);font-weight:400;line-height:.88;
- letter-spacing:-2px;max-width:850px;
-}
-.hero h1 em{font-style:normal;color:var(--gold);display:block}
-.hero-desc{color:#c0bcb3;max-width:490px;font-size:14px;line-height:1.9;margin:32px 0}
-.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
-.hero-bottom{
- position:absolute;bottom:40px;left:5%;right:5%;z-index:2;
- display:flex;justify-content:space-between;align-items:center;
- color:#b6afa2;font-size:9px;letter-spacing:3px;text-transform:uppercase;
-}
-.scroll-cue{display:flex;align-items:center;gap:12px}
-.scroll-cue:after{content:"";width:55px;height:1px;background:var(--gold);animation:scrollLine 2s infinite}
-@keyframes scrollLine{0%,100%{transform:scaleX(.35);transform-origin:left}50%{transform:scaleX(1);transform-origin:left}}
-/* INTRO */
-.intro{background:#171714;position:relative;overflow:hidden}
-.intro:after{
- content:"CRAFT";position:absolute;right:-30px;bottom:-100px;
- font-family:'Cormorant Garamond',serif;font-size:270px;
- color:rgba(255,255,255,.025);pointer-events:none;
-}
-.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
-.intro-image{height:560px;position:relative}
-.intro-image img{height:100%;object-position:center;filter:saturate(.8)}
-.intro-image:before{content:"";position:absolute;inset:18px -18px -18px 18px;border:1px solid var(--gold);z-index:0}
-.intro-image img{position:relative;z-index:1}
-.intro-image-tag{
- position:absolute;bottom:25px;left:25px;z-index:2;
- background:rgba(15,15,13,.88);padding:17px 22px;border-left:2px solid var(--gold);
-}
-.intro-image-tag strong{display:block;font-family:'Cormorant Garamond',serif;font-size:25px}
-.intro-image-tag small{font-size:9px;letter-spacing:2px;color:var(--gold)}
-.intro-copy h2{font-family:'Cormorant Garamond',serif;font-size:clamp(42px,5vw,68px);font-weight:400;line-height:1;margin:20px 0}
-.intro-copy p{color:var(--muted);font-size:14px;line-height:2;margin-bottom:18px}
-.signature{margin-top:28px;border-top:1px solid var(--line);padding-top:23px}
-.signature strong{display:block;font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--gold2);font-weight:500}
-.signature small{color:var(--muted);font-size:9px;letter-spacing:2px}
-/* STATS */
-.stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#141411}
-.stats-grid{display:grid;grid-template-columns:repeat(4,1fr)}
-.stat{padding:35px 20px;border-right:1px solid var(--line)}
-.stat:last-child{border:0}
-.stat strong{font-family:'Cormorant Garamond',serif;font-size:46px;color:var(--gold);font-weight:400}
-.stat span{display:block;font-size:9px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-top:6px}
-/* SERVICES */
-.services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
-.service-card{
- background:var(--bg2);padding:35px 27px;min-height:255px;
- position:relative;overflow:hidden;transition:.4s;
-}
-.service-card:after{
- content:"";position:absolute;width:150px;height:150px;border:1px solid rgba(199,166,106,.1);
- border-radius:50%;right:-85px;bottom:-85px;transition:.5s;
-}
-.service-card:hover{background:#27251f;transform:translateY(-5px)}
-.service-card:hover:after{transform:scale(2);border-color:rgba(199,166,106,.3)}
-.service-number{font-family:'Cormorant Garamond',serif;color:var(--gold);font-size:16px}
-.service-icon{font-size:24px;color:var(--gold);margin:25px 0 16px}
-.service-card h3{font-family:'Cormorant Garamond',serif;font-size:25px;font-weight:500;margin-bottom:10px}
-.service-card p{font-size:11px;color:var(--muted);line-height:1.8}
-.service-arrow{position:absolute;right:25px;top:32px;color:var(--gold);font-size:18px;transition:.3s}
-.service-card:hover .service-arrow{transform:translate(5px,-5px)}
-/* FEATURE */
-.feature{
- position:relative;min-height:560px;display:flex;align-items:center;overflow:hidden;
- background:
- linear-gradient(90deg,rgba(12,12,10,.94),rgba(12,12,10,.45)),
- url('https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=2000&q=85') center/cover fixed;
-}
-.feature-content{max-width:650px;padding:100px 0}
-.feature h2{font-family:'Cormorant Garamond',serif;font-size:clamp(48px,7vw,85px);font-weight:400;line-height:.98;margin:22px 0}
-.feature p{color:#c6c0b4;line-height:1.9;font-size:14px;max-width:520px;margin-bottom:28px}
-/* GALLERY */
-.gallery-grid{display:grid;grid-template-columns:1.2fr .8fr .8fr;grid-template-rows:270px 270px;gap:15px}
-.gallery-item{position:relative;overflow:hidden;background:var(--panel)}
-.gallery-item:first-child{grid-row:span 2}
-.gallery-item img{height:100%;transition:transform .8s;filter:brightness(.8)}
-.gallery-item:hover img{transform:scale(1.08);filter:brightness(.58)}
-.gallery-label{
- position:absolute;left:22px;bottom:20px;z-index:2;
- font-family:'Cormorant Garamond',serif;font-size:25px;
-}
-.gallery-label small{display:block;font-family:'DM Sans',sans-serif;font-size:8px;letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:5px}
-.gallery-note{font-size:10px;color:var(--muted);margin-top:18px;line-height:1.7}
-/* TEAM */
-.team{background:#171714}
-.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.team-card{background:#20201c;border:1px solid var(--line);overflow:hidden;position:relative}
-.team-photo{height:390px;position:relative;overflow:hidden;background:#28251f}
-.team-photo img{height:100%;transition:transform .7s;filter:grayscale(18%)}
-.team-card:hover .team-photo img{transform:scale(1.05)}
-.team-photo:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.65))}
-.team-info{padding:24px}
-.team-info small{font-size:9px;color:var(--gold);letter-spacing:3px;text-transform:uppercase}
-.team-info h3{font-family:'Cormorant Garamond',serif;font-size:31px;font-weight:500;margin:8px 0}
-.team-info p{font-size:11px;color:var(--muted);line-height:1.8}
-.team-placeholder{
- height:100%;display:flex;align-items:center;justify-content:center;
- flex-direction:column;text-align:center;color:var(--gold);
- background:
- radial-gradient(circle at center,rgba(199,166,106,.12),transparent 55%),
- linear-gradient(135deg,#25231e,#11110f);
-}
-.team-placeholder span{font-family:'Cormorant Garamond',serif;font-size:75px;opacity:.75}
-.team-placeholder small{font-size:9px;letter-spacing:3px;color:#b5a47f}
-.team-placeholder em{font-style:normal;font-size:9px;color:#777268;margin-top:12px}
-/* WHY */
-.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
-.why-image{height:520px;position:relative}
-.why-image img{height:100%}
-.why-image:after{content:"";position:absolute;inset:15px -15px -15px 15px;border:1px solid var(--gold);z-index:-1}
-.why-list{margin-top:28px}
-.why-item{padding:18px 0;border-bottom:1px solid var(--line);display:flex;gap:18px}
-.why-item b{color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:400}
-.why-item h4{font-size:13px;margin-bottom:5px;font-weight:600}
-.why-item p{font-size:11px;color:var(--muted);line-height:1.7}
-/* CTA */
-.cta{padding:100px 0;text-align:center;position:relative;overflow:hidden;background:#1c1a15}
-.cta:before{
- content:"";position:absolute;width:500px;height:500px;border:1px solid rgba(199,166,106,.12);
- border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);
- box-shadow:0 0 0 45px rgba(199,166,106,.025),0 0 0 90px rgba(199,166,106,.02);
-}
-.cta-content{position:relative}
-.cta h2{font-family:'Cormorant Garamond',serif;font-size:clamp(44px,7vw,78px);font-weight:400;line-height:1;margin:20px 0}
-.cta p{color:var(--muted);font-size:13px;margin:0 auto 30px;max-width:540px;line-height:1.8}
-/* FOOTER */
-footer{background:#0b0b09;padding:70px 0 25px;border-top:1px solid var(--line)}
-.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:40px;padding-bottom:50px}
-.footer-about p{font-size:11px;line-height:1.9;color:var(--muted);max-width:280px;margin-top:20px}
-.footer-col h4{font-size:10px;letter-spacing:2px;color:var(--gold);margin-bottom:22px;text-transform:uppercase}
-.footer-col a,.footer-col p{display:block;font-size:11px;color:var(--muted);margin:12px 0;line-height:1.7;transition:.3s}
-.footer-col a:hover{color:var(--gold);padding-left:4px}
-.footer-bottom{border-top:1px solid var(--line);padding-top:22px;display:flex;justify-content:space-between;gap:20px;color:#77736a;font-size:9px;letter-spacing:1px}
-.socials{display:flex;gap:15px}
-.socials a{color:var(--gold)}
-/* WHATSAPP */
-.whatsapp{
- position:fixed;right:25px;bottom:25px;z-index:900;
- width:57px;height:57px;border-radius:50%;display:grid;place-items:center;
- background:#1eaa63;color:white;font-size:25px;
- box-shadow:0 0 0 0 rgba(30,170,99,.45);animation:waPulse 2.5s infinite;
-}
-@keyframes waPulse{
- 0%{box-shadow:0 0 0 0 rgba(30,170,99,.45)}
- 70%{box-shadow:0 0 0 17px rgba(30,170,99,0)}
- 100%{box-shadow:0 0 0 0 rgba(30,170,99,0)}
-}
-/* RESPONSIVE */
-@media(max-width:1050px){
- .nav-links{gap:15px}
- .nav-links a{font-size:9px}
- .services-grid{grid-template-columns:repeat(2,1fr)}
- .footer-grid{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:760px){
- .section{padding:78px 0}
- header{padding:13px 0}
- .logo{min-width:0}
- .logo-symbol{width:36px;height:36px}
- .logo-text strong{font-size:11px}
- .logo-text small{font-size:7px}
- .menu-toggle{display:block}
- .nav-links{
-  position:absolute;top:100%;left:0;width:100%;padding:25px 6%;
-  background:rgba(14,14,12,.98);border-top:1px solid var(--line);
-  display:flex;flex-direction:column;align-items:flex-start;gap:23px;
-  opacity:0;visibility:hidden;transform:translateY(-10px);transition:.3s;
- }
- .nav-links.open{opacity:1;visibility:visible;transform:translateY(0)}
- .nav-links a{font-size:11px}
- .nav-contact{display:none!important}
- .hero{min-height:850px;padding-top:160px}
- .hero-bg{
+
+.hero-image {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
   background:
-  linear-gradient(90deg,rgba(10,10,9,.91),rgba(10,10,9,.55)),
-  linear-gradient(0deg,#11110f,transparent 45%),
-  url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85') center/cover;
- }
- .hero-outline{top:38%;font-size:120px}
- .hero h1{font-size:66px}
- .hero-desc{font-size:13px}
- .hero-bottom{bottom:25px;font-size:8px}
- .intro-grid,.why-grid{grid-template-columns:1fr;gap:50px}
- .intro-image{height:420px;margin-right:15px}
- .stats-grid{grid-template-columns:repeat(2,1fr)}
- .stat:nth-child(2){border-right:0}
- .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
- .stat{padding:25px 15px}
- .stat strong{font-size:38px}
- .services-grid{grid-template-columns:1fr 1fr}
- .service-card{padding:25px 17px;min-height:245px}
- .service-card h3{font-size:22px}
- .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:250px 190px 190px}
- .gallery-item:first-child{grid-row:span 2}
- .team-grid{grid-template-columns:1fr;max-width:480px;margin:auto}
- .team-photo{height:420px}
- .feature{background-attachment:scroll}
- .feature-content{padding:75px 0}
- .why-image{height:390px;margin-right:15px}
- .footer-grid{grid-template-columns:1fr 1fr;gap:30px}
- .footer-about{grid-column:span 2}
- .footer-bottom{flex-direction:column}
+    linear-gradient(90deg,rgba(12,13,11,.96) 0%,rgba(12,13,11,.68) 48%,rgba(12,13,11,.15) 100%),
+    linear-gradient(0deg,#111210 0%,transparent 40%),
+    url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2400&q=85') center/cover;
+  transform: scale(1.08);
 }
-@media(max-width:420px){
- .hero h1{font-size:56px}
- .hero-actions .btn{width:100%}
- .services-grid{grid-template-columns:1fr}
- .gallery-grid{display:grid;grid-template-columns:1fr;grid-template-rows:300px 220px 220px 220px}
- .gallery-item:first-child{grid-row:auto}
- .team-photo{height:360px}
- .footer-grid{grid-template-columns:1fr}
- .footer-about{grid-column:auto}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: linear-gradient(90deg,transparent 65%,rgba(17,18,16,.15));
 }
-@media(prefers-reduced-motion:reduce){
- *,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: .12;
+  background-image:
+    linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px);
+  background-size: 100px 100px;
+  mask-image: linear-gradient(90deg,black,transparent);
+}
+
+.hero-content {
+  padding-top: 100px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-label {
+  margin-bottom: 28px;
+}
+
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(65px,10vw,145px);
+  line-height: .88;
+  letter-spacing: -4px;
+  font-weight: 400;
+  max-width: 1000px;
+}
+
+.hero h1 span {
+  display: block;
+}
+
+.hero h1 .outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(237,233,223,.85);
+}
+
+.hero-description {
+  color: rgba(237,233,223,.7);
+  font-size: 14px;
+  line-height: 1.9;
+  max-width: 410px;
+  margin-top: 35px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 35px;
+}
+
+.btn {
+  min-height: 52px;
+  padding: 0 25px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  font-size: 9px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  border: 1px solid var(--gold);
+  transition: .35s;
+}
+
+.btn-primary {
+  background: var(--gold);
+  color: var(--bg);
+}
+
+.btn-primary:hover {
+  background: var(--ivory);
+  border-color: var(--ivory);
+}
+
+.btn-outline {
+  color: var(--ivory);
+}
+
+.btn-outline:hover {
+  background: var(--ivory);
+  color: var(--bg);
+}
+
+.hero-bottom {
+  position: absolute;
+  bottom: 35px;
+  left: 5%;
+  right: 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  z-index: 3;
+}
+
+.hero-index {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.scroll-indicator {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.scroll-indicator::before {
+  content: "";
+  width: 50px;
+  height: 1px;
+  background: var(--gold);
+}
+
+/* INTRO */
+
+.intro {
+  padding: 150px 0;
+  background: var(--bg);
+}
+
+.intro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 12%;
+  align-items: start;
+}
+
+.intro-content {
+  padding-top: 20px;
+}
+
+.intro-content .section-title {
+  margin: 30px 0;
+}
+
+.intro-content .section-copy {
+  max-width: 560px;
+}
+
+.intro-meta {
+  margin-top: 45px;
+  display: flex;
+  gap: 45px;
+  flex-wrap: wrap;
+}
+
+.intro-meta strong {
+  display: block;
+  color: var(--gold);
+  font-family: var(--serif);
+  font-size: 34px;
+  font-weight: 400;
+}
+
+.intro-meta span {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* 3D EXPERIENCE */
+
+.experience {
+  position: relative;
+  min-height: 720px;
+  background: #171915;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+#villaCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.experience-overlay {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+  width: 100%;
+}
+
+.experience-copy {
+  max-width: 420px;
+}
+
+.experience-copy .section-title {
+  margin: 25px 0;
+}
+
+.experience-copy p {
+  color: rgba(237,233,223,.65);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.experience-copy a {
+  pointer-events: auto;
+  margin-top: 30px;
+}
+
+.experience-tag {
+  margin-top: 35px;
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+/* SERVICES */
+
+.services {
+  padding: 145px 0;
+  background: var(--white);
+  color: var(--bg);
+}
+
+.services .eyebrow {
+  color: #947343;
+}
+
+.services .eyebrow::before {
+  background: #947343;
+}
+
+.services-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 30px;
+  margin-bottom: 65px;
+}
+
+.services-heading .section-title {
+  margin-top: 25px;
+}
+
+.services-heading .section-copy {
+  color: #77766f;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  border-top: 1px solid rgba(17,18,16,.2);
+  border-left: 1px solid rgba(17,18,16,.2);
+}
+
+.service-card {
+  min-height: 280px;
+  padding: 35px;
+  border-right: 1px solid rgba(17,18,16,.2);
+  border-bottom: 1px solid rgba(17,18,16,.2);
+  position: relative;
+  transition: .4s;
+  background: transparent;
+}
+
+.service-card:hover {
+  background: #e9e4d9;
+}
+
+.service-number {
+  font-family: var(--serif);
+  font-size: 35px;
+  color: #a58b61;
+  margin-bottom: 65px;
+}
+
+.service-card h3 {
+  font-family: var(--serif);
+  font-size: 29px;
+  font-weight: 400;
+  margin-bottom: 14px;
+}
+
+.service-card p {
+  color: #77766f;
+  font-size: 12px;
+  line-height: 1.8;
+  max-width: 290px;
+}
+
+.service-arrow {
+  position: absolute;
+  right: 30px;
+  top: 35px;
+  font-size: 22px;
+  color: #a58b61;
+}
+
+/* PROJECTS */
+
+.projects {
+  padding: 145px 0;
+  background: var(--bg);
+}
+
+.projects-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 55px;
+  gap: 30px;
+}
+
+.projects-heading .section-title {
+  margin-top: 25px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.filter-btn {
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: none;
+  color: var(--muted);
+  font-size: 10px;
+  padding: 10px 0;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 55px 30px;
+}
+
+.project-card:nth-child(even) {
+  margin-top: 110px;
+}
+
+.project-card {
+  min-width: 0;
+}
+
+.project-image {
+  height: 470px;
+  overflow: hidden;
+  background: #252620;
+  position: relative;
+}
+
+.project-card:nth-child(even) .project-image {
+  height: 370px;
+}
+
+.project-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .9s cubic-bezier(.2,.7,.2,1);
+}
+
+.project-card:hover .project-image img {
+  transform: scale(1.07);
+}
+
+.project-info {
+  padding-top: 22px;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.project-info h3 {
+  font-family: var(--serif);
+  font-size: 29px;
+  font-weight: 400;
+}
+
+.project-info span {
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding-top: 8px;
+}
+
+.project-info p {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 8px;
+}
+
+.project-card[hidden] {
+  display: none;
+}
+
+/* PHILOSOPHY */
+
+.philosophy {
+  min-height: 620px;
+  padding: 120px 0;
+  display: flex;
+  align-items: center;
+  position: relative;
+  background:
+    linear-gradient(90deg,rgba(17,18,16,.96),rgba(17,18,16,.65)),
+    url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2200&q=85') center/cover;
+}
+
+.philosophy-content {
+  max-width: 850px;
+}
+
+.philosophy .section-title {
+  margin: 30px 0;
+  font-size: clamp(45px,7vw,95px);
+}
+
+.philosophy p {
+  max-width: 480px;
+  color: rgba(237,233,223,.7);
+  font-size: 13px;
+  line-height: 2;
+}
+
+/* PROCESS */
+
+.process {
+  padding: 145px 0;
+  background: #e9e5dc;
+  color: var(--bg);
+}
+
+.process .eyebrow {
+  color: #947343;
+}
+
+.process .eyebrow::before {
+  background: #947343;
+}
+
+.process-heading {
+  margin-bottom: 80px;
+}
+
+.process-heading .section-title {
+  margin-top: 25px;
+}
+
+.process-list {
+  border-top: 1px solid rgba(17,18,16,.2);
+}
+
+.process-item {
+  display: grid;
+  grid-template-columns: 100px 1fr 1fr;
+  align-items: center;
+  gap: 30px;
+  padding: 35px 0;
+  border-bottom: 1px solid rgba(17,18,16,.2);
+}
+
+.process-item .number {
+  font-family: var(--serif);
+  font-size: 30px;
+  color: #a58b61;
+}
+
+.process-item h3 {
+  font-family: var(--serif);
+  font-size: 33px;
+  font-weight: 400;
+}
+
+.process-item p {
+  color: #77766f;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* CONTACT */
+
+.contact {
+  padding: 145px 0;
+  background: var(--bg);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr .9fr;
+  gap: 12%;
+  margin-top: 65px;
+}
+
+.contact-intro {
+  font-family: var(--serif);
+  font-size: 35px;
+  line-height: 1.35;
+  max-width: 530px;
+}
+
+.contact-details {
+  margin-top: 45px;
+  display: grid;
+  gap: 25px;
+}
+
+.contact-detail small {
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.contact-detail p,
+.contact-detail a {
+  display: block;
+  margin-top: 8px;
+  color: var(--ivory);
+  font-size: 13px;
+}
+
+.contact-detail a:hover {
+  color: var(--gold);
+}
+
+.contact-form {
+  background: #1a1b18;
+  padding: 38px;
+  border: 1px solid var(--line);
+}
+
+.contact-form h3 {
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 400;
+  margin-bottom: 30px;
+}
+
+.form-group {
+  margin-bottom: 24px;
+}
+
+.form-group label {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 13px 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ivory);
+  outline: none;
+  font-size: 13px;
+  border-radius: 0;
+}
+
+.form-group select option {
+  background: var(--surface);
+}
+
+.form-group textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--gold);
+}
+
+.form-submit {
+  width: 100%;
+  cursor: pointer;
+}
+
+.form-status {
+  color: var(--gold);
+  font-size: 12px;
+  margin-top: 15px;
+  line-height: 1.7;
+}
+
+/* FOOTER */
+
+.footer {
+  padding: 55px 0 25px;
+  background: #0b0c0a;
+  border-top: 1px solid var(--line);
+}
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 30px;
+  padding-bottom: 55px;
+}
+
+.footer-title {
+  font-family: var(--serif);
+  font-size: 42px;
+  font-weight: 400;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+.footer-links a {
+  color: var(--muted);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.footer-links a:hover {
+  color: var(--gold);
+}
+
+.footer-bottom {
+  padding-top: 25px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 10px;
+  gap: 15px;
+}
+
+/* WHATSAPP */
+
+.whatsapp {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  background: #1fae61;
+  color: white;
+  border-radius: 50%;
+  font-size: 22px;
+  z-index: 900;
+  box-shadow: 0 5px 25px rgba(0,0,0,.3);
+  transition: .3s;
+}
+
+.whatsapp:hover {
+  transform: translateY(-5px);
+}
+
+/* ANIMATION */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+}
+
+.hero-content > * {
+  animation: heroReveal 1s cubic-bezier(.2,.7,.2,1) both;
+}
+
+.hero-content .hero-label { animation-delay: .3s; }
+.hero-content h1 { animation-delay: .45s; }
+.hero-content .hero-description { animation-delay: .65s; }
+.hero-content .hero-actions { animation-delay: .8s; }
+
+@keyframes heroReveal {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px) {
+  .nav-links {
+    gap: 17px;
+  }
+
+  .nav-links a {
+    font-size: 9px;
+  }
+
+  .nav-cta {
+    display: none;
+  }
+
+  .intro-grid {
+    gap: 6%;
+  }
+
+  .services-grid {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .project-image {
+    height: 360px;
+  }
+}
+
+@media(max-width:760px) {
+  .header {
+    padding: 17px 0;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: #111210;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 10%;
+    gap: 30px;
+    opacity: 0;
+    visibility: hidden;
+    transition: .35s;
+  }
+
+  .nav-links.open {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .nav-links a {
+    font-family: var(--serif);
+    font-size: 38px;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  .hero {
+    min-height: 850px;
+    min-height: 100svh;
+  }
+
+  .hero-image {
+    background:
+      linear-gradient(90deg,rgba(12,13,11,.82),rgba(12,13,11,.42)),
+      linear-gradient(0deg,#111210,transparent 70%),
+      url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80') center/cover;
+  }
+
+  .hero h1 {
+    font-size: clamp(58px,12vw,90px);
+    letter-spacing: -2px;
+  }
+
+  .hero-description {
+    max-width: 320px;
+  }
+
+  .hero-bottom {
+    bottom: 25px;
+  }
+
+  .intro,
+  .services,
+  .projects,
+  .process,
+  .contact {
+    padding: 95px 0;
+  }
+
+  .intro-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .experience {
+    min-height: 720px;
+  }
+
+  .experience-overlay {
+    align-self: end;
+    padding-bottom: 60px;
+  }
+
+  .experience-copy {
+    max-width: 330px;
+  }
+
+  .services-heading,
+  .projects-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .service-card {
+    min-height: 245px;
+  }
+
+  .service-number {
+    margin-bottom: 45px;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+
+  .project-card:nth-child(even) {
+    margin-top: 0;
+  }
+
+  .project-image,
+  .project-card:nth-child(even) .project-image {
+    height: 350px;
+  }
+
+  .philosophy {
+    min-height: 570px;
+  }
+
+  .process-item {
+    grid-template-columns: 55px 1fr;
+    gap: 15px;
+  }
+
+  .process-item p {
+    grid-column: 2;
+  }
+
+  .process-item h3 {
+    font-size: 27px;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 55px;
+  }
+
+  .contact-form {
+    padding: 25px;
+  }
+
+  .footer-top {
+    flex-direction: column;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+  }
+}
+
+@media(max-width:420px) {
+  .hero h1 {
+    font-size: 55px;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  .project-image,
+  .project-card:nth-child(even) .project-image {
+    height: 280px;
+  }
+
+  .contact-intro {
+    font-size: 29px;
+  }
+
+  .intro-meta {
+    gap: 25px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<div id="loader">
- <div class="loader-mark">CRAFT</div>
- <div style="font-size:9px;letter-spacing:5px;color:#aaa;margin-top:8px">INFRA & DESIGN</div>
- <div class="loader-line"></div>
+<!-- LOADER -->
+
+<div class="loader" id="loader">
+  <div class="loader-content">
+    <div class="loader-logo">CRAFT.</div>
+    <div class="loader-line"></div>
+    <p class="eyebrow" style="justify-content:center">Architecture & Design</p>
+  </div>
 </div>
 
-<header id="header">
- <div class="container nav">
-  <a class="logo" href="index.html">
-   <div class="logo-symbol"><span>C</span></div>
-   <div class="logo-text">
-    <strong>CRAFT INFRA</strong>
-    <small>& DESIGN</small>
-   </div>
-  </a>
+<!-- NAVIGATION -->
 
-  <nav class="nav-links" id="navLinks">
-   <a href="index.html">Home</a>
-   <a href="about.html">About</a>
-   <a href="services.html">Services</a>
-   <a href="work.html">Our Work</a>
-   <a href="projects.html">Projects</a>
-   <a href="contact.html">Contact</a>
-  </nav>
+<header class="header" id="header">
+  <div class="container nav">
 
-  <a class="btn nav-contact" href="contact.html"><span>Start a Project ↗</span></a>
-  <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
- </div>
+    <a href="#home" class="logo" aria-label="Craft Infra home">
+      <strong>CRAFT.</strong>
+      <span>INFRA & DESIGN</span>
+    </a>
+
+    <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#projects">Projects</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <a href="#contact" class="nav-cta">Start a Project ↗</a>
+
+    <button class="menu-toggle" id="menuToggle"
+      aria-label="Open navigation menu"
+      aria-expanded="false">
+      ☰
+    </button>
+
+  </div>
 </header>
 
 <main>
 
-<section class="hero">
- <div class="hero-bg"></div>
- <div class="hero-grid"></div>
- <div class="hero-outline">CRAFT</div>
+<!-- HERO -->
 
- <div class="container">
-  <div class="hero-content">
-   <div class="hero-kicker">Crafting Spaces. Creating Legacies.</div>
-   <h1>DESIGNING<br><em>BEYOND</em> EXPECTATIONS.</h1>
-   <p class="hero-desc">
-    Thoughtful architecture. Refined design. Reliable execution.
-    We transform ideas into spaces that inspire, function and last.
-   </p>
-   <div class="hero-actions">
-    <a class="btn btn-solid" href="projects.html"><span>Explore Projects ↗</span></a>
-    <a class="btn" href="contact.html"><span>Discuss Your Vision ↗</span></a>
-   </div>
-  </div>
- </div>
+<section class="hero" id="home">
 
- <div class="hero-bottom">
-  <span>CRAFT INFRA & DESIGN</span>
-  <span class="scroll-cue">SCROLL TO EXPLORE</span>
- </div>
-</section>
+  <div class="hero-image"></div>
+  <div class="hero-grid"></div>
 
-<section class="section intro">
- <div class="container intro-grid">
-  <div class="intro-image reveal">
-   <img src="1794231761624.jpg" alt="Architectural building design">
-   <div class="intro-image-tag">
-    <strong>Designed with Purpose.</strong>
-    <small>CRAFT INFRA & DESIGN</small>
-   </div>
-  </div>
+  <div class="container hero-content">
 
-  <div class="intro-copy reveal">
-   <div class="eyebrow">Who We Are</div>
-   <h2>We shape spaces.<br><span class="gold">We build your vision.</span></h2>
-   <p>
-    CRAFT INFRA & DESIGN brings architecture, planning, design and construction
-    together under one vision. Every project begins with understanding the
-    people, purpose and possibilities behind a space.
-   </p>
-   <p>
-    From initial concepts and detailed drawings to 3D visualisation and
-    on-site execution, our focus is on thoughtful design and dependable work.
-   </p>
-   <div class="signature">
-    <strong>Er. Saif Ali</strong>
-    <small>ENGINEER · CRAFT INFRA & DESIGN</small>
-   </div>
-   <br>
-   <a class="btn" href="about.html"><span>Discover Our Story ↗</span></a>
-  </div>
- </div>
-</section>
-
-<section class="stats">
- <div class="container stats-grid">
-  <div class="stat reveal"><strong>01</strong><span>One Complete Vision</span></div>
-  <div class="stat reveal"><strong>360°</strong><span>Design to Execution</span></div>
-  <div class="stat reveal"><strong>3D</strong><span>Visual Planning</span></div>
-  <div class="stat reveal"><strong>∞</strong><span>Creative Possibilities</span></div>
- </div>
-</section>
-
-<section class="section">
- <div class="container">
-  <div class="section-head reveal">
-   <div class="eyebrow">What We Do</div>
-   <h2>Spaces designed<br>around <span class="gold">your life.</span></h2>
-   <p>
-    A complete range of architectural, design and construction services
-    tailored to your project requirements.
-   </p>
-  </div>
-
-  <div class="services-grid">
-   <a class="service-card reveal" href="services.html">
-    <span class="service-number">01 / 08</span><span class="service-arrow">↗</span>
-    <div class="service-icon">⌂</div>
-    <h3>Architecture & Planning</h3>
-    <p>Functional layouts, architectural drawings and thoughtful space planning.</p>
-   </a>
-   <a class="service-card reveal" href="services.html">
-    <span class="service-number">02 / 08</span><span class="service-arrow">↗</span>
-    <div class="service-icon">◇</div>
-    <h3>3D Elevation & Views</h3>
-    <p>Realistic 3D exterior views to help visualise your future space.</p>
-   </a>
-   <a class="service-card reveal" href="services.html">
-    <span class="service-number">03 / 08</span><span class="service-arrow">↗</span>
-    <div class="service-icon">▱</div>
-    <h3>Interior Design</h3>
-    <p>Balanced interiors with considered materials, lighting and details.</p>
-   </a>
-   <a class="service-card reveal" href="services.html">
-    <span class="service-number">04 / 08</span><span class="service-arrow">↗</span>
-    <div class="service-icon">▦</div>
-    <h3>Construction & Execution</h3>
-    <p>Coordinated construction work with attention to quality and detail.</p>
-   </a>
-   <a class="service-card reveal" href="services.html">
-    <span class="service-number">05 / 08</span><span class="service-arrow">↗</span>
-    <div class="service-icon">↻</div>
-    <h3>Renovation & Remodeling</h3>
-    <p>Reimagine existing spaces with practical and modern improvements.</p>
-   </a>
-   <a class="service-card reveal" href="services.html">
-    <span class="service-number">06 / 08</span><span class="service-arrow">↗</span>
-    <div class="service-icon">✧</div>
-    <h3>Finishing & Details</h3>
-    <p>Finishing touches that bring character, comfort and completeness.</p>
-   </a>
-   <a class="service-card reveal" href="services.html">
-    <span class="service-number">07 / 08</span><span class="service-arrow">↗</span>
-    <div class="service-icon">▤</div>
-    <h3>Turnkey Projects</h3>
-    <p>Integrated project coordination from planning through completion.</p>
-   </a>
-   <a class="service-card reveal" href="services.html">
-    <span class="service-number">08 / 08</span><span class="service-arrow">↗</span>
-    <div class="service-icon">⌗</div>
-    <h3>Drawing & Documentation</h3>
-    <p>Detailed project drawings and documentation for informed decisions.</p>
-   </a>
-  </div>
- </div>
-</section>
-
-<section class="feature">
- <div class="container">
-  <div class="feature-content reveal">
-   <div class="eyebrow">A Better Way to Build</div>
-   <h2>Every detail<br>has a <span class="gold">purpose.</span></h2>
-   <p>
-    Great spaces are not created by appearance alone. They combine
-    practical planning, thoughtful design, material understanding and
-    careful execution.
-   </p>
-   <a href="about.html" class="btn"><span>Our Approach ↗</span></a>
-  </div>
- </div>
-</section>
-
-<section class="section">
- <div class="container">
-  <div class="section-head reveal">
-   <div class="eyebrow">Design Inspiration</div>
-   <h2>Ideas that inspire.<br><span class="gold">Possibilities that grow.</span></h2>
-   <p>
-    Explore architectural and interior references that reflect the design
-    direction and visual possibilities we love.
-   </p>
-  </div>
-
-  <div class="gallery-grid">
-   <a class="gallery-item reveal" href="projects.html">
-    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85" alt="Modern luxury house inspiration">
-    <div class="gallery-label"><small>01 / Architecture</small>Modern Residence</div>
-   </a>
-   <a class="gallery-item reveal" href="projects.html">
-    <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85" alt="Interior living room inspiration">
-    <div class="gallery-label"><small>02 / Interior</small>Living Spaces</div>
-   </a>
-   <a class="gallery-item reveal" href="projects.html">
-    <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=85" alt="Modern home exterior inspiration">
-    <div class="gallery-label"><small>03 / Exterior</small>Modern Facade</div>
-   </a>
-   <a class="gallery-item reveal" href="projects.html">
-    <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=85" alt="Premium interior inspiration">
-    <div class="gallery-label"><small>04 / Interiors</small>Refined Details</div>
-   </a>
-   <a class="gallery-item reveal" href="projects.html">
-    <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=85" alt="Contemporary architecture inspiration">
-    <div class="gallery-label"><small>05 / Design</small>Contemporary Living</div>
-   </a>
-  </div>
-  <p class="gallery-note">
-   Note: External photographs are used as design inspiration and are not represented
-   as completed projects of CRAFT INFRA & DESIGN.
-  </p>
-  <div style="margin-top:30px">
-   <a class="btn" href="projects.html"><span>View Project Gallery ↗</span></a>
-  </div>
- </div>
-</section>
-
-<section class="section team">
- <div class="container">
-  <div class="section-head reveal">
-   <div class="eyebrow">The People Behind the Vision</div>
-   <h2>Leadership & <span class="gold">Expertise.</span></h2>
-   <p>
-    The people who guide the vision, bring ideas together and shape the
-    direction of CRAFT INFRA & DESIGN.
-   </p>
-  </div>
-
-  <div class="team-grid">
-   <article class="team-card reveal">
-    <div class="team-photo">
-     <div class="team-placeholder">
-      <span>D</span>
-      <small>DIRECTOR</small>
-      <em>Portrait to be added</em>
-     </div>
+    <div class="eyebrow hero-label">
+      Architecture · Engineering · Construction
     </div>
-    <div class="team-info">
-     <small>Leadership</small>
-     <h3>Director</h3>
-     <p>Guiding the company's vision, direction and overall development.</p>
-    </div>
-   </article>
 
-   <article class="team-card reveal">
-    <div class="team-photo">
-     <div class="team-placeholder">
-      <span>P</span>
-      <small>PRODUCER</small>
-      <em>Portrait to be added</em>
-     </div>
-    </div>
-    <div class="team-info">
-     <small>Creative Direction</small>
-     <h3>Producer</h3>
-     <p>Supporting creative coordination and the presentation of ideas.</p>
-    </div>
-   </article>
+    <h1>
+      <span>CRAFTING</span>
+      <span class="outline">SPACES.</span>
+      <span>DEFINING</span>
+      <span class="gold">LEGACIES.</span>
+    </h1>
 
-   <article class="team-card reveal">
-    <div class="team-photo">
- <img
-  src="https://raw.githubusercontent.com/mradnanhaiking-afk/CRAFT-INFRA-DESIGN-/refs/heads/main/WhatsApp%20Image%202026-12-05%20at%2011.28.33%20AM.jpeg"
-  alt="Er. Saif Ali"
-  loading="eager">
-</div>
-    <div class="team-info">
-     <small>Engineering & Design</small>
-     <h3>Er. Saif Ali</h3>
-     <p>Engineering vision, planning and design coordination at CRAFT INFRA & DESIGN.</p>
+    <p class="hero-description">
+      Architecture, engineering and construction shaped
+      around precision, creativity and timeless design.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#projects" class="btn btn-primary">
+        Explore Our Work ↗
+      </a>
+
+      <a href="#contact" class="btn btn-outline">
+        Start a Project ↗
+      </a>
     </div>
-   </article>
+
   </div>
- </div>
+
+  <div class="hero-bottom">
+    <span class="hero-index">01 / CRAFT INFRA & DESIGN</span>
+    <span class="scroll-indicator">Scroll to Discover</span>
+  </div>
+
 </section>
 
-<section class="section">
- <div class="container why-grid">
-  <div class="why-image reveal">
-   <img src="file_00000000c7a88211903240506bc1a716.png" alt="Construction and project execution">
+<!-- ABOUT -->
+
+<section class="intro" id="about">
+
+  <div class="container intro-grid">
+
+    <div>
+      <span class="eyebrow">Our Philosophy</span>
+    </div>
+
+    <div class="intro-content">
+
+      <h2 class="section-title">
+        Beyond Buildings.
+        <span class="gold">Beyond Expectations.</span>
+      </h2>
+
+      <p class="section-copy">
+        We believe architecture is more than the creation
+        of structures. It is the art of shaping environments
+        that inspire, connect and endure.
+
+        From architectural concepts to construction execution,
+        we bring creativity and technical thinking together.
+      </p>
+
+      <div class="intro-meta">
+        <div>
+          <strong>01</strong>
+          <span>Thoughtful Design</span>
+        </div>
+        <div>
+          <strong>02</strong>
+          <span>Engineering Precision</span>
+        </div>
+        <div>
+          <strong>03</strong>
+          <span>Quality Execution</span>
+        </div>
+      </div>
+
+    </div>
+
   </div>
-  <div class="reveal">
-   <div class="eyebrow">Why Craft Infra & Design</div>
-   <div class="section-head" style="margin-bottom:15px">
-    <h2>Built on ideas.<br><span class="gold">Driven by detail.</span></h2>
-    <p>We believe a successful project needs more than a good-looking design. It needs a clear plan and attention at every stage.</p>
-   </div>
-   <div class="why-list">
-    <div class="why-item"><b>01</b><div><h4>Thoughtful Planning</h4><p>Design decisions shaped around the project and its practical needs.</p></div></div>
-    <div class="why-item"><b>02</b><div><h4>Design-Led Approach</h4><p>Visual clarity and functional thinking from the early stages.</p></div></div>
-    <div class="why-item"><b>03</b><div><h4>Coordinated Execution</h4><p>Attention to site coordination, details and project requirements.</p></div></div>
-    <div class="why-item"><b>04</b><div><h4>Client-Focused Communication</h4><p>Clear discussions to understand expectations and project scope.</p></div></div>
-   </div>
-  </div>
- </div>
+
 </section>
 
-<section class="cta">
- <div class="container cta-content reveal">
-  <div class="eyebrow" style="justify-content:center">Your Vision Starts Here</div>
-  <h2>Let's create something<br><span class="gold">remarkable.</span></h2>
-  <p>
-   Have a project in mind? Let's discuss your requirements and explore
-   the right design and execution possibilities.
-  </p>
-  <a href="contact.html" class="btn btn-solid"><span>Start Your Project ↗</span></a>
- </div>
+<!-- REAL THREE.JS EXPERIENCE -->
+
+<section class="experience" id="experience">
+
+  <canvas id="villaCanvas"
+    aria-label="Interactive three-dimensional architectural villa visualization">
+  </canvas>
+
+  <div class="experience-overlay">
+    <div class="container">
+      <div class="experience-copy">
+
+        <span class="eyebrow">The Art of Architecture</span>
+
+        <h2 class="section-title">
+          Design In
+          <span class="gold">Another Dimension.</span>
+        </h2>
+
+        <p>
+          Explore an architectural concept through a real-time
+          interactive 3D environment. Thoughtful proportions,
+          structure and material define the experience.
+        </p>
+
+        <a href="#projects" class="btn btn-primary">
+          Discover Our Approach ↗
+        </a>
+
+        <div class="experience-tag">
+          REAL-TIME WEBGL · THREE.JS
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- SERVICES -->
+
+<section class="services" id="services">
+
+  <div class="container">
+
+    <div class="services-heading">
+
+      <div>
+        <span class="eyebrow">Our Expertise</span>
+        <h2 class="section-title">
+          Spaces Built
+          <span class="gold">With Purpose.</span>
+        </h2>
+      </div>
+
+      <p class="section-copy">
+        Integrated design and construction capabilities
+        to support your vision from concept to completion.
+      </p>
+
+    </div>
+
+    <div class="services-grid">
+
+      <article class="service-card">
+        <span class="service-number">01</span>
+        <span class="service-arrow">↗</span>
+        <h3>Architectural Design</h3>
+        <p>Thoughtful spatial planning, architectural concepts and building design.</p>
+      </article>
+
+      <article class="service-card">
+        <span class="service-number">02</span>
+        <span class="service-arrow">↗</span>
+        <h3>Interior Design</h3>
+        <p>Interior environments combining material, lighting, comfort and function.</p>
+      </article>
+
+      <article class="service-card">
+        <span class="service-number">03</span>
+        <span class="service-arrow">↗</span>
+        <h3>Structural Planning</h3>
+        <p>Structural design coordination and practical engineering planning.</p>
+      </article>
+
+      <article class="service-card">
+        <span class="service-number">04</span>
+        <span class="service-arrow">↗</span>
+        <h3>3D Visualization</h3>
+        <p>Architectural visualizations that help communicate design intent.</p>
+      </article>
+
+      <article class="service-card">
+        <span class="service-number">05</span>
+        <span class="service-arrow">↗</span>
+        <h3>Residential Construction</h3>
+        <p>Residential building execution with attention to quality and detail.</p>
+      </article>
+
+      <article class="service-card">
+        <span class="service-number">06</span>
+        <span class="service-arrow">↗</span>
+        <h3>Commercial Construction</h3>
+        <p>Functional commercial spaces planned around operational needs.</p>
+      </article>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- PROJECTS -->
+
+<section class="projects" id="projects">
+
+  <div class="container">
+
+    <div class="projects-heading">
+
+      <div>
+        <span class="eyebrow">Selected Visual References</span>
+        <h2 class="section-title">
+          Architecture
+          <span class="gold">In Focus.</span>
+        </h2>
+      </div>
+
+      <div class="filters" aria-label="Filter project imagery">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="residential">Residential</button>
+        <button class="filter-btn" data-filter="interior">Interior</button>
+        <button class="filter-btn" data-filter="commercial">Commercial</button>
+      </div>
+
+    </div>
+
+    <div class="project-grid">
+
+      <article class="project-card" data-category="residential">
+        <div class="project-image">
+          <img
+            src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85"
+            alt="Contemporary luxury residential architecture"
+            loading="lazy">
+        </div>
+        <div class="project-info">
+          <div>
+            <h3>Modern Residence</h3>
+            <p>Contemporary Residential Architecture</p>
+          </div>
+          <span>01 / RESIDENTIAL</span>
+        </div>
+      </article>
+
+      <article class="project-card" data-category="interior">
+        <div class="project-image">
+          <img
+            src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85"
+            alt="Contemporary luxury interior design"
+            loading="lazy">
+        </div>
+        <div class="project-info">
+          <div>
+            <h3>Living Spaces</h3>
+            <p>Interior Design Reference</p>
+          </div>
+          <span>02 / INTERIOR</span>
+        </div>
+      </article>
+
+      <article class="project-card" data-category="commercial">
+        <div class="project-image">
+          <img
+            src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=85"
+            alt="Modern commercial building architecture"
+            loading="lazy">
+        </div>
+        <div class="project-info">
+          <div>
+            <h3>Urban Architecture</h3>
+            <p>Commercial Architecture Reference</p>
+          </div>
+          <span>03 / COMMERCIAL</span>
+        </div>
+      </article>
+
+      <article class="project-card" data-category="residential">
+        <div class="project-image">
+          <img
+            src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=85"
+            alt="Modern luxury residential exterior"
+            loading="lazy">
+        </div>
+        <div class="project-info">
+          <div>
+            <h3>Minimal Residence</h3>
+            <p>Residential Design Reference</p>
+          </div>
+          <span>04 / RESIDENTIAL</span>
+        </div>
+      </article>
+
+    </div>
+
+    <p style="color:var(--muted);font-size:10px;margin-top:35px;line-height:1.8">
+      Images shown are visual references, not verified completed CRAFT INFRA & DESIGN projects.
+    </p>
+
+  </div>
+
+</section>
+
+<!-- PHILOSOPHY -->
+
+<section class="philosophy">
+
+  <div class="container">
+
+    <div class="philosophy-content">
+
+      <span class="eyebrow">Our Design Approach</span>
+
+      <h2 class="section-title">
+        Form Follows
+        <span class="gold">Vision.</span>
+        Quality Follows
+        <span class="gold">Commitment.</span>
+      </h2>
+
+      <p>
+        Every project deserves an individual approach.
+        We focus on understanding requirements, exploring
+        possibilities and translating ideas into practical
+        architectural solutions.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- PROCESS -->
+
+<section class="process" id="process">
+
+  <div class="container">
+
+    <div class="process-heading">
+      <span class="eyebrow">How We Work</span>
+      <h2 class="section-title">
+        From Vision
+        <span class="gold">To Reality.</span>
+      </h2>
+    </div>
+
+    <div class="process-list">
+
+      <article class="process-item">
+        <span class="number">01</span>
+        <h3>Consultation</h3>
+        <p>Understand your vision, project requirements and expectations.</p>
+      </article>
+
+      <article class="process-item">
+        <span class="number">02</span>
+        <h3>Concept Development</h3>
+        <p>Explore design directions, ideas and spatial possibilities.</p>
+      </article>
+
+      <article class="process-item">
+        <span class="number">03</span>
+        <h3>Planning & Design</h3>
+        <p>Develop architectural and technical planning for the project.</p>
+      </article>
+
+      <article class="process-item">
+        <span class="number">04</span>
+        <h3>Execution</h3>
+        <p>Coordinate the implementation and construction process.</p>
+      </article>
+
+      <article class="process-item">
+        <span class="number">05</span>
+        <h3>Project Handover</h3>
+        <p>Complete the agreed project scope and hand over the finished work.</p>
+      </article>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+  <div class="container">
+
+    <span class="eyebrow">Let's Build Something</span>
+
+    <h2 class="section-title">
+      Have A Vision?
+      <span class="gold">Let's Create It.</span>
+    </h2>
+
+    <div class="contact-grid">
+
+      <div>
+
+        <p class="contact-intro">
+          Every meaningful space begins with a conversation.
+          Tell us about your next project.
+        </p>
+
+        <div class="contact-details">
+
+          <div class="contact-detail">
+            <small>Contact Person</small>
+            <p>Er Saif Ali</p>
+          </div>
+
+          <div class="contact-detail">
+            <small>Email Address</small>
+            <a href="mailto:craftinfradesign.rmc@gmail.com">
+              craftinfradesign.rmc@gmail.com
+            </a>
+          </div>
+
+          <div class="contact-detail">
+            <small>Phone Number</small>
+            <a href="tel:+918521579125">
+              +91 85215 79125
+            </a>
+          </div>
+
+          <div class="contact-detail">
+            <small>Direct Communication</small>
+            <a href="https://wa.me/918521579125"
+              target="_blank" rel="noopener">
+              WhatsApp ↗
+            </a>
+          </div>
+
+        </div>
+
+      </div>
+
+      <form class="contact-form" id="contactForm">
+
+        <h3>Start A Conversation.</h3>
+
+        <div class="form-group">
+          <label for="name">YOUR NAME</label>
+          <input type="text" id="name" name="name"
+            placeholder="Full name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="email">EMAIL ADDRESS</label>
+          <input type="email" id="email" name="email"
+            placeholder="Your email" required>
+        </div>
+
+        <div class="form-group">
+          <label for="type">PROJECT TYPE</label>
+          <select id="type" name="type" required>
+            <option value="">Select project type</option>
+            <option>Residential Architecture</option>
+            <option>Interior Design</option>
+            <option>Commercial Construction</option>
+            <option>3D Visualization</option>
+            <option>Structural Planning</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="location">PROJECT LOCATION</label>
+          <input type="text" id="location" name="location"
+            placeholder="City / Location" required>
+        </div>
+
+        <div class="form-group">
+          <label for="message">TELL US ABOUT YOUR PROJECT</label>
+          <textarea id="message" name="message"
+            placeholder="Describe your requirements..."
+            required></textarea>
+        </div>
+
+        <button class="btn btn-primary form-submit" type="submit">
+          Send Project Inquiry ↗
+        </button>
+
+        <p class="form-status" id="formStatus" aria-live="polite"></p>
+
+      </form>
+
+    </div>
+
+  </div>
+
 </section>
 
 </main>
 
-<footer>
- <div class="container">
-  <div class="footer-grid">
-   <div class="footer-about">
-    <a class="logo" href="index.html">
-     <div class="logo-symbol"><span>C</span></div>
-     <div class="logo-text">
-      <strong>CRAFT INFRA</strong>
-      <small>& DESIGN</small>
-     </div>
-    </a>
-    <p>
-     Turning visions into reality through thoughtful architecture,
-     refined design and dependable execution.
-    </p>
-   </div>
+<!-- FOOTER -->
 
-   <div class="footer-col">
-    <h4>Explore</h4>
-    <a href="index.html">Home</a>
-    <a href="about.html">About Us</a>
-    <a href="services.html">Our Services</a>
-    <a href="work.html">Our Work</a>
-    <a href="projects.html">Projects</a>
-    <a href="contact.html">Contact</a>
-   </div>
+<footer class="footer">
 
-   <div class="footer-col">
-    <h4>Our Services</h4>
-    <a href="services.html">Architecture & Planning</a>
-    <a href="services.html">3D Elevation</a>
-    <a href="services.html">Interior Design</a>
-    <a href="services.html">Construction</a>
-    <a href="services.html">Renovation</a>
-    <a href="services.html">Turnkey Projects</a>
-   </div>
+  <div class="container">
 
-   <div class="footer-col">
-    <h4>Get In Touch</h4>
-    <p>CRAFT INFRA & DESIGN</p>
-    <a href="mailto:craftinfradesign.rmc@gmail.com">craftinfradesign.rmc@gmail.com</a>
-    <a href="tel:+918521579125">+91 85215 79125</a>
-    <a href="https://www.instagram.com/craftinfra.ranchi?vrfl=eDRmZzF1d2h2cXBu" target="_blank" rel="noopener">Instagram ↗</a>
-    <a href="https://wa.me/918521579125" target="_blank" rel="noopener">WhatsApp ↗</a>
-   </div>
+    <div class="footer-top">
+
+      <div>
+        <h2 class="footer-title">CRAFT.</h2>
+        <p class="gold" style="font-size:9px;letter-spacing:3px;margin-top:8px">
+          INFRA & DESIGN
+        </p>
+      </div>
+
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#projects">Projects</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>© <span id="year"></span> CRAFT INFRA & DESIGN. All Rights Reserved.</p>
+      <p>ARCHITECTURE · ENGINEERING · DESIGN</p>
+    </div>
+
   </div>
 
-  <div class="footer-bottom">
-   <span>© <span id="year"></span> CRAFT INFRA & DESIGN. ALL RIGHTS RESERVED.</span>
-   <div class="socials">
-    <a href="https://www.instagram.com/craftinfra.ranchi?vrfl=eDRmZzF1d2h2cXBu" target="_blank" rel="noopener">INSTAGRAM ↗</a>
-    <a href="https://wa.me/918521579125" target="_blank" rel="noopener">WHATSAPP ↗</a>
-   </div>
-  </div>
- </div>
 </footer>
 
-<a class="whatsapp" href="https://wa.me/918521579125" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">✆</a>
+<a href="https://wa.me/918521579125"
+  class="whatsapp"
+  target="_blank"
+  rel="noopener"
+  aria-label="Contact Craft Infra on WhatsApp">
+  <svg width="25" height="25" viewBox="0 0 24 24"
+    fill="none" stroke="currentColor"
+    stroke-width="1.8" stroke-linecap="round"
+    stroke-linejoin="round" aria-hidden="true">
+    <path d="M20 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20l1.2-4.4A8.4 8.4 0 1 1 20 11.5Z"/>
+    <path d="M8 9c.5 2.3 2.5 4.3 5 5l1.5-1 2 1"/>
+  </svg>
+</a>
+
+<!-- LIBRARIES -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+
+<!-- THREE.JS -->
+
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.167.1/build/three.module.js';
+
+const canvas = document.getElementById('villaCanvas');
+
+let renderer, scene, camera, villa;
+let animationFrame;
+let mouseX = 0;
+let mouseY = 0;
+let targetX = 0;
+let targetY = 0;
+
+const reducedMotion = window.matchMedia(
+  '(prefers-reduced-motion: reduce)'
+).matches;
+
+function createMaterial(color, roughness = .65, metalness = 0) {
+  return new THREE.MeshStandardMaterial({
+    color,
+    roughness,
+    metalness
+  });
+}
+
+function createBox(parent, x, y, z, w, h, d, material) {
+  const mesh = new THREE.Mesh(
+    new THREE.BoxGeometry(w, h, d),
+    material
+  );
+
+  mesh.position.set(x, y, z);
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+
+  parent.add(mesh);
+  return mesh;
+}
+
+function createVilla() {
+
+  const group = new THREE.Group();
+
+  const ivory = createMaterial('#d5d0c3');
+  const stone = createMaterial('#827e72');
+  const glass = new THREE.MeshPhysicalMaterial({
+    color: '#52646a',
+    metalness: .35,
+    roughness: .15,
+    transparent: true,
+    opacity: .8
+  });
+
+  const dark = createMaterial('#292d29');
+
+  // Foundation
+
+  createBox(group, 0, -.12, 0, 8.8, .24, 5.8, stone);
+
+  // Ground floor
+
+  createBox(group, 0, 1, 0, 7.5, 2, 4.5, ivory);
+
+  // Upper floor
+
+  createBox(group, 0, 3.05, -.2, 6.4, 2.1, 3.8, ivory);
+
+  // Horizontal roof slabs
+
+  createBox(group, 0, 2.08, 0, 8.2, .17, 5, dark);
+  createBox(group, 0, 4.15, -.2, 7, .2, 4.3, dark);
+
+  // Glass facade
+
+  createBox(group, -1.4, 1, 2.27, 2.5, 1.55, .035, glass);
+  createBox(group, 1.55, 1, 2.27, 1.9, 1.55, .035, glass);
+
+  createBox(group, -1.3, 3.05, 1.75, 2.4, 1.6, .04, glass);
+  createBox(group, 1.3, 3.05, 1.75, 2.4, 1.6, .04, glass);
+
+  // Vertical facade fins
+
+  for (let i = 0; i < 5; i++) {
+    createBox(
+      group,
+      -2.5 + i * 1.05,
+      3.05,
+      1.82,
+      .045,
+      1.9,
+      .12,
+      dark
+    );
+  }
+
+  // Entrance columns
+
+  createBox(group, -2.9, 1, 2.55, .16, 2, .3, dark);
+  createBox(group, 2.9, 1, 2.55, .16, 2, .3, dark);
+
+  // Architectural side walls
+
+  createBox(group, -3.8, 1.15, -.4, .2, 2.3, 3.8, stone);
+
+  // Terrace pergola
+
+  createBox(group, 2.7, 4.9, -.8, 2.4, .12, 2.2, dark);
+
+  for (let i = 0; i < 4; i++) {
+    createBox(
+      group,
+      1.65 + i * .7,
+      5.15,
+      -.8,
+      .09,
+      .5,
+      2.1,
+      dark
+    );
+  }
+
+  // Landscape platforms
+
+  createBox(group, 0, -.28, 3.3, 10, .12, 1, stone);
+
+  // Landscaping
+
+  const treeMaterial = createMaterial('#39483a');
+
+  for (let i = 0; i < 6; i++) {
+
+    const x = -5 + i * 2;
+    const z = i % 2 === 0 ? 4.2 : -3.5;
+
+    const trunk = new THREE.Mesh(
+      new THREE.CylinderGeometry(.08,.13,1.2,8),
+      dark
+    );
+
+    trunk.position.set(x,.5,z);
+    group.add(trunk);
+
+    const crown = new THREE.Mesh(
+      new THREE.SphereGeometry(.65,12,10),
+      treeMaterial
+    );
+
+    crown.position.set(x,1.3,z);
+    crown.castShadow = true;
+    group.add(crown);
+  }
+
+  // Exterior lighting strips
+
+  const goldMaterial = new THREE.MeshStandardMaterial({
+    color: '#c5a46d',
+    emissive: '#6d4e20',
+    emissiveIntensity: .7
+  });
+
+  createBox(group, 0, 2.17, 2.55, 7.5, .025, .035, goldMaterial);
+
+  return group;
+}
+
+function init3D() {
+
+  try {
+
+    scene = new THREE.Scene();
+    scene.background = new THREE.Color('#171915');
+    scene.fog = new THREE.Fog('#171915', 13, 28);
+
+    camera = new THREE.PerspectiveCamera(
+      38,
+      canvas.clientWidth / canvas.clientHeight,
+      .1,
+      100
+    );
+
+    camera.position.set(10, 7, 13);
+    camera.lookAt(0, 1.5, 0);
+
+    renderer = new THREE.WebGLRenderer({
+      canvas,
+      antialias: true,
+      alpha: false,
+      powerPreference: 'low-power'
+    });
+
+    renderer.setPixelRatio(
+      Math.min(window.devicePixelRatio, 1.5)
+    );
+
+    renderer.setSize(
+      canvas.clientWidth,
+      canvas.clientHeight
+    );
+
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
+
+    scene.add(new THREE.AmbientLight('#d9d2c2', 1.5));
+
+    const sun = new THREE.DirectionalLight('#ffe4b5', 3);
+    sun.position.set(5, 10, 7);
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(1024,1024);
+    scene.add(sun);
+
+    const fill = new THREE.PointLight('#8d9caa', 2, 20);
+    fill.position.set(-7, 4, -4);
+    scene.add(fill);
+
+    const ground = new THREE.Mesh(
+      new THREE.PlaneGeometry(100,100),
+      createMaterial('#252720')
+    );
+
+    ground.rotation.x = -Math.PI / 2;
+    ground.position.y = -.4;
+    ground.receiveShadow = true;
+    scene.add(ground);
+
+    // Grid reference
+
+    const grid = new THREE.GridHelper(
+      35, 35, '#635b48', '#363932'
+    );
+
+    grid.position.y = -.38;
+    scene.add(grid);
+
+    villa = createVilla();
+    villa.position.y = 0;
+    scene.add(villa);
+
+    const resize = () => {
+
+      if (!renderer || !camera) return;
+
+      const width = canvas.clientWidth;
+      const height = canvas.clientHeight;
+
+      camera.aspect = width / height;
+      camera.updateProjectionMatrix();
+
+      renderer.setSize(width,height);
+    };
+
+    window.addEventListener('resize',resize);
+
+    const experience = document.getElementById('experience');
+
+    experience.addEventListener('pointermove', e => {
+
+      const rect = experience.getBoundingClientRect();
+
+      mouseX = (e.clientX - rect.left) / rect.width - .5;
+      mouseY = (e.clientY - rect.top) / rect.height - .5;
+
+    });
+
+    experience.addEventListener('pointerleave', () => {
+      mouseX = 0;
+      mouseY = 0;
+    });
+
+    function animate() {
+
+      animationFrame = requestAnimationFrame(animate);
+
+      targetX += (mouseX - targetX) * .035;
+      targetY += (mouseY - targetY) * .035;
+
+      if (villa && !reducedMotion) {
+        villa.rotation.y = targetX * .22;
+      }
+
+      if (!reducedMotion) {
+        camera.position.x = 10 + targetX * 1.1;
+        camera.position.y = 7 - targetY * .6;
+        camera.lookAt(0,1.5,0);
+      }
+
+      renderer.render(scene,camera);
+    }
+
+    animate();
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        cancelAnimationFrame(animationFrame);
+      } else {
+        animate();
+      }
+    });
+
+  } catch(error) {
+
+    console.error('Three.js initialization failed:',error);
+    canvas.style.display = 'none';
+
+  }
+
+}
+
+init3D();
+
+</script>
+
+<!-- WEBSITE INTERACTIONS -->
 
 <script>
-window.addEventListener('load',()=>{
- setTimeout(()=>document.getElementById('loader').classList.add('hide'),650);
-});
+document.addEventListener('DOMContentLoaded', () => {
 
-const header=document.getElementById('header');
-window.addEventListener('scroll',()=>{
- header.classList.toggle('scrolled',window.scrollY>50);
-});
+  const loader = document.getElementById('loader');
+  const header = document.getElementById('header');
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
 
-const menuToggle=document.getElementById('menuToggle');
-const navLinks=document.getElementById('navLinks');
+  const reducedMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  ).matches;
 
-menuToggle.addEventListener('click',()=>{
- navLinks.classList.toggle('open');
- menuToggle.textContent=navLinks.classList.contains('open')?'×':'☰';
-});
+  document.getElementById('year').textContent =
+    new Date().getFullYear();
 
-document.querySelectorAll('.nav-links a').forEach(link=>{
- link.addEventListener('click',()=>{
-  navLinks.classList.remove('open');
-  menuToggle.textContent='☰';
- });
-});
+  // Loader
 
-const observer=new IntersectionObserver(entries=>{
- entries.forEach(entry=>{
-  if(entry.isIntersecting){
-   entry.target.classList.add('show');
-   observer.unobserve(entry.target);
+  window.addEventListener('load', () => {
+    setTimeout(() => loader.classList.add('done'), 450);
+  });
+
+  // Mobile navigation
+
+  function closeMenu() {
+    navLinks.classList.remove('open');
+    document.body.classList.remove('menu-open');
+    menuToggle.textContent = '☰';
+    menuToggle.setAttribute('aria-expanded','false');
+    menuToggle.setAttribute('aria-label','Open navigation menu');
   }
- });
-},{threshold:.12});
 
-document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+  menuToggle.addEventListener('click', () => {
 
-document.getElementById('year').textContent=new Date().getFullYear();
+    const isOpen = navLinks.classList.toggle('open');
+
+    document.body.classList.toggle('menu-open',isOpen);
+
+    menuToggle.textContent = isOpen ? '×' : '☰';
+    menuToggle.setAttribute('aria-expanded',String(isOpen));
+    menuToggle.setAttribute(
+      'aria-label',
+      isOpen ? 'Close navigation menu' : 'Open navigation menu'
+    );
+
+  });
+
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click',closeMenu);
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeMenu();
+  });
+
+  // Header scroll
+
+  function updateHeader() {
+    header.classList.toggle('scrolled',window.scrollY > 60);
+  }
+
+  window.addEventListener('scroll',updateHeader,{passive:true});
+  updateHeader();
+
+  // Project filters
+
+  const filterButtons = document.querySelectorAll('.filter-btn');
+  const projectCards = document.querySelectorAll('.project-card');
+
+  filterButtons.forEach(button => {
+
+    button.addEventListener('click', () => {
+
+      filterButtons.forEach(btn => btn.classList.remove('active'));
+      button.classList.add('active');
+
+      const filter = button.dataset.filter;
+
+      projectCards.forEach(card => {
+
+        const visible =
+          filter === 'all' ||
+          card.dataset.category === filter;
+
+        card.hidden = !visible;
+
+      });
+
+    });
+
+  });
+
+  // Contact form: opens the user's email application
+
+  const form = document.getElementById('contactForm');
+  const status = document.getElementById('formStatus');
+
+  form.addEventListener('submit', e => {
+
+    e.preventDefault();
+
+    if (!form.reportValidity()) return;
+
+    const data = new FormData(form);
+
+    const subject = encodeURIComponent(
+      'New Project Inquiry — CRAFT INFRA & DESIGN'
+    );
+
+    const body = encodeURIComponent(
+      'New website inquiry\n\n' +
+      'Name: ' + data.get('name') + '\n' +
+      'Email: ' + data.get('email') + '\n' +
+      'Project Type: ' + data.get('type') + '\n' +
+      'Location: ' + data.get('location') + '\n\n' +
+      'Message:\n' + data.get('message')
+    );
+
+    status.textContent =
+      'Opening your email application. Please send the prepared message to complete your inquiry.';
+
+    window.location.href =
+      'mailto:craftinfradesign.rmc@gmail.com?subject=' +
+      subject + '&body=' + body;
+
+  });
+
+  // Lenis smooth scrolling
+
+  if (!reducedMotion && window.Lenis) {
+
+    const lenis = new Lenis({
+      duration: 1.15,
+      smoothWheel: true,
+      wheelMultiplier: 0.85
+    });
+
+    if (window.gsap && window.ScrollTrigger) {
+
+      gsap.registerPlugin(ScrollTrigger);
+
+      lenis.on('scroll',ScrollTrigger.update);
+
+      gsap.ticker.add(time => {
+        lenis.raf(time * 1000);
+      });
+
+      gsap.ticker.lagSmoothing(0);
+
+    } else {
+
+      function raf(time) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+      }
+
+      requestAnimationFrame(raf);
+
+    }
+
+  }
+
+  // GSAP animation system
+
+  if (!reducedMotion && window.gsap && window.ScrollTrigger) {
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    gsap.utils.toArray(
+      '.intro-content, .services-heading, .service-card, .project-card, .philosophy-content, .process-item, .contact-grid'
+    ).forEach(element => {
+
+      gsap.from(element, {
+        y: 45,
+        opacity: 0,
+        duration: 1,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: element,
+          start: 'top 88%',
+          once: true
+        }
+      });
+
+    });
+
+    gsap.to('.hero-image',{
+      yPercent: 12,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '.hero',
+        start: 'top top',
+        end: 'bottom top',
+        scrub: true
+      }
+    });
+
+  } else {
+
+    document.querySelectorAll('.reveal').forEach(el => {
+      el.style.opacity = 1;
+    });
+
+  }
+
+  // Active navigation
+
+  const sections = document.querySelectorAll(
+    'main section[id]'
+  );
+
+  if ('IntersectionObserver' in window) {
+
+    const observer = new IntersectionObserver(entries => {
+
+      entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+          const id = entry.target.id;
+
+          navLinks.querySelectorAll('a').forEach(link => {
+            link.classList.toggle(
+              'active',
+              link.getAttribute('href') === '#' + id
+            );
+          });
+
+        }
+
+      });
+
+    },{
+      rootMargin: '-35% 0px -55% 0px'
+    });
+
+    sections.forEach(section => observer.observe(section));
+
+  }
+
+});
 </script>
 
 </body>
 </html>
+```
