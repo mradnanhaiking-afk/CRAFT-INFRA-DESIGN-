@@ -554,3 +554,48 @@ h3{font-size:clamp(27px,3vw,42px);line-height:.95}
 
 /* Page-hero overlay is an independent pseudo-element because interior pages do not use .hero. */
 .page-hero:before{content:"";position:absolute;inset:0;z-index:-1}
+
+/* Hard reset of the superseded cobalt experiment: final visual system is clay + carbon. */
+.hero,.home-hero,.page-hero{background:var(--ink);color:#fff}
+.home-hero .hero-media,.page-hero .hero-media{left:0;right:0;top:0;bottom:0;width:100%;inset:0;opacity:1}
+.home-hero .hero-media img{opacity:.88;filter:saturate(.68) contrast(1.08)}
+.page-hero .hero-media img{opacity:.78;filter:saturate(.68) contrast(1.08)}
+.home-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(22,25,23,.82),rgba(22,25,23,.55) 40%,rgba(22,25,23,.08) 78%),linear-gradient(0deg,rgba(22,25,23,.42),transparent 58%)}
+.page-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(22,25,23,.82),rgba(22,25,23,.24) 75%),linear-gradient(0deg,rgba(22,25,23,.72),transparent 65%)}
+.home-hero .eyebrow,.page-hero .eyebrow{color:#F0B09A}
+.home-hero .eyebrow:before,.page-hero .eyebrow:before{background:#F0B09A}
+.home-hero .accent,.page-hero .accent{color:#F0B09A}
+.home-hero .button{background:var(--oxide);border-color:var(--oxide);color:#fff}
+.home-hero .button:hover{background:var(--oxide-dark);border-color:var(--oxide-dark);color:#fff}
+.home-hero .button.secondary{background:transparent;border-color:rgba(255,255,255,.7);color:#fff}
+.home-hero .button.secondary:hover{background:#fff;border-color:#fff;color:var(--ink)}
+.page-hero{min-height:690px;padding:180px 0 105px;align-items:end}
+.page-hero h1{color:#fff}
+.home-intro h2 .accent{color:var(--oxide)}
+.service-row .number,.service-row .arrow{color:var(--oxide)}
+.statement{background:var(--ink);color:var(--paper);border:0}
+.statement .eyebrow{color:#F0B09A}.statement .eyebrow:before{background:#F0B09A}.statement h2{color:var(--paper)}
+.principles{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.principle .number,.process-step .number,.service-copy .number{color:var(--oxide)}
+.process-steps{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.project-info{border-bottom:1px solid var(--ink)}.project-info span{color:var(--oxide)}
+.filter{border-color:rgba(30,33,31,.32);color:var(--ink)}
+.filter.active,.filter:hover{background:var(--oxide);border-color:var(--oxide);color:#fff}
+.contact-item{border-top:1px solid var(--ink)}.contact-item small{color:var(--oxide)}
+.contact-form{background:var(--ink);color:var(--paper)}
+.form-heading .eyebrow{color:#F0B09A}.form-heading h3{color:var(--paper)}
+.submit-btn{background:var(--oxide);border-color:var(--oxide);color:#fff}
+.submit-btn:hover{background:var(--oxide-dark);border-color:var(--oxide-dark)}
+.cta-band{background:var(--oxide);color:#fff}
+.cta-band .eyebrow,.cta-band .eyebrow:before{color:#fff;background:#fff}
+.cta-band .accent{color:#F8C6B2}
+.cta-band .button{background:#fff;border-color:#fff;color:var(--ink)}
+.cta-band .button:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+.site-footer{background:#171A18;color:var(--paper)}.footer-col small{color:#F0A78E}
+.progress{background:var(--oxide)}.text-link{color:var(--oxide)}
+@media(max-width:620px){
+ .home-hero .hero-media,.page-hero .hero-media{left:0;right:0;width:100%;inset:0;opacity:1}
+ .home-hero .hero-media img{opacity:.88}.page-hero .hero-media img{opacity:.78}
+ .home-hero:before{background:linear-gradient(90deg,rgba(22,25,23,.82),rgba(22,25,23,.45)),linear-gradient(0deg,rgba(22,25,23,.52),transparent 62%)}
+ .page-hero:before{background:linear-gradient(90deg,rgba(22,25,23,.78),rgba(22,25,23,.28)),linear-gradient(0deg,rgba(22,25,23,.7),transparent 65%)}
+}
