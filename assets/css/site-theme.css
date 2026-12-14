@@ -262,3 +262,107 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}
 }
+
+/* 2026 MATERIAL STUDY — charcoal concrete / brushed brass / smoked glass */
+:root{
+ --paper:#1e1d1a;--paper-2:#292824;--white:#252420;--ink:#171614;--ink-2:#242320;
+ --muted:#aaa69e;--line:#494640;--timber:#b28a5b;--timber-dark:#c09a6d;--amber:#bd9565;
+ --sans:"Helvetica Neue",Arial,sans-serif;--display:"Helvetica Neue",Arial,sans-serif;
+}
+body{background:#1e1d1a;color:#eeece6;font-family:var(--sans)}
+.site-header{background:#171614;border-color:#393630}
+.brand strong{font-family:var(--sans);font-weight:600;letter-spacing:-.055em}
+.brand strong span,.section-kicker,.eyebrow-line{color:#bd9565}
+.nav-links a{color:#bcb8b0}
+.nav-links a[aria-current=page]:after{background:#bd9565}
+.nav-cta{border-color:#77634b}
+.nav-cta:hover{background:#bd9565;border-color:#bd9565}
+.home-hero{min-height:780px;background:#1b1a17;color:#f0eee8}
+.hero-copy-panel{padding-top:115px}
+.eyebrow{color:#bcb7ad}
+.eyebrow-line{background:#bd9565}
+.home-hero h1{font-size:clamp(76px,8.8vw,132px);font-weight:500;letter-spacing:-.075em}
+.home-hero h1 em{font-style:normal;color:#c4a47b;font-weight:400}
+.hero-copy-panel>p{color:#b8b4ab;max-width:390px}
+.button,.button-dark,.submit-btn{background:#bd9565;border-color:#bd9565;color:#171614}
+.button:hover,.button-dark:hover,.submit-btn:hover{background:transparent;color:#f2eee7;border-color:#bd9565}
+.plain-link span,.under-link span{color:#c4a47b}
+.hero-visual{min-height:780px;background:#33312c}
+.hero-visual:before{background:linear-gradient(90deg,rgba(24,23,20,.15),transparent 30%),linear-gradient(0deg,rgba(24,23,20,.7),transparent 45%)}
+.hero-visual>img{filter:saturate(.72) contrast(1.04);object-position:center}
+.hero-foot{color:#938e84}
+.hero-side-index{color:#a59f93}
+.intro-section{background:#1e1d1a;color:#eeece6}
+.intro-section .section-kicker,.section-heading .section-kicker,.leader-copy .section-kicker{color:#c09a6d}
+.intro-main h2{color:#f0eee8;font-weight:400;letter-spacing:-.065em}
+.intro-main h2 em{font-family:Georgia,serif;font-style:italic;color:#c2a17a}
+.intro-aside p{color:#b6b1a7}
+.under-link{color:#efede7;border-color:#555047}
+.dark-band{background:#282722;color:#f0eee8}
+.dark-band .section-kicker{color:#c09a6d}
+.dark-band h2 em{color:#c2a17a}
+.dark-band-inner>div:nth-child(2)>p{color:#b7b2a8}
+.capability-list{border-color:#514d44}
+.capability-list a{border-color:#514d44}
+.capability-list span,.capability-list i{color:#c09a6d}
+.capability-list b{font-family:var(--sans);font-size:19px;font-weight:500;color:#e8e5de;letter-spacing:-.025em}
+.button-light{border-color:#84735e;color:#f1eee7}
+.button-light:hover{color:#171614}
+.visual-section{background:#1e1d1a}
+.section-heading h2{color:#f1eee8;font-weight:400}
+.section-heading h2 em{font-family:Georgia,serif;color:#c2a17a}
+.visual-grid figure{background:#302e29}
+.visual-grid figcaption{background:rgba(23,22,20,.88)}
+.leader-section{background:#292722;color:#f0eee8}
+.leader-quote{color:#f1eee8;font-family:Georgia,serif}
+.leader-copy h2{color:#f1eee8}
+.leader-role{color:#c09a6d}
+.leader-copy>p:not(.leader-quote):not(.leader-role){color:#b7b2a8}
+.closing-cta{background:#1a1916;border-top:1px solid #4a443a}
+.closing-cta .section-kicker{color:#c09a6d}
+.closing-cta h2{color:#f1eee8;font-weight:400}
+.closing-cta h2 span{color:#c2a17a}
+.round-link{border-color:#a78a65;color:#d0b18a}
+.round-link:hover{background:#bd9565;color:#171614}
+.site-footer{background:#141310;border-top:1px solid #39352e}
+.footer-top>p,.footer-contact{color:#aaa59b}
+.footer-contact b{color:#f1eee8}
+.footer-bottom{border-color:#3d3932;color:#89847a}
+.footer-bottom a:hover{color:#c09a6d}
+.material-selector{position:absolute;z-index:4;right:25px;top:50%;transform:translateY(-50%);width:min(230px,35%);display:flex;flex-direction:column;gap:8px}
+.material-selector-label{display:flex;justify-content:space-between;padding:0 0 11px;color:#f1eee8;border-bottom:1px solid rgba(255,255,255,.45);font:9px/1.4 "IBM Plex Mono",monospace;letter-spacing:.12em}
+.material-selector-label span{color:#c6a77f}
+.material-swatch{position:relative;min-height:105px;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:3px;padding:13px 15px;border:1px solid rgba(255,255,255,.24);background:#33312b;color:#f6f3ec;text-align:left;cursor:pointer;isolation:isolate;transition:border-color .25s,transform .35s,filter .35s}
+.material-swatch:before,.material-swatch:after{content:"";position:absolute;inset:0;z-index:-1;transition:transform .5s,filter .5s}
+.material-swatch:after{opacity:.22;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");mix-blend-mode:soft-light}
+.material-swatch.concrete:before{background:radial-gradient(ellipse at 25% 30%,rgba(255,255,255,.18),transparent 42%),radial-gradient(ellipse at 80% 75%,rgba(0,0,0,.34),transparent 50%),repeating-linear-gradient(116deg,#77736b 0 2px,#6b675f 3px,#77736b 8px,#625f58 9px,#77736b 15px)}
+.material-swatch.brass:before{background:linear-gradient(112deg,#3d3022 0%,#9d7545 17%,#d2b17b 31%,#7a5934 43%,#c6a16a 57%,#6e512f 70%,#c6a16a 83%,#59432c 100%);background-size:170% 100%}
+.material-swatch.glass:before{background:linear-gradient(118deg,rgba(14,19,21,.97) 0%,rgba(83,91,89,.82) 24%,rgba(20,27,29,.95) 45%,rgba(128,134,127,.45) 58%,rgba(22,28,30,.98) 76%,#111516 100%),linear-gradient(0deg,transparent 48%,rgba(255,255,255,.28) 49%,transparent 50%)}
+.material-swatch>span{position:absolute;top:12px;left:14px;color:rgba(255,255,255,.78);font:9px "IBM Plex Mono",monospace}
+.material-swatch b{font:500 10px "IBM Plex Mono",monospace;letter-spacing:.12em}
+.material-swatch i{font:8px "IBM Plex Mono",monospace;letter-spacing:.09em;color:rgba(255,255,255,.72);font-style:normal}
+.material-swatch:hover,.material-swatch:focus-visible,.material-swatch.active{border-color:#d2b487;transform:translateX(-5px)}
+.material-swatch:hover:before,.material-swatch:focus-visible:before,.material-swatch.active:before{transform:scale(1.08);filter:contrast(1.12) brightness(1.08)}
+.material-readout{padding-top:9px;color:#d6c2a5;font:8px/1.6 "IBM Plex Mono",monospace;letter-spacing:.08em}
+.hero-visual[data-material="concrete"]>img{filter:saturate(.65) contrast(1.08)}
+.hero-visual[data-material="brass"]>img{filter:saturate(.78) sepia(.12) contrast(1.08)}
+.hero-visual[data-material="glass"]>img{filter:saturate(.58) contrast(1.15) brightness(.88)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #d2b487;outline-offset:4px}
+@media(max-width:980px){
+ .home-hero{min-height:690px}.hero-visual{min-height:690px}
+ .material-selector{right:15px;width:190px}.material-swatch{min-height:90px}
+}
+@media(max-width:640px){
+ .home-hero{min-height:0}
+ .hero-copy-panel{min-height:535px;padding:62px 18px 32px}
+ .hero-visual{min-height:620px}
+ .material-selector{top:auto;bottom:20px;left:14px;right:14px;width:auto;transform:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .material-selector-label,.material-readout{grid-column:1/-1}
+ .material-swatch{min-height:105px;padding:10px 8px}
+ .material-swatch b{font-size:8px;letter-spacing:.06em}
+ .material-swatch i{font-size:7px}
+ .material-swatch>span{left:8px;top:8px}
+ .image-index{bottom:170px;left:18px;right:18px}
+ .vertical-note{right:12px}
+}
+@media(prefers-reduced-motion:reduce){.material-swatch,.material-swatch:before,.material-swatch:after{transition:none}}
