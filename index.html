@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CRAFT INFRA &amp; DESIGN — Architecture, Interiors &amp; Construction</title>
-<meta name="description" content="CRAFT INFRA & DESIGN is a premium architecture, interior design and construction studio led by Er. Saif Ali.">
+<title>CRAFT INFRA &amp; DESIGN — Studio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400&display=swap" rel="stylesheet">
@@ -13,18 +12,14 @@
     --bg:#0C0B0A;
     --fg:#F3EFE6;
     --accent:#E07A3D;
-    --line:rgba(243,239,230,0.12);
+    --line:rgba(243,239,230,0.11);
     --ease:cubic-bezier(0.16, 1, 0.3, 1);
     --pad:clamp(22px, 5.4vw, 84px);
-    --header-h:88px;
   }
 
   *{margin:0;padding:0;box-sizing:border-box;}
 
-  html{
-    scroll-behavior:smooth;
-    scroll-padding-top:var(--header-h);
-  }
+  html{scroll-behavior:smooth;}
 
   body{
     background:var(--bg);
@@ -43,568 +38,397 @@
   ::selection{background:var(--accent);color:var(--bg);}
   a{color:inherit;text-decoration:none;}
 
-  /* ═══════════════════════  HEADER  ═══════════════════════ */
+  /* ═══════════════════  STUDIO SECTION  ═══════════════════ */
 
-  .header{
-    position:fixed;
-    top:0;left:0;right:0;
-    z-index:100;
-    height:var(--header-h);
+  .studio{
+    position:relative;
+    padding:clamp(110px, 16vh, 200px) var(--pad) clamp(120px, 18vh, 220px);
+  }
+
+  /* ── index row ── */
+  .studio-head{
     display:flex;
-    align-items:center;
+    align-items:baseline;
     justify-content:space-between;
     gap:24px;
-    padding:0 var(--pad);
-    border-bottom:1px solid var(--line);
+    padding-top:20px;
+    border-top:1px solid var(--line);
+    margin-bottom:clamp(64px, 11vh, 130px);
   }
 
-  .brand{
-    display:flex;
-    align-items:center;
-    gap:12px;
+  .label{
     font-size:11px;
     font-weight:400;
-    letter-spacing:0.2em;
+    letter-spacing:0.22em;
     text-transform:uppercase;
-    white-space:nowrap;
-    transition:color 0.9s var(--ease);
-  }
-  .brand:hover{color:var(--accent);}
-
-  .brand-mark{
-    width:5px;height:5px;
-    background:var(--accent);
-    flex:none;
+    color:rgba(243,239,230,0.4);
   }
 
-  .nav{
-    display:flex;
-    gap:clamp(18px, 2.6vw, 44px);
-  }
+  .label-right{color:rgba(243,239,230,0.28);}
 
-  .nav a{
-    font-size:11px;
-    font-weight:400;
-    letter-spacing:0.2em;
-    text-transform:uppercase;
-    color:rgba(243,239,230,0.52);
-    transition:color 0.9s var(--ease);
-  }
-  .nav a:hover,
-  .nav a:focus-visible{color:var(--accent);}
-
-  /* ═══════════════════════  HERO  ═══════════════════════ */
-
-  .hero{
-    position:relative;
-    min-height:100svh;
-    display:flex;
-    overflow:hidden;
-    isolation:isolate;
-    padding:calc(var(--header-h) + clamp(40px, 8vh, 88px)) var(--pad) clamp(36px, 5vh, 62px);
-  }
-
-  /* — parallax media — */
-  .hero-media{
-    position:absolute;
-    inset:-14% 0;
-    z-index:-3;
-    will-change:transform;
-  }
-
-  .hero-media-inner{
-    position:absolute;
-    inset:0;
-    background:var(--bg);
-    will-change:transform;
-    transform:scale(1.07);
-  }
-
-  .hero-media-inner img{
-    display:block;
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    object-position:center 42%;
-    filter:grayscale(1) contrast(1.06) brightness(0.34);
-  }
-
-  .hero-scrim{
-    position:absolute;
-    inset:0;
-    z-index:-2;
-    background:rgba(12,11,10,0.45);
-    pointer-events:none;
-  }
-
-  /* — architectural colonnade — */
-  .hero-columns{
-    position:absolute;
-    left:0;right:0;bottom:0;
-    height:40vh;
-    z-index:-1;
+  /* ── lead + copy ── */
+  .studio-body{
     display:grid;
-    grid-template-columns:repeat(12, 1fr);
-    padding:0 var(--pad);
-    pointer-events:none;
-    will-change:transform;
+    grid-template-columns:minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap:clamp(44px, 7vw, 120px);
+    align-items:end;
   }
 
-  .hero-columns i{
-    justify-self:center;
-    width:1px;
-    height:100%;
-    background:var(--fg);
-    opacity:0.09;
-    transform-origin:bottom center;
-    transform:scaleY(0);
-    animation:colRise 1.7s var(--ease) both;
-    animation-delay:calc(0.85s + var(--i) * 0.055s);
-  }
-
-  /* — content — */
-  .hero-content{
-    position:relative;
-    z-index:2;
-    flex:1;
-    display:flex;
-    flex-direction:column;
-    justify-content:space-between;
-    gap:clamp(56px, 11vh, 130px);
-    will-change:transform;
-  }
-
-  .hero-top{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:24px;
-  }
-
-  .hero-top-left{
-    display:flex;
-    align-items:center;
-    gap:14px;
-  }
-
-  .hero-mark{
-    display:block;
-    width:26px;
-    height:1px;
-    background:var(--accent);
-    flex:none;
-    transform-origin:left center;
-    transform:scaleX(0);
-    animation:ruleDraw 1.2s var(--ease) 0.3s both;
-  }
-
-  .eyebrow{
-    font-size:11px;
-    font-weight:400;
-    letter-spacing:0.2em;
-    text-transform:uppercase;
-    color:rgba(243,239,230,0.55);
-  }
-
-  .eyebrow-right{
-    color:rgba(243,239,230,0.35);
-    animation:fadeUp 1.2s var(--ease) 0.42s both;
-  }
-
-  .hero-top-left .eyebrow{
-    animation:fadeUp 1.2s var(--ease) 0.34s both;
-  }
-
-  .hero-bottom{
-    display:flex;
-    flex-direction:column;
-    gap:clamp(24px, 3.4vh, 40px);
-  }
-
-  .hero-statement{
-    max-width:min(100%, 1180px);
-  }
-
-  .hero-title{
-    font-size:clamp(2.6rem, 7.6vw, 6.6rem);
+  .lead{
+    font-size:clamp(2rem, 4.6vw, 3.9rem);
     font-weight:200;
-    line-height:1.02;
-    letter-spacing:-0.042em;
+    line-height:1.13;
+    letter-spacing:-0.038em;
   }
 
-  .line{
+  .lead-line{
     display:block;
     overflow:hidden;
     padding-bottom:0.14em;
     margin-bottom:-0.14em;
   }
 
-  .line > span{
+  .lead-line > span{
     display:block;
-    transform:translate3d(0, 110%, 0);
-    animation:riseIn 1.4s var(--ease) both;
+    transform:translate3d(0, 112%, 0);
+    transition:transform 1.45s var(--ease);
+    transition-delay:var(--d, 0s);
+    will-change:transform;
   }
 
-  .line:nth-child(1) > span{animation-delay:0.44s;}
-  .line:nth-child(2) > span{animation-delay:0.56s;}
-  .line:nth-child(3) > span{animation-delay:0.68s;}
+  /* the parent only triggers, children animate */
+  .lead[data-reveal]{opacity:1;transform:none;transition:none;}
 
-  .dot{color:var(--accent);}
+  .lead.is-in .lead-line > span{transform:none;}
 
-  .hero-sub{
-    margin-top:clamp(22px, 3vh, 34px);
-    max-width:46ch;
+  .copy{
+    max-width:42ch;
+    padding-bottom:6px;
+  }
+
+  .copy p{
     font-size:14.5px;
     font-weight:300;
-    line-height:1.85;
+    line-height:1.88;
     color:rgba(243,239,230,0.5);
-    animation:fadeUp 1.3s var(--ease) 0.98s both;
   }
 
-  /* — copper rule — */
-  .hero-rule{
+  .copy p + p{margin-top:22px;}
+
+  .copy strong{
+    font-weight:400;
+    color:rgba(243,239,230,0.82);
+  }
+
+  /* ── copper rule ── */
+  .studio-rule{
     position:relative;
     height:1px;
-    width:100%;
-    background:rgba(243,239,230,0.11);
+    background:var(--line);
+    margin:clamp(64px, 10vh, 118px) 0;
   }
 
-  .hero-rule::after{
-    content:'';
+  .studio-rule span{
     position:absolute;
     inset:0;
     background:var(--accent);
     transform-origin:left center;
     transform:scaleX(0);
-    animation:ruleDraw 1.8s var(--ease) 1.08s both;
+    transition:transform 1.9s var(--ease) 0.22s;
+    will-change:transform;
   }
 
-  /* — meta — */
-  .hero-meta{
-    display:flex;
-    align-items:flex-end;
-    justify-content:space-between;
-    gap:clamp(24px, 4vw, 64px);
-    flex-wrap:wrap;
+  .studio-rule.is-in span{transform:scaleX(1);}
+
+  /* ── pillars ── */
+  .pillars{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:clamp(32px, 5vw, 72px);
+    margin-bottom:clamp(72px, 11vh, 132px);
   }
 
-  .meta-group{
-    display:flex;
-    gap:clamp(28px, 5vw, 84px);
-    flex-wrap:wrap;
+  .pillar{
+    position:relative;
+    padding-top:26px;
   }
 
-  .meta-item{
-    display:flex;
-    flex-direction:column;
-    gap:8px;
-    animation:fadeUp 1.2s var(--ease) both;
+  .pillar::before,
+  .pillar::after{
+    content:'';
+    position:absolute;
+    top:0;left:0;right:0;
+    height:1px;
   }
 
-  .meta-item:nth-child(1){animation-delay:1.16s;}
-  .meta-item:nth-child(2){animation-delay:1.24s;}
+  .pillar::before{background:var(--line);}
 
-  .meta-label{
+  .pillar::after{
+    background:var(--accent);
+    transform:scaleX(0);
+    transform-origin:left center;
+    transition:transform 1.15s var(--ease);
+  }
+
+  .pillar:hover::after{transform:scaleX(1);}
+
+  .pillar-num{
+    display:block;
     font-size:10.5px;
+    font-weight:400;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:rgba(243,239,230,0.32);
+    margin-bottom:20px;
+  }
+
+  .pillar h3{
+    font-size:1.02rem;
+    font-weight:400;
+    letter-spacing:-0.012em;
+    margin-bottom:14px;
+    transition:color 0.9s var(--ease);
+  }
+
+  .pillar:hover h3{color:var(--accent);}
+
+  .pillar p{
+    font-size:13.5px;
+    font-weight:300;
+    line-height:1.85;
+    color:rgba(243,239,230,0.46);
+    max-width:34ch;
+  }
+
+  /* ── director ── */
+  .director{
+    padding-top:26px;
+    border-top:1px solid var(--line);
+  }
+
+  .director-grid{
+    display:grid;
+    grid-template-columns:minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap:clamp(36px, 6vw, 100px);
+    align-items:end;
+    margin-top:clamp(28px, 4vh, 44px);
+  }
+
+  .director-name{
+    font-size:clamp(1.9rem, 4vw, 3.2rem);
+    font-weight:200;
+    line-height:1.06;
+    letter-spacing:-0.04em;
+  }
+
+  .director-role{
+    display:block;
+    margin-top:16px;
+    font-size:11px;
     font-weight:400;
     letter-spacing:0.22em;
     text-transform:uppercase;
     color:rgba(243,239,230,0.38);
   }
 
-  .meta-value{
-    font-size:13.5px;
+  .director-note{
+    max-width:40ch;
+    font-size:14px;
     font-weight:300;
-    letter-spacing:-0.005em;
-    color:rgba(243,239,230,0.88);
+    line-height:1.88;
+    color:rgba(243,239,230,0.48);
+    padding-bottom:6px;
   }
 
-  .meta-value a{
-    transition:color 0.9s var(--ease);
-  }
-  .meta-value a:hover{color:var(--accent);}
+  /* ═══════════════════  REVEAL SYSTEM  ═══════════════════ */
 
-  /* — scroll cue — */
-  .hero-cue{
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    gap:14px;
-    font-size:10px;
-    font-weight:400;
-    letter-spacing:0.26em;
-    text-transform:uppercase;
-    color:rgba(243,239,230,0.42);
-    transition:color 0.9s var(--ease);
-    animation:fadeUp 1.2s var(--ease) 1.32s both;
-  }
-  .hero-cue:hover{color:var(--accent);}
-
-  .cue-line{
-    display:block;
-    width:1px;
-    height:54px;
-    background:currentColor;
-    transform-origin:top center;
-    animation:cueDrift 2.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  [data-reveal]{
+    opacity:0;
+    transform:translate3d(0, 26px, 0);
+    transition:opacity 1.2s var(--ease), transform 1.2s var(--ease);
+    transition-delay:var(--d, 0s);
+    will-change:opacity, transform;
   }
 
-  /* ═══════════════════════  KEYFRAMES  ═══════════════════════ */
-
-  @keyframes riseIn{
-    from{transform:translate3d(0, 110%, 0);}
-    to{transform:translate3d(0, 0, 0);}
+  [data-reveal].is-in{
+    opacity:1;
+    transform:none;
   }
 
-  @keyframes fadeUp{
-    from{opacity:0;transform:translate3d(0, 16px, 0);}
-    to{opacity:1;transform:translate3d(0, 0, 0);}
-  }
+  /* ═══════════════════  RESPONSIVE  ═══════════════════ */
 
-  @keyframes ruleDraw{
-    from{transform:scaleX(0);}
-    to{transform:scaleX(1);}
-  }
-
-  @keyframes colRise{
-    from{transform:scaleY(0);}
-    to{transform:scaleY(1);}
-  }
-
-  @keyframes cueDrift{
-    0%,100%{transform:scaleY(0.3);}
-    50%{transform:scaleY(1);}
-  }
-
-  /* ═══════════════════════  RESPONSIVE  ═══════════════════════ */
-
-  @media (max-width:900px){
-    .hero-columns{grid-template-columns:repeat(8, 1fr);}
-  }
-
-  @media (max-width:720px){
-    :root{--header-h:74px;}
-
-    .hero{
-      padding-top:calc(var(--header-h) + 36px);
+  @media (max-width:980px){
+    .studio-body{
+      grid-template-columns:1fr;
+      align-items:start;
+      gap:clamp(36px, 6vh, 56px);
     }
+    .copy{max-width:56ch;}
 
-    .hero-title{
-      line-height:1.08;
-      letter-spacing:-0.032em;
+    .director-grid{
+      grid-template-columns:1fr;
+      align-items:start;
+      gap:28px;
     }
+    .director-note{max-width:56ch;}
+  }
 
-    .hero-sub{font-size:14px;}
-
-    .hero-meta{
-      align-items:flex-start;
-      gap:32px;
+  @media (max-width:860px){
+    .pillars{
+      grid-template-columns:1fr;
+      gap:0;
     }
-
-    .hero-cue{
-      flex-direction:row;
-      gap:12px;
+    .pillar{
+      padding:30px 0;
     }
-
-    .cue-line{
-      width:34px;
-      height:1px;
-      transform-origin:left center;
-      animation:cueDriftH 2.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-    }
-
-    @keyframes cueDriftH{
-      0%,100%{transform:scaleX(0.3);}
-      50%{transform:scaleX(1);}
-    }
+    .pillar:last-child{padding-bottom:0;}
+    .pillar p{max-width:52ch;}
   }
 
   @media (max-width:620px){
-    .brand{font-size:9.5px;letter-spacing:0.16em;gap:9px;}
-    .brand-amp{display:none;}
-    .nav{gap:15px;}
-    .nav a{font-size:9.5px;letter-spacing:0.11em;}
-    .eyebrow{font-size:10px;letter-spacing:0.16em;}
-    .eyebrow-right{display:none;}
-    .hero-columns{height:32vh;grid-template-columns:repeat(6, 1fr);}
+    .studio-head{
+      padding-top:16px;
+      margin-bottom:clamp(48px, 8vh, 72px);
+    }
+    .label{font-size:10px;letter-spacing:0.17em;}
+    .lead{letter-spacing:-0.03em;line-height:1.16;}
+    .copy p{font-size:14px;}
+    .director-name{letter-spacing:-0.032em;}
+    .pillar-num{letter-spacing:0.17em;}
   }
 
-  /* ═══════════════════════  REDUCED MOTION  ═══════════════════════ */
+  /* ═══════════════════  REDUCED MOTION  ═══════════════════ */
 
   @media (prefers-reduced-motion:reduce){
-    html{scroll-behavior:auto;}
     *,*::before,*::after{
-      animation-duration:0.01ms !important;
-      animation-iteration-count:1 !important;
       transition-duration:0.01ms !important;
+      animation-duration:0.01ms !important;
     }
-    .line > span{transform:none;}
-    .hero-mark,.hero-rule::after{transform:scaleX(1);}
-    .hero-columns i{transform:scaleY(1);}
+    [data-reveal]{opacity:1;transform:none;}
+    .lead-line > span{transform:none;}
+    .studio-rule span{transform:scaleX(1);}
   }
 </style>
 </head>
 <body>
 
-  <!-- ══════════ HEADER ══════════ -->
-  <header class="header">
-    <a class="brand" href="#top">
-      <span class="brand-mark" aria-hidden="true"></span>
-      <span>CRAFT INFRA <span class="brand-amp">&amp; DESIGN</span></span>
-    </a>
-    <nav class="nav" aria-label="Primary">
-      <a href="#studio">Studio</a>
-      <a href="#services">Services</a>
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </header>
+  <!-- ══════════ STUDIO INTRODUCTION ══════════ -->
+  <section class="studio" id="studio" aria-labelledby="studio-title">
 
-  <main id="top">
+    <!-- index row -->
+    <div class="studio-head" data-reveal>
+      <span class="label">01 — Studio</span>
+      <span class="label label-right">CRAFT INFRA &amp; DESIGN</span>
+    </div>
 
-    <!-- ══════════ HERO ══════════ -->
-    <section class="hero" aria-label="Introduction">
+    <!-- lead + copy -->
+    <div class="studio-body">
 
-      <!-- parallax media -->
-      <div class="hero-media" aria-hidden="true">
-        <div class="hero-media-inner">
-          <img
-            src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=2400&q=80"
-            alt=""
-            loading="eager"
-            decoding="async"
-            fetchpriority="high">
-        </div>
+      <h2 class="lead" id="studio-title" data-reveal>
+        <span class="lead-line"><span style="--d:.10s">Drawn once.</span></span>
+        <span class="lead-line"><span style="--d:.24s">Detailed fully.</span></span>
+        <span class="lead-line"><span style="--d:.38s">Built exactly.</span></span>
+      </h2>
+
+      <div class="copy" data-reveal style="--d:.30s">
+        <p>
+          <strong>CRAFT INFRA &amp; DESIGN</strong> is an architecture, interior
+          design and construction studio working across residential and
+          commercial projects. Every commission is carried in-house — from the
+          first 2D floor plan and 3D visualisation, through structural
+          coordination and RMC supply, to execution on site.
+        </p>
+        <p>
+          The studio is led by <strong>Er. Saif Ali</strong>, whose approach
+          treats construction as a continuation of drawing: measured,
+          documented, and checked at every stage.
+        </p>
       </div>
 
-      <div class="hero-scrim" aria-hidden="true"></div>
+    </div>
 
-      <!-- architectural colonnade -->
-      <div class="hero-columns" aria-hidden="true">
-        <i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i>
-        <i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i>
-        <i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i>
-        <i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i>
+    <!-- copper rule -->
+    <div class="studio-rule" data-reveal aria-hidden="true"><span></span></div>
+
+    <!-- pillars -->
+    <div class="pillars">
+
+      <article class="pillar" data-reveal style="--d:.06s">
+        <span class="pillar-num">i.</span>
+        <h3>Design Precision</h3>
+        <p>
+          Floor plans, elevations and 3D views resolved and coordinated before
+          a single line reaches site.
+        </p>
+      </article>
+
+      <article class="pillar" data-reveal style="--d:.18s">
+        <span class="pillar-num">ii.</span>
+        <h3>Construction Quality</h3>
+        <p>
+          RMC supply, structural coordination and material selection held
+          strictly to specification.
+        </p>
+      </article>
+
+      <article class="pillar" data-reveal style="--d:.30s">
+        <span class="pillar-num">iii.</span>
+        <h3>Execution</h3>
+        <p>
+          Site supervision and building plan approval assistance, followed
+          through from foundation to handover.
+        </p>
+      </article>
+
+    </div>
+
+    <!-- director -->
+    <div class="director" data-reveal style="--d:.12s">
+      <span class="label">Studio Director</span>
+
+      <div class="director-grid">
+        <h3 class="director-name">
+          Er. Saif Ali
+          <span class="director-role">Studio Director</span>
+        </h3>
+
+        <p class="director-note" data-reveal style="--d:.26s">
+          Er. Saif Ali leads CRAFT INFRA &amp; DESIGN across design, planning
+          and execution — keeping a single point of responsibility from concept
+          to completion.
+        </p>
       </div>
+    </div>
 
-      <!-- content -->
-      <div class="hero-content">
-
-        <div class="hero-top">
-          <div class="hero-top-left">
-            <span class="hero-mark" aria-hidden="true"></span>
-            <span class="eyebrow">Architecture — Interiors — Construction</span>
-          </div>
-          <span class="eyebrow eyebrow-right">Studio · India</span>
-        </div>
-
-        <div class="hero-bottom">
-
-          <div class="hero-statement">
-            <h1 class="hero-title">
-              <span class="line"><span>Architecture</span></span>
-              <span class="line"><span>held to the</span></span>
-              <span class="line"><span>millimetre<span class="dot">.</span></span></span>
-            </h1>
-
-            <p class="hero-sub">
-              CRAFT INFRA &amp; DESIGN is a studio for architecture, interior
-              design and construction — led by Er. Saif Ali, working from the
-              first drawing to the final pour.
-            </p>
-          </div>
-
-          <div class="hero-rule" aria-hidden="true"></div>
-
-          <div class="hero-meta">
-            <div class="meta-group">
-              <div class="meta-item">
-                <span class="meta-label">Studio Director</span>
-                <span class="meta-value">Er. Saif Ali</span>
-              </div>
-              <div class="meta-item">
-                <span class="meta-label">Enquiries</span>
-                <span class="meta-value">
-                  <a href="tel:+918521579125">+91 85215 79125</a>
-                </span>
-              </div>
-            </div>
-
-            <a class="hero-cue" href="#studio" aria-label="Scroll to studio">
-              <span class="cue-line" aria-hidden="true"></span>
-              <span>Scroll</span>
-            </a>
-          </div>
-
-        </div>
-      </div>
-
-    </section>
-
-  </main>
+  </section>
 
 <script>
 (function () {
   'use strict';
 
+  var targets = document.querySelectorAll('[data-reveal]');
+  if (!targets.length) return;
+
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce) return;
 
-  var hero    = document.querySelector('.hero');
-  var media   = document.querySelector('.hero-media');
-  var columns = document.querySelector('.hero-columns');
-  var content = document.querySelector('.hero-content');
-  var inner   = document.querySelector('.hero-media-inner');
-
-  if (!hero) return;
-
-  /* ─────────── Scroll parallax (layered speeds) ─────────── */
-  var ticking = false;
-  var heroH = hero.offsetHeight;
-
-  function onScroll() {
-    var y = window.scrollY || window.pageYOffset;
-
-    if (y > heroH * 1.2) { ticking = false; return; }
-
-    if (media)   media.style.transform   = 'translate3d(0,' + (-y * 0.30) + 'px,0)';
-    if (columns) columns.style.transform = 'translate3d(0,' + (-y * 0.52) + 'px,0)';
-    if (content) content.style.transform = 'translate3d(0,' + (-y * 0.10) + 'px,0)';
-
-    ticking = false;
+  if (reduce || !('IntersectionObserver' in window)) {
+    targets.forEach(function (el) { el.classList.add('is-in'); });
+    return;
   }
 
-  window.addEventListener('scroll', function () {
-    if (!ticking) {
-      window.requestAnimationFrame(onScroll);
-      ticking = true;
-    }
-  }, { passive: true });
-
-  window.addEventListener('resize', function () {
-    heroH = hero.offsetHeight;
-    onScroll();
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-in');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.14,
+    rootMargin: '0px 0px -8% 0px'
   });
 
-  /* ─────────── Pointer parallax (slow lerp) ─────────── */
-  var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-
-  if (fine && inner) {
-    var tx = 0, ty = 0, cx = 0, cy = 0;
-
-    window.addEventListener('mousemove', function (e) {
-      tx = (e.clientX / window.innerWidth  - 0.5) * 26;
-      ty = (e.clientY / window.innerHeight - 0.5) * 18;
-    }, { passive: true });
-
-    (function loop() {
-      cx += (tx - cx) * 0.05;
-      cy += (ty - cy) * 0.05;
-      inner.style.transform =
-        'translate3d(' + cx.toFixed(2) + 'px,' + cy.toFixed(2) + 'px,0) scale(1.07)';
-      window.requestAnimationFrame(loop);
-    })();
-  }
+  targets.forEach(function (el) { observer.observe(el); });
 })();
 </script>
 
