@@ -38,7 +38,7 @@
       const heroContent = hero.querySelector('.hero-content');
       const introTargets = heroContent ? heroContent.querySelectorAll('.eyebrow,h1,.hero-copy,.hero-actions,.hero-meta') : [];
       const opening = gsap.timeline({ defaults: { ease: 'power3.out' } });
-      if (heroImage) opening.fromTo(heroImage, { scale: 1.12 }, { scale: 1, duration: 1.8, ease: 'power2.out' }, 0);
+      if (heroImage) opening.fromTo(heroImage, { scale: 1.08, clipPath: 'inset(0 0 0 100%)' }, { scale: 1, clipPath: 'inset(0 0 0 0%)', duration: 1.45, ease: 'power3.inOut' }, 0);
       if (introTargets.length) opening.fromTo(introTargets, { y: 28, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1, stagger: 0.12 }, 0.22);
       const mark = hero.querySelector('.hero-mark');
       if (mark) opening.fromTo(mark, { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: 1.2 }, 0.65);
