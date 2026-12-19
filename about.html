@@ -1,704 +1,952 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0b0d0d">
-  <meta name="description" content="Discover CRAFT INFRA & DESIGN — an architecture, planning and construction studio based in Ranchi, Jharkhand.">
-  <title>About Us | CRAFT INFRA & DESIGN</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-
-  <style>
-    @font-face {
-      font-family: "BrushBlitz";
-      src: url("./assets/BrushBlitz-One.ttf") format("truetype");
-      font-display: swap;
-    }
-
-    @font-face {
-      font-family: "PaintBurstThree";
-      src: url("./assets/Paint Burst Three.ttf") format("truetype");
-      font-display: swap;
-    }
-
-    @font-face {
-      font-family: "PaintBurstTwo";
-      src: url("./assets/Paint Burst Two.otf") format("opentype");
-      font-display: swap;
-    }
-
-    :root {
-      --bg: #0b0d0d;
-      --surface: #141816;
-      --gold: #c2a47c;
-      --gold-light: #dfc6a2;
-      --white: #f2f0e9;
-      --muted: #969993;
-      --line: rgba(255,255,255,.12);
-      --serif: "Playfair Display", serif;
-      --sans: "Manrope", sans-serif;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--white);
-      font-family: var(--sans);
-      overflow-x: hidden;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    img {
-      width: 100%;
-      display: block;
-    }
-
-    .container {
-      width: min(1380px, 88%);
-      margin: auto;
-    }
-
-    .section {
-      padding: 120px 0;
-    }
-
-    .eyebrow {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-      color: var(--gold);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-    }
-
-    .eyebrow::before {
-      content: "";
-      width: 28px;
-      height: 1px;
-      background: var(--gold);
-    }
-
-    .heading {
-      font-family: var(--serif);
-      font-size: clamp(43px, 6vw, 78px);
-      line-height: 1.08;
-      font-weight: 400;
-      letter-spacing: -2px;
-    }
-
-    .heading em {
-      color: var(--gold);
-      font-weight: 400;
-    }
-
-    .muted {
-      color: var(--muted);
-    }
-
-    /* NAVIGATION */
-
-    .navbar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      z-index: 1000;
-      padding: 20px 0;
-      background: rgba(10,12,12,.82);
-      backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .nav-inner {
-      width: min(1500px, 90%);
-      margin: auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .brand {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .brand-main {
-      font-size: 23px;
-      font-weight: 800;
-      letter-spacing: 5px;
-    }
-
-    .brand-sub {
-      font-size: 8px;
-      letter-spacing: 4px;
-      color: var(--gold);
-      font-weight: 600;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 30px;
-    }
-
-    .nav-links a {
-      font-size: 10px;
-      letter-spacing: 1.3px;
-      text-transform: uppercase;
-      color: #d0d0c9;
-      transition: .3s;
-    }
-
-    .nav-links a:hover,
-    .nav-links a.active {
-      color: var(--gold);
-    }
-
-    .nav-contact {
-      border: 1px solid rgba(194,164,124,.55);
-      padding: 12px 20px;
-      color: var(--gold) !important;
-    }
-
-    .menu-toggle {
-      display: none;
-      background: none;
-      border: 0;
-      color: white;
-      font-size: 25px;
-      cursor: pointer;
-    }
-
-    /* PAGE HERO */
-
-    .page-hero {
-      min-height: 78vh;
-      position: relative;
-      display: flex;
-      align-items: end;
-      padding: 150px 0 90px;
-      background:
-        linear-gradient(90deg, rgba(7,9,8,.9), rgba(7,9,8,.2)),
-        linear-gradient(0deg, rgba(7,9,8,.7), transparent),
-        url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2200&q=90") center/cover;
-    }
-
-    .hero-content {
-      width: min(1380px, 88%);
-      margin: auto;
-    }
-
-    .hero-content h1 {
-      font-family: var(--serif);
-      font-size: clamp(65px, 10vw, 130px);
-      font-weight: 400;
-      line-height: .98;
-      letter-spacing: -4px;
-      margin: 25px 0;
-    }
-
-    .hero-content h1 em {
-      color: var(--gold-light);
-      font-weight: 400;
-      font-family: "BrushBlitz", var(--serif);
-    }
-
-    .hero-content p {
-      max-width: 480px;
-      color: #c1c3bc;
-      font-size: 13px;
-      line-height: 2;
-    }
-
-    /* INTRO */
-
-    .intro-grid {
-      display: grid;
-      grid-template-columns: .8fr 1.2fr;
-      gap: 100px;
-    }
-
-    .intro-number {
-      font-family: var(--serif);
-      font-size: 160px;
-      color: rgba(194,164,124,.13);
-      margin-top: 60px;
-      line-height: .9;
-    }
-
-    .intro-content h2 {
-      margin: 25px 0 30px;
-    }
-
-    .intro-content p {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 2.1;
-      margin-bottom: 20px;
-    }
-
-    /* IMAGE */
-
-    .image-section {
-      height: 570px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .image-section img {
-      height: 100%;
-      object-fit: cover;
-      filter: brightness(.7);
-      transition: transform 1s;
-    }
-
-    .image-section:hover img {
-      transform: scale(1.04);
-    }
-
-    .image-caption {
-      position: absolute;
-      left: 7%;
-      bottom: 50px;
-    }
-
-    .image-caption span {
-      color: var(--gold-light);
-      font-size: 10px;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-    }
-
-    .image-caption h2 {
-      font-family: var(--serif);
-      font-size: clamp(35px, 5vw, 65px);
-      font-weight: 400;
-      margin-top: 12px;
-    }
-
-    /* PHILOSOPHY */
-
-    .philosophy {
-      background: var(--surface);
-    }
-
-    .philosophy-header {
-      max-width: 800px;
-      margin-bottom: 70px;
-    }
-
-    .philosophy-header h2 {
-      margin: 25px 0;
-    }
-
-    .philosophy-header p {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 2;
-      max-width: 550px;
-    }
-
-    .principles {
-      display: grid;
-      grid-template-columns: repeat(3,1fr);
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .principle {
-      padding: 40px 30px 40px 0;
-      border-right: 1px solid var(--line);
-      margin-right: 30px;
-    }
-
-    .principle:last-child {
-      border: 0;
-      margin: 0;
-    }
-
-    .principle span {
-      font-family: var(--serif);
-      font-size: 36px;
-      color: var(--gold);
-    }
-
-    .principle h3 {
-      font-family: var(--serif);
-      font-size: 27px;
-      font-weight: 400;
-      margin: 25px 0 15px;
-    }
-
-    .principle p {
-      color: var(--muted);
-      font-size: 12px;
-      line-height: 2;
-      max-width: 280px;
-    }
-
-    /* FOUNDER */
-
-    .founder-grid {
-      display: grid;
-      grid-template-columns: .9fr 1.1fr;
-      gap: 100px;
-      align-items: center;
-    }
-
-    .founder-image {
-      height: 650px;
-      overflow: hidden;
-      background: #242925;
-    }
-
-    .founder-image img {
-      height: 100%;
-      object-fit: cover;
-      object-position: center 25%;
-      filter: grayscale(100%);
-      transition: .8s;
-    }
-
-    .founder-image:hover img {
-      filter: grayscale(0%);
-      transform: scale(1.03);
-    }
-
-    .founder-content h2 {
-      margin: 25px 0;
-    }
-
-    .founder-content p {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 2.1;
-      margin-bottom: 18px;
-    }
-
-    .founder-name {
-      font-family: "PaintBurstThree", var(--serif);
-      font-size: 38px;
-      color: var(--gold-light);
-      margin-top: 35px;
-    }
-
-    .founder-role {
-      font-size: 9px;
-      color: var(--muted);
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      margin-top: 8px;
-    }
-
-    /* CTA */
-
-    .cta {
-      background: #141816;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .cta h2 {
-      margin: 25px auto;
-    }
-
-    .cta p {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 2;
-      max-width: 480px;
-      margin: 0 auto 35px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 25px;
-      padding: 17px 25px;
-      background: var(--gold);
-      color: #111310;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      transition: .3s;
-    }
-
-    .btn:hover {
-      background: var(--gold-light);
-      transform: translateY(-3px);
-    }
-
-    /* FOOTER */
-
-    footer {
-      background: #090b0a;
-      padding: 35px 0;
-      border-top: 1px solid var(--line);
-    }
-
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .footer-copy,
-    .footer-top {
-      font-size: 9px;
-      color: #858981;
-      letter-spacing: 1px;
-    }
-
-    .footer-brand {
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 4px;
-    }
-
-    .footer-top {
-      color: var(--gold);
-      text-transform: uppercase;
-    }
-
-    /* WHATSAPP */
-
-    .whatsapp {
-      position: fixed;
-      bottom: 25px;
-      right: 25px;
-      z-index: 900;
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--gold);
-      color: #111;
-      font-size: 23px;
-    }
-
-    /* ANIMATION */
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: .9s ease;
-    }
-
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* RESPONSIVE */
-
-    @media(max-width: 900px) {
-      .intro-grid,
-      .founder-grid {
-        gap: 50px;
-      }
-
-      .nav-links {
-        gap: 18px;
-      }
-    }
-
-    @media(max-width: 650px) {
-      .section {
-        padding: 85px 0;
-      }
-
-      .menu-toggle {
-        display: block;
-        position: relative;
-        z-index: 1002;
-      }
-
-      .nav-links {
-        position: fixed;
-        inset: 0;
-        background: rgba(9,11,10,.98);
-        flex-direction: column;
-        justify-content: center;
-        gap: 30px;
-        transform: translateX(100%);
-        transition: .4s;
-        z-index: 1001;
-      }
-
-      .nav-links.active {
-        transform: translateX(0);
-      }
-
-      .nav-links a {
-        font-size: 14px;
-      }
-
-      .page-hero {
-        min-height: 75vh;
-      }
-
-      .hero-content h1 {
-        font-size: clamp(58px, 15vw, 85px);
-      }
-
-      .intro-grid,
-      .founder-grid {
-        grid-template-columns: 1fr;
-        gap: 35px;
-      }
-
-      .intro-number {
-        font-size: 100px;
-        margin-top: 25px;
-      }
-
-      .heading {
-        font-size: 48px;
-      }
-
-      .image-section {
-        height: 420px;
-      }
-
-      .principles {
-        grid-template-columns: 1fr;
-      }
-
-      .principle,
-      .principle:last-child {
-        border-right: 0;
-        border-bottom: 1px solid var(--line);
-        margin: 0;
-        padding: 30px 0;
-      }
-
-      .principle:last-child {
-        border-bottom: 0;
-      }
-
-      .founder-image {
-        height: 470px;
-      }
-
-      .footer-inner {
-        flex-direction: column;
-        text-align: center;
-      }
-    }
-
-    @media(prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        scroll-behavior: auto !important;
-        transition-duration: .01ms !important;
-      }
-
-      .reveal {
-        opacity: 1;
-        transform: none;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101210">
+<meta name="description" content="Discover CRAFT INFRA & DESIGN, an architecture and construction studio in Ranchi, Jharkhand.">
+<title>About Us | CRAFT INFRA & DESIGN</title>
+
+<style>
+@font-face {
+  font-family: "BrushBlitz";
+  src: url("./assets/BrushBlitz-One.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "PaintThree";
+  src: url("./assets/Paint%20Burst%20Three.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "PaintTwo";
+  src: url("./assets/Paint%20Burst%20Two.otf") format("opentype");
+  font-display: swap;
+}
+
+:root {
+  --bg: #101210;
+  --surface: #171a17;
+  --cream: #e9e5dc;
+  --muted: #a09f97;
+  --gold: #bda17a;
+  --line: rgba(232,223,205,.16);
+  --heading: "PaintTwo", Georgia, serif;
+  --accent: "BrushBlitz", cursive;
+  --display: "PaintThree", Georgia, serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--cream);
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button { font: inherit; }
+
+::selection {
+  background: var(--gold);
+  color: #101210;
+}
+
+/* BACKGROUND */
+
+.site-grid {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  opacity: .16;
+  background-image:
+    linear-gradient(rgba(189,161,122,.10) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(189,161,122,.10) 1px, transparent 1px);
+  background-size: 90px 90px;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
+.background-line {
+  position: fixed;
+  z-index: -1;
+  top: 15%;
+  right: -180px;
+  width: 550px;
+  height: 550px;
+  border: 1px solid rgba(189,161,122,.10);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.background-line::before,
+.background-line::after {
+  content: "";
+  position: absolute;
+  inset: 45px;
+  border: 1px solid rgba(189,161,122,.09);
+  border-radius: 50%;
+}
+
+.background-line::after { inset: 100px; }
+
+/* HEADER */
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  padding: 23px 7%;
+  transition: .35s ease;
+}
+
+.header.scrolled {
+  background: rgba(16,18,16,.88);
+  backdrop-filter: blur(22px);
+  border-bottom: 1px solid var(--line);
+  padding-top: 15px;
+  padding-bottom: 15px;
+}
+
+.nav {
+  max-width: 1500px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.brand-symbol {
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--gold);
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  font: 30px var(--display);
+}
+
+.brand-name {
+  font: 27px var(--heading);
+  letter-spacing: 1px;
+  line-height: 1;
+}
+
+.brand-sub {
+  display: block;
+  font-size: 8px;
+  letter-spacing: 3.5px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+}
+
+.nav-links a {
+  font-size: 10px;
+  letter-spacing: 1.8px;
+  color: #c9c5bc;
+  transition: .25s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--gold);
+}
+
+.nav-contact {
+  border: 1px solid rgba(189,161,122,.5);
+  padding: 13px 20px;
+  background: rgba(255,255,255,.035);
+  backdrop-filter: blur(12px);
+}
+
+.menu-toggle {
+  display: none;
+  border: 1px solid var(--line);
+  color: var(--cream);
+  background: rgba(255,255,255,.05);
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+/* 3D CYLINDRICAL GLASS BUTTONS */
+
+.round-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+  color: var(--cream);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.round-action .circle {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  border: 1px solid rgba(218,190,148,.65);
+  background:
+    linear-gradient(145deg,
+      rgba(255,255,255,.23),
+      rgba(255,255,255,.055) 48%,
+      rgba(0,0,0,.22));
+  backdrop-filter: blur(18px);
+  box-shadow:
+    inset 0 2px 2px rgba(255,255,255,.22),
+    inset 0 -4px 7px rgba(0,0,0,.35),
+    0 7px 0 rgba(91,72,48,.65),
+    0 12px 22px rgba(0,0,0,.35);
+  transition: transform .25s ease, box-shadow .25s ease, background .25s ease;
+}
+
+.round-action:hover .circle {
+  transform: translateY(-4px);
+  background: linear-gradient(145deg,
+    rgba(255,255,255,.28),
+    rgba(189,161,122,.20));
+  box-shadow:
+    inset 0 2px 3px rgba(255,255,255,.25),
+    inset 0 -3px 6px rgba(0,0,0,.25),
+    0 10px 0 rgba(91,72,48,.55),
+    0 18px 28px rgba(0,0,0,.42);
+}
+
+.round-action:active .circle {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 2px 5px rgba(0,0,0,.3),
+    0 2px 0 rgba(91,72,48,.6),
+    0 5px 10px rgba(0,0,0,.3);
+}
+
+.circle svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pill-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  min-height: 55px;
+  padding: 0 27px;
+  border-radius: 50px;
+  color: #171713;
+  background: linear-gradient(145deg,#e0c69f,#ad8d61);
+  border: 1px solid rgba(255,235,201,.65);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  box-shadow:
+    inset 0 2px 2px rgba(255,255,255,.48),
+    inset 0 -3px 5px rgba(80,54,25,.22),
+    0 6px 0 #765d3e,
+    0 12px 24px rgba(0,0,0,.35);
+  transition: .25s ease;
+}
+
+.pill-button:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    inset 0 2px 2px rgba(255,255,255,.5),
+    inset 0 -3px 5px rgba(80,54,25,.2),
+    0 10px 0 #765d3e,
+    0 18px 28px rgba(0,0,0,.4);
+}
+
+.pill-button:active {
+  transform: translateY(4px);
+  box-shadow:
+    inset 0 3px 5px rgba(80,54,25,.25),
+    0 2px 0 #765d3e,
+    0 5px 10px rgba(0,0,0,.3);
+}
+
+.pill-button .arrow {
+  font-size: 17px;
+  line-height: 1;
+}
+
+/* HERO */
+
+.page-hero {
+  min-height: 88vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 160px 8% 100px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 4;
+  width: 65%;
+}
+
+.hero-image {
+  position: absolute;
+  top: 12%;
+  right: 6%;
+  width: 40%;
+  height: 76%;
+  overflow: hidden;
+  border: 1px solid rgba(189,161,122,.4);
+  box-shadow: 0 25px 70px rgba(0,0,0,.4);
+}
+
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(.65) saturate(.65);
+}
+
+.hero-image::after {
+  content: "";
+  position: absolute;
+  inset: 13px;
+  border: 1px solid rgba(232,215,185,.35);
+  pointer-events: none;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 4px;
+  margin-bottom: 30px;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 42px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.hero-content h1 {
+  font: 400 clamp(65px,8vw,112px)/.98 var(--heading);
+  letter-spacing: -2px;
+  max-width: 850px;
+}
+
+.hero-content h1 em {
+  display: block;
+  color: var(--gold);
+  font-family: var(--accent);
+  font-style: normal;
+  font-size: 1.08em;
+  margin-top: 8px;
+}
+
+.hero-description {
+  color: #b0b0a7;
+  max-width: 430px;
+  font-size: 13px;
+  line-height: 1.9;
+  margin: 30px 0 35px;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.hero-location {
+  position: absolute;
+  bottom: 35px;
+  left: 8%;
+  color: #9a9b92;
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+.hero-index {
+  position: absolute;
+  right: 8%;
+  bottom: 35px;
+  color: #9a9b92;
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+/* COMMON SECTIONS */
+
+section.content {
+  padding: 120px 9%;
+  position: relative;
+}
+
+.section-label {
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 3px;
+  margin-bottom: 24px;
+}
+
+.section-title {
+  font: 400 clamp(43px,5.5vw,73px)/1.05 var(--heading);
+  letter-spacing: -1px;
+}
+
+.section-title em {
+  color: var(--gold);
+  font-family: var(--accent);
+  font-style: normal;
+}
+
+.section-text {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.95;
+  max-width: 500px;
+}
+
+/* INTRO */
+
+.intro {
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  gap: 90px;
+  align-items: start;
+}
+
+.intro-number {
+  font: 400 clamp(110px,15vw,190px)/.9 var(--heading);
+  color: rgba(189,161,122,.13);
+  margin-top: 35px;
+}
+
+.intro-copy .section-text {
+  margin-top: 24px;
+  max-width: 620px;
+}
+
+.intro-copy .section-text p {
+  margin-bottom: 18px;
+}
+
+/* FULL WIDTH IMAGE */
+
+.image-section {
+  height: 580px;
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.image-section img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(.58) saturate(.65);
+  transition: transform 1s ease;
+}
+
+.image-section:hover img { transform: scale(1.035); }
+
+.image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,rgba(8,10,8,.72),transparent 75%),
+              linear-gradient(0deg,rgba(8,10,8,.6),transparent 60%);
+}
+
+.image-caption {
+  position: absolute;
+  left: 9%;
+  bottom: 65px;
+  z-index: 2;
+}
+
+.image-caption span {
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+.image-caption h2 {
+  font: 400 clamp(40px,6vw,76px)/1.1 var(--heading);
+  margin-top: 15px;
+}
+
+/* PHILOSOPHY */
+
+.philosophy {
+  background: #141714;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.philosophy-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 40px;
+  margin-bottom: 65px;
+}
+
+.philosophy-heading .section-text { max-width: 380px; }
+
+.principles {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.principle {
+  padding: 35px 30px 40px 0;
+  border-right: 1px solid var(--line);
+  margin-right: 30px;
+}
+
+.principle:last-child {
+  border: 0;
+  margin: 0;
+}
+
+.principle-number {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.principle h3 {
+  font: 400 30px var(--heading);
+  margin: 25px 0 15px;
+}
+
+.principle p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
+  max-width: 280px;
+}
+
+/* FOUNDER */
+
+.founder {
+  display: grid;
+  grid-template-columns: .85fr 1.15fr;
+  gap: 85px;
+  align-items: center;
+}
+
+.founder-image {
+  height: 530px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(189,161,122,.35);
+  box-shadow: 0 20px 60px rgba(0,0,0,.3);
+}
+
+.founder-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  filter: grayscale(15%) brightness(.88);
+  transition: .8s;
+}
+
+.founder-image:hover img {
+  transform: scale(1.04);
+  filter: grayscale(0%) brightness(.95);
+}
+
+.founder-image::after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(232,215,185,.35);
+  pointer-events: none;
+}
+
+.founder-copy .section-title { margin: 22px 0; }
+
+.founder-copy .section-text {
+  margin-bottom: 18px;
+}
+
+.founder-statement {
+  font: 700 15px/1.8 Arial,sans-serif;
+  color: #d3c2a6;
+  margin: 27px 0;
+}
+
+.founder-name {
+  font: 27px var(--heading);
+}
+
+.founder-role {
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 3px;
+  margin-top: 8px;
+}
+
+/* CTA */
+
+.cta {
+  text-align: center;
+  border-top: 1px solid var(--line);
+  background: radial-gradient(ellipse at center,rgba(189,161,122,.09),transparent 65%);
+}
+
+.cta .section-title {
+  max-width: 850px;
+  margin: auto;
+}
+
+.cta .section-text {
+  margin: 25px auto 35px;
+}
+
+/* FOOTER */
+
+footer {
+  padding: 60px 8% 25px;
+  background: #0b0e0b;
+  border-top: 1px solid var(--line);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 45px;
+}
+
+.footer-about p {
+  max-width: 290px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+  margin-top: 18px;
+}
+
+.footer-column h4 {
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+.footer-column a,
+.footer-column p {
+  display: block;
+  color: #aaa99f;
+  font-size: 11px;
+  margin: 12px 0;
+}
+
+.footer-column a:hover { color: var(--gold); }
+
+.footer-bottom {
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  color: #777b72;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+/* WHATSAPP CYLINDER BUTTON */
+
+.whatsapp {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  z-index: 200;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg,rgba(45,220,117,.30),rgba(15,91,50,.22));
+  border: 1px solid rgba(37,211,102,.65);
+  backdrop-filter: blur(18px);
+  box-shadow:
+    inset 0 2px 3px rgba(255,255,255,.2),
+    inset 0 -4px 6px rgba(0,0,0,.25),
+    0 6px 0 rgba(14,105,57,.8),
+    0 12px 25px rgba(0,0,0,.4);
+  transition: .25s;
+}
+
+.whatsapp:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    inset 0 2px 3px rgba(255,255,255,.2),
+    0 10px 0 rgba(14,105,57,.8),
+    0 18px 30px rgba(0,0,0,.45);
+}
+
+.whatsapp svg {
+  width: 27px;
+  height: 27px;
+  fill: #25d366;
+}
+
+/* REVEAL */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .8s ease,transform .8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:950px) {
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 78px;
+    left: 5%;
+    width: 90%;
+    padding: 25px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    background: rgba(16,18,16,.97);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--line);
+  }
+
+  .nav-links.open { display: flex; }
+  .menu-toggle { display: block; }
+
+  .page-hero { min-height: 800px; }
+  .hero-content { width: 75%; }
+  .hero-image { width: 48%; height: 75%; top: 12%; right: 4%; opacity: .8; }
+
+  section.content { padding: 90px 7%; }
+
+  .intro,
+  .founder {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+
+  .intro-number { margin-top: 0; }
+  .founder-image { height: 450px; }
+
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media(max-width:600px) {
+  .header { padding: 15px 5%; }
+  .brand-name { font-size: 23px; }
+  .brand-symbol { width: 36px; height: 36px; }
+
+  .page-hero {
+    min-height: 850px;
+    padding: 145px 7% 100px;
+    align-items: flex-start;
+  }
+
+  .hero-content { width: 100%; }
+  .hero-content h1 { font-size: clamp(58px,15vw,82px); }
+
+  .hero-image {
+    width: 76%;
+    height: 48%;
+    top: 43%;
+    right: 5%;
+    opacity: .75;
+  }
+
+  .hero-location { left: 7%; bottom: 28px; font-size: 8px; }
+  .hero-index { display: none; }
+
+  section.content { padding: 75px 7%; }
+
+  .section-title { font-size: 48px; }
+
+  .philosophy-heading {
+    display: block;
+    margin-bottom: 35px;
+  }
+
+  .philosophy-heading .section-text { margin-top: 20px; }
+
+  .principles { grid-template-columns: 1fr; }
+
+  .principle,
+  .principle:last-child {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    margin: 0;
+    padding: 28px 0;
+  }
+
+  .principle:last-child { border-bottom: 0; }
+
+  .founder-image { height: 390px; }
+
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px 20px; }
+  .footer-bottom { flex-direction: column; }
+
+  .whatsapp {
+    width: 55px;
+    height: 55px;
+    right: 17px;
+    bottom: 17px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <!-- NAVIGATION -->
+<div class="site-grid"></div>
+<div class="background-line"></div>
 
-  <header class="navbar">
-    <div class="nav-inner">
-
-      <a href="index.html" class="brand">
-        <span class="brand-main">CRAFT</span>
+<header class="header" id="header">
+  <nav class="nav">
+    <a href="index.html" class="brand">
+      <div class="brand-symbol">C</div>
+      <div>
+        <div class="brand-name">CRAFT</div>
         <span class="brand-sub">INFRA & DESIGN</span>
-      </a>
+      </div>
+    </a>
 
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
-
-      <nav class="nav-links" id="navLinks">
-        <a href="index.html">Home</a>
-        <a href="about.html" class="active">About</a>
-        <a href="services.html">Services</a>
-        <a href="projects.html">Projects</a>
-        <a href="process.html">Process</a>
-        <a href="contact.html" class="nav-contact">Let's Talk ↗</a>
-      </nav>
-
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">HOME</a>
+      <a href="about.html" class="active">ABOUT</a>
+      <a href="services.html">SERVICES</a>
+      <a href="projects.html">PROJECTS</a>
+      <a href="process.html">PROCESS</a>
+      <a href="contact.html" class="nav-contact">CONTACT ↗</a>
     </div>
-  </header>
 
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+  </nav>
+</header>
 
-  <main>
+<main>
 
-    <!-- PAGE HERO -->
+  <!-- ABOUT HERO -->
 
-    <section class="page-hero">
+  <section class="page-hero">
+    <div class="hero-image">
+      <img
+        src="./WhatsApp%20Image%202026-12-05%20at%2011.28.33%20AM.jpeg"
+        alt="CRAFT INFRA & DESIGN founder"
+      >
+    </div>
 
-      <div class="hero-content">
+    <div class="hero-content">
+      <div class="eyebrow">ABOUT CRAFT INFRA & DESIGN</div>
 
-        <div class="eyebrow">About CRAFT INFRA & DESIGN</div>
+      <h1>
+        More than
+        <em>architecture.</em>
+      </h1>
 
-        <h1>
-          More than<br>
-          <em>architecture.</em>
-        </h1>
+      <p class="hero-description">
+        We believe meaningful spaces are created when thoughtful design,
+        practical thinking and careful execution come together.
+      </p>
 
-        <p>
-          We believe meaningful spaces are created when thoughtful design,
-          practical thinking and careful execution come together.
-        </p>
+      <div class="hero-actions">
+        <a href="#our-story" class="round-action">
+          <span class="circle">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 5v14M5 12l7 7 7-7"/>
+            </svg>
+          </span>
+          DISCOVER OUR STORY
+        </a>
+      </div>
+    </div>
 
+    <div class="hero-location">RANCHI · JHARKHAND · INDIA</div>
+    <div class="hero-index">ABOUT / 01</div>
+  </section>
+
+  <!-- INTRODUCTION -->
+
+  <section class="content" id="our-story">
+    <div class="intro">
+
+      <div class="reveal">
+        <div class="section-label">01 / WHO WE ARE</div>
+        <div class="intro-number">01</div>
       </div>
 
-    </section>
+      <div class="intro-copy reveal">
+        <h2 class="section-title">
+          Creating spaces<br>
+          with <em>meaning.</em>
+        </h2>
 
-
-    <!-- ABOUT INTRO -->
-
-    <section class="section">
-
-      <div class="container intro-grid">
-
-        <div class="reveal">
-
-          <div class="eyebrow">Who We Are</div>
-
-          <div class="intro-number">01</div>
-
-        </div>
-
-        <div class="intro-content reveal">
-
-          <h2 class="heading">
-            Creating spaces<br>
-            with <em>meaning.</em>
-          </h2>
-
+        <div class="section-text">
           <p>
             CRAFT INFRA & DESIGN is an architecture and construction studio
             based in Ranchi, Jharkhand. We work across architectural planning,
@@ -716,245 +964,259 @@
             From early concepts to project execution, our focus remains
             on thoughtful solutions, design clarity and attention to detail.
           </p>
-
         </div>
 
-      </div>
-
-    </section>
-
-
-    <!-- STUDIO IMAGE -->
-
-    <section class="image-section">
-
-      <img
-        src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2200&q=90"
-        alt="Contemporary architectural interior"
-        loading="lazy"
-      >
-
-      <div class="image-caption reveal">
-        <span>Our Perspective</span>
-        <h2>Architecture with intention.</h2>
-      </div>
-
-    </section>
-
-
-    <!-- PHILOSOPHY -->
-
-    <section class="section philosophy">
-
-      <div class="container">
-
-        <div class="philosophy-header reveal">
-
-          <div class="eyebrow">Our Philosophy</div>
-
-          <h2 class="heading">
-            Three principles.<br>
-            One <em>direction.</em>
-          </h2>
-
-          <p>
-            Every design decision should have a purpose. These principles
-            guide the way we approach spaces, materials and the people
-            behind every project.
-          </p>
-
-        </div>
-
-
-        <div class="principles">
-
-          <div class="principle reveal">
-            <span>01</span>
-            <h3>Clarity</h3>
-            <p>
-              A strong project begins with a clear understanding of needs,
-              priorities and possibilities.
-            </p>
-          </div>
-
-          <div class="principle reveal">
-            <span>02</span>
-            <h3>Function</h3>
-            <p>
-              Spaces should support everyday life through intelligent
-              planning and practical design.
-            </p>
-          </div>
-
-          <div class="principle reveal">
-            <span>03</span>
-            <h3>Craft</h3>
-            <p>
-              Attention to materials, proportions and details gives
-              every design its character.
-            </p>
-          </div>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- FOUNDER -->
-
-    <section class="section">
-
-      <div class="container founder-grid">
-
-        <div class="founder-image reveal">
-
-          <!-- Replace with the actual founder photograph -->
-          <img
-            src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=1200&q=90"
-            alt="Founder portrait placeholder"
-            loading="lazy"
-          >
-
-        </div>
-
-
-        <div class="founder-content reveal">
-
-          <div class="eyebrow">Leadership</div>
-
-          <h2 class="heading">
-            The vision<br>
-            behind <em>CRAFT.</em>
-          </h2>
-
-          <p>
-            Every studio is shaped by the thinking behind its work.
-            At CRAFT INFRA & DESIGN, our direction is guided by a commitment
-            to purposeful design, thoughtful planning and meaningful spaces.
-          </p>
-
-          <p>
-            We approach each project with an open mind, a clear process
-            and an understanding that every client and every site brings
-            its own requirements.
-          </p>
-
-          <div class="founder-name">Er. Saif Ali</div>
-
-          <div class="founder-role">
-            Founder · CRAFT INFRA & DESIGN
-          </div>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- CTA -->
-
-    <section class="section cta">
-
-      <div class="container reveal">
-
-        <div class="eyebrow" style="justify-content:center">
-          Let's Work Together
-        </div>
-
-        <h2 class="heading">
-          Have an idea<br>
-          worth <em>building?</em>
-        </h2>
-
-        <p>
-          Tell us what you have in mind. Let's start with a conversation
-          about your next space.
-        </p>
-
-        <a href="contact.html" class="btn">
-          Start a Conversation <span>↗</span>
+        <a href="services.html" class="round-action" style="margin-top:25px">
+          <span class="circle">
+            <svg viewBox="0 0 24 24">
+              <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+          </span>
+          EXPLORE OUR SERVICES
         </a>
-
       </div>
-
-    </section>
-
-  </main>
-
-
-  <!-- FOOTER -->
-
-  <footer>
-
-    <div class="container footer-inner">
-
-      <div class="footer-copy">
-        © <span id="year"></span> CRAFT INFRA & DESIGN. ALL RIGHTS RESERVED.
-      </div>
-
-      <a href="index.html" class="footer-brand">CRAFT</a>
-
-      <a href="#top" class="footer-top">Back to top ↑</a>
 
     </div>
+  </section>
 
-  </footer>
+  <!-- STUDIO IMAGE -->
 
+  <section class="image-section">
+    <img
+      src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2200&q=90"
+      alt="Contemporary architectural interior"
+      loading="lazy"
+    >
+    <div class="image-overlay"></div>
 
-  <!-- WHATSAPP -->
+    <div class="image-caption reveal">
+      <span>OUR PERSPECTIVE / 02</span>
+      <h2>Architecture with intention.</h2>
+    </div>
+  </section>
 
-  <a
-    class="whatsapp"
-    href="https://wa.me/918521579125"
-    target="_blank"
-    rel="noopener"
-    aria-label="Chat on WhatsApp"
-  >
-    ↗
-  </a>
+  <!-- PHILOSOPHY -->
 
+  <section class="content philosophy">
+    <div class="philosophy-heading reveal">
+      <div>
+        <div class="section-label">03 / OUR PHILOSOPHY</div>
+        <h2 class="section-title">
+          Three principles.<br>
+          One <em>direction.</em>
+        </h2>
+      </div>
 
-  <!-- JAVASCRIPT -->
+      <p class="section-text">
+        Every design decision should have a purpose. These principles
+        guide the way we approach spaces, materials and the people
+        behind every project.
+      </p>
+    </div>
 
-  <script>
-    const menuToggle = document.getElementById("menuToggle");
-    const navLinks = document.getElementById("navLinks");
+    <div class="principles">
 
-    menuToggle.addEventListener("click", () => {
-      navLinks.classList.toggle("active");
-      document.body.classList.toggle("menu-open");
+      <div class="principle reveal">
+        <span class="principle-number">01 / CLARITY</span>
+        <h3>Clarity</h3>
+        <p>
+          A strong project begins with a clear understanding of needs,
+          priorities and possibilities.
+        </p>
+      </div>
 
-      menuToggle.textContent =
-        navLinks.classList.contains("active") ? "✕" : "☰";
-    });
+      <div class="principle reveal">
+        <span class="principle-number">02 / FUNCTION</span>
+        <h3>Function</h3>
+        <p>
+          Spaces should support everyday life through intelligent
+          planning and practical design.
+        </p>
+      </div>
 
-    navLinks.querySelectorAll("a").forEach(link => {
-      link.addEventListener("click", () => {
-        navLinks.classList.remove("active");
-        document.body.classList.remove("menu-open");
-        menuToggle.textContent = "☰";
-      });
-    });
+      <div class="principle reveal">
+        <span class="principle-number">03 / CRAFT</span>
+        <h3>Craft</h3>
+        <p>
+          Attention to materials, proportions and details gives
+          every design its character.
+        </p>
+      </div>
 
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12 });
+    </div>
+  </section>
 
-    document.querySelectorAll(".reveal").forEach(element => {
-      observer.observe(element);
-    });
+  <!-- FOUNDER -->
 
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
-  </script>
+  <section class="content">
+    <div class="founder">
+
+      <div class="founder-image reveal">
+        <img
+          src="./WhatsApp%20Image%202026-12-05%20at%2011.28.33%20AM.jpeg"
+          alt="Er. Saif Ali, Founder of CRAFT INFRA & DESIGN"
+          loading="lazy"
+        >
+      </div>
+
+      <div class="founder-copy reveal">
+        <div class="section-label">04 / LEADERSHIP</div>
+
+        <h2 class="section-title">
+          The vision<br>
+          behind <em>CRAFT.</em>
+        </h2>
+
+        <p class="section-text">
+          Every studio is shaped by the thinking behind its work.
+          At CRAFT INFRA & DESIGN, our direction is guided by a commitment
+          to purposeful design, thoughtful planning and meaningful spaces.
+        </p>
+
+        <p class="section-text">
+          We approach each project with an open mind, a clear process
+          and an understanding that every client and every site brings
+          its own requirements.
+        </p>
+
+        <div class="founder-statement">
+          "Good architecture is not only about how a space looks,
+          but how thoughtfully it works."
+        </div>
+
+        <div class="founder-name">Er. Saif Ali</div>
+        <div class="founder-role">FOUNDER · CRAFT INFRA & DESIGN</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA -->
+
+  <section class="content cta">
+    <div class="reveal">
+      <div class="section-label">LET'S WORK TOGETHER</div>
+
+      <h2 class="section-title">
+        Have an idea<br>
+        worth <em>building?</em>
+      </h2>
+
+      <p class="section-text">
+        Tell us what you have in mind. Let's start with a conversation
+        about your next space.
+      </p>
+
+      <a href="contact.html" class="pill-button">
+        START A CONVERSATION <span class="arrow">↗</span>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="footer-grid">
+
+    <div class="footer-about">
+      <a href="index.html" class="brand">
+        <div class="brand-symbol">C</div>
+        <div>
+          <div class="brand-name">CRAFT</div>
+          <span class="brand-sub">INFRA & DESIGN</span>
+        </div>
+      </a>
+
+      <p>
+        Architecture, planning, design and construction.
+        Creating thoughtful spaces in Ranchi, Jharkhand.
+      </p>
+    </div>
+
+    <div class="footer-column">
+      <h4>EXPLORE</h4>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="projects.html">Projects</a>
+      <a href="process.html">Process</a>
+    </div>
+
+    <div class="footer-column">
+      <h4>CONTACT</h4>
+      <a href="tel:+918521579125">+91 85215 79125</a>
+      <a href="mailto:craftinfradesign.rmc@gmail.com">Email Us</a>
+      <p>Ranchi, Jharkhand, India</p>
+    </div>
+
+    <div class="footer-column">
+      <h4>FOLLOW</h4>
+      <a href="https://www.instagram.com/craftinfra.ranchi/" target="_blank" rel="noopener">Instagram ↗</a>
+      <a href="https://wa.me/918521579125" target="_blank" rel="noopener">WhatsApp ↗</a>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <span>© <span id="year"></span> CRAFT INFRA & DESIGN. ALL RIGHTS RESERVED.</span>
+    <span>RANCHI · JHARKHAND · INDIA</span>
+  </div>
+</footer>
+
+<!-- WHATSAPP -->
+
+<a
+  class="whatsapp"
+  href="https://wa.me/918521579125"
+  target="_blank"
+  rel="noopener"
+  aria-label="Chat with CRAFT INFRA & DESIGN on WhatsApp"
+>
+  <svg viewBox="0 0 32 32" aria-hidden="true">
+    <path d="M16 3C8.9 3 3.1 8.7 3.1 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.1 0 12.9-5.8 12.9-12.9S23.1 3 16 3zm0 23.4c-2 0-4-.5-5.7-1.6l-.4-.2-3.8 1.2 1.2-3.7-.3-.4a10.5 10.5 0 1 1 9 4.7zm5.8-7.9c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.7.1-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6-.1-.2-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.6s1.1 3 1.3 3.2c.2.2 2.2 3.4 5.4 4.7.8.3 1.4.5 1.9.6.8.2 1.5.2 2 .1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.6-.4z"/>
+  </svg>
+</a>
+
+<script>
+const header = document.getElementById("header");
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+window.addEventListener("scroll", () => {
+  header.classList.toggle("scrolled", window.scrollY > 40);
+});
+
+menuToggle.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
+  menuToggle.textContent =
+    navLinks.classList.contains("open") ? "✕" : "☰";
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuToggle.textContent = "☰";
+  });
+});
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
+});
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+</script>
 
 </body>
 </html>
