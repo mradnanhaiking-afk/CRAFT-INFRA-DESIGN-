@@ -405,6 +405,121 @@ button { font: inherit; }
   z-index: 5;
 }
 
+/* HERO FLOOR-PLAN DRAWING ANIMATION */
+.hero-portrait {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 1;
+  border: 0;
+  box-shadow: none;
+  background: #101210;
+}
+.hero-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 48%;
+  filter: brightness(.43) saturate(.62) contrast(1.08);
+  animation: heroImageDrift 34s ease-in-out infinite alternate;
+}
+@keyframes heroImageDrift {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.09); }
+}
+.hero-portrait::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background:
+    linear-gradient(90deg, rgba(10,13,11,.96) 0%, rgba(10,13,11,.78) 38%, rgba(10,13,11,.34) 72%, rgba(10,13,11,.48) 100%),
+    linear-gradient(0deg, rgba(10,13,11,.62), transparent 58%);
+}
+.hero-portrait::after { display: none; }
+.hero-plan-overlay {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  opacity: .58;
+  mix-blend-mode: screen;
+}
+.hero-plan-overlay svg {
+  width: min(100%, 1500px);
+  height: 100%;
+  overflow: visible;
+}
+.plan-lines, .plan-dimensions {
+  fill: none;
+  stroke: rgba(224,205,168,.8);
+  stroke-width: 1.25;
+  vector-effect: non-scaling-stroke;
+}
+.plan-lines {
+  stroke-dasharray: 12 9;
+  stroke-dashoffset: 1100;
+  animation: planDraw 18s ease-in-out infinite;
+}
+.plan-dimensions {
+  stroke: rgba(224,205,168,.52);
+  stroke-width: .8;
+  opacity: .55;
+  animation: planPulse 8s ease-in-out infinite;
+}
+.plan-dimensions text {
+  fill: rgba(232,218,190,.72);
+  stroke: none;
+  font: 12px Arial, sans-serif;
+  letter-spacing: 2px;
+}
+@keyframes planDraw {
+  0% { stroke-dashoffset: 1100; opacity: .12; }
+  48%, 72% { stroke-dashoffset: 0; opacity: .9; }
+  100% { stroke-dashoffset: -1100; opacity: .12; }
+}
+@keyframes planPulse {
+  0%,100% { opacity: .22; }
+  50% { opacity: .72; }
+}
+.hero-blueprint-caption {
+  position: absolute;
+  z-index: 4;
+  right: 8%;
+  bottom: 11%;
+  display: flex;
+  gap: 22px;
+  padding: 13px 17px;
+  color: rgba(235,222,198,.8);
+  border: 1px solid rgba(189,161,122,.34);
+  background: rgba(13,16,13,.36);
+  backdrop-filter: blur(12px);
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+.hero-content { z-index: 5; }
+.hero-location, .hero-index { z-index: 5; }
+@media(max-width: 950px) {
+  .hero-portrait { inset: 0; width: 100%; height: 100%; opacity: 1; }
+}
+@media(max-width: 600px) {
+  .hero-portrait { inset: 0; width: 100%; height: 100%; opacity: 1; }
+  .hero-portrait img { object-position: 58% center; }
+  .hero-portrait::before {
+    background: linear-gradient(90deg, rgba(10,13,11,.91), rgba(10,13,11,.57)), linear-gradient(0deg, rgba(10,13,11,.7), transparent 65%);
+  }
+  .hero-plan-overlay { opacity: .35; }
+  .hero-blueprint-caption { right: 7%; bottom: 8%; flex-direction: column; gap: 6px; }
+}
+@media(prefers-reduced-motion: reduce) {
+  .hero-portrait img, .plan-lines, .plan-dimensions { animation: none !important; }
+  .plan-lines { stroke-dashoffset: 0; }
+}
+
 /* SECTION SYSTEM */
 
 section.content {
@@ -533,6 +648,22 @@ section.content {
   transform: rotate(45deg);
 }
 
+.service-item {
+  grid-template-columns: 45px 86px 1fr 55px;
+}
+.service-thumb {
+  width: 86px;
+  height: 66px;
+  object-fit: cover;
+  border: 1px solid rgba(189,161,122,.28);
+  filter: saturate(.72) brightness(.82);
+  transition: .35s ease;
+}
+.service-item:hover .service-thumb { filter: saturate(1) brightness(1); transform: scale(1.035); }
+@media(max-width: 600px) {
+  .service-item { grid-template-columns: 25px 66px 1fr 34px; gap: 9px; }
+  .service-thumb { width: 66px; height: 58px; }
+}
 /* PAPER PLAN TO BUILDING */
 .build-journey {
   border-top: 1px solid var(--line);
@@ -583,6 +714,8 @@ section.content {
   background-size: 18px 18px;
   border: 1px solid rgba(189,161,122,.14);
 }
+.build-stage-photo img { width:100%; height:100%; object-fit:cover; filter:brightness(.78) saturate(.72); transition:transform .6s ease; }
+.build-stage-photo:hover img { transform:scale(1.05); }
 .build-stage-art svg {
   width: 82%;
   height: 82%;
@@ -986,15 +1119,30 @@ footer {
 
 <section class="hero">
 
-  <div class="hero-portrait">
+  <div class="hero-portrait" aria-label="Architectural project background">
     <img
-      src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=90"
-      alt="Contemporary luxury architectural residence"
+      src="./WhatsApp%20Image%202026-11-09%20at%204.53.08%20PM.jpeg"
+      alt="CRAFT architectural design project"
+      fetchpriority="high"
     >
-    <div class="hero-founder-label">
-      <strong>Er. Saif Ali</strong>
-      <span>FOUNDER & DESIGN LEAD</span>
+    <div class="hero-plan-overlay" aria-hidden="true">
+      <svg viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice">
+        <g class="plan-lines">
+          <path d="M170 160H480V310H170Z M480 160H760V260H480Z M760 160H1030V470H760Z M170 310H360V570H170Z M360 310H650V570H360Z M650 260H760V570H650Z M360 570H1030V650H360Z"/>
+          <path d="M230 160V225H300V160 M480 220H550V260 M760 330H840V400H760 M360 390H430V470H360 M520 570V500H600V570 M170 420H235V500H170"/>
+          <path d="M170 130H1030 M140 160V650 M1060 160V650 M170 680H1030"/>
+          <path d="M170 145V115 M480 145V115 M760 145V115 M1030 145V115 M170 665V695 M360 665V695 M650 665V695 M1030 665V695"/>
+          <path d="M195 180L220 205 M455 180L430 205 M500 180L525 205 M735 180L710 205 M785 180L810 205 M1005 180L980 205"/>
+        </g>
+        <g class="plan-dimensions">
+          <path d="M170 95H480 M170 88V102 M480 88V102 M480 95H760 M760 88V102 M760 95H1030 M1030 88V102"/>
+          <path d="M110 160V310 M103 160H117 M103 310H117 M110 310V570 M103 570H117"/>
+          <text x="325" y="82">12.40 M</text><text x="610" y="82">10.20 M</text>
+          <text x="82" y="245">6.00 M</text><text x="82" y="450">9.60 M</text>
+        </g>
+      </svg>
     </div>
+    <div class="hero-blueprint-caption"><span>DESIGN DEVELOPMENT</span><span>GROUND FLOOR / PLAN 01</span></div>
   </div>
 
   <div class="hero-content reveal">
@@ -1106,6 +1254,7 @@ footer {
 
     <a href="services.html" class="service-item reveal">
       <span class="service-number">01</span>
+      <img class="service-thumb" src="./IMG-20261110-WA0001.jpg" alt="Architectural design drawing" loading="lazy">
       <div>
         <h3>Architecture & Planning</h3>
         <p>Intelligent layouts, spatial planning and architectural concepts.</p>
@@ -1115,6 +1264,7 @@ footer {
 
     <a href="services.html" class="service-item reveal">
       <span class="service-number">02</span>
+      <img class="service-thumb" src="./IMG-20261110-WA0002.jpg" alt="Interior design project" loading="lazy">
       <div>
         <h3>Interior & Exterior Design</h3>
         <p>Thoughtful material, lighting and design compositions.</p>
@@ -1124,6 +1274,7 @@ footer {
 
     <a href="services.html" class="service-item reveal">
       <span class="service-number">03</span>
+      <img class="service-thumb" src="./IMG-20261109-WA0004.jpg" alt="3D visualization and elevation" loading="lazy">
       <div>
         <h3>3D Elevation & Visualization</h3>
         <p>Visualize your proposed space before construction begins.</p>
@@ -1142,6 +1293,7 @@ footer {
 
     <a href="services.html" class="service-item reveal">
       <span class="service-number">05</span>
+      <img class="service-thumb" src="./IMG-20261110-WA0000.jpg" alt="Renovation and remodeling project" loading="lazy">
       <div>
         <h3>Renovation & Remodeling</h3>
         <p>Reimagining existing spaces with a fresh perspective.</p>
@@ -1232,15 +1384,8 @@ footer {
 
     <article class="build-stage reveal">
       <div class="build-stage-top"><span>04 / BUILD</span><span>04</span></div>
-      <div class="build-stage-art" aria-hidden="true">
-        <svg viewBox="0 0 220 150">
-          <path d="M42 130V53L110 18L178 53V130Z"/>
-          <path d="M32 53L110 10L188 53 M42 53H178"/>
-          <path d="M58 68H91V101H58Z M103 68H137V101H103Z M149 68H164V130H149Z"/>
-          <path d="M54 111H92V130H54Z M103 111H137V130H103Z"/>
-          <path d="M110 18V130 M42 53L110 88L178 53"/>
-          <path d="M28 130H192 M35 137H185"/>
-        </svg>
+      <div class="build-stage-art build-stage-photo">
+        <img src="./file_00000000c7a88211903240506bc1a716.png" alt="Active construction site" loading="lazy">
       </div>
       <h3>Construction</h3>
       <p>With the design approved, the project moves to the site and takes shape through execution.</p>
