@@ -98,13 +98,21 @@ footer{padding:60px 8% 25px;background:#0b0e0b;border-top:1px solid var(--line)}
 @media(max-width:950px){.nav-links{display:none;position:absolute;top:78px;left:5%;width:90%;padding:25px;flex-direction:column;align-items:flex-start;gap:24px;background:rgba(16,18,16,.97);backdrop-filter:blur(20px);border:1px solid var(--line)}.nav-links.open{display:flex}.menu-toggle{display:block}.hero-mark{right:5%;width:220px;height:220px;opacity:.5}.contact-section{padding:85px 7%}.contact-layout{gap:35px}.form-panel{padding:30px}}
 @media(max-width:650px){.header{padding:15px 5%}.brand-name{font-size:23px}.brand-symbol{width:36px;height:36px}.hero{min-height:650px;padding:150px 7% 75px;align-items:flex-end}.hero h1{font-size:clamp(57px,14vw,82px)}.hero-mark{top:19%;right:7%;width:170px;height:170px;opacity:.32}.hero-copy>p:last-child{font-size:12px}.section-heading{display:block;margin-bottom:35px}.section-heading>p{margin-top:20px}.contact-layout{grid-template-columns:1fr;gap:55px}.form-panel{padding:23px 18px}.form-grid{grid-template-columns:1fr;gap:19px}.field.full{grid-column:auto}.form-top h2{font-size:26px}.form-top span{font-size:7px}.form-submit{align-items:flex-start;flex-direction:column}.info-column{padding:0 3px}.footer-grid{grid-template-columns:1fr 1fr;gap:30px 20px}.footer-grid>div:first-child{grid-column:1/-1}.footer-bottom{flex-direction:column}.bottom-cta{padding:75px 7%}.whatsapp{width:55px;height:55px;right:17px;bottom:17px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+/* CRAFT identity assets */
+.brand{display:flex;align-items:center;gap:12px;width:max-content}
+.brand-emblem{display:block;width:44px;height:44px;object-fit:contain;flex:0 0 auto}
+.brand-wordmark{display:block;width:150px;height:42px;object-fit:contain;object-position:left center}
+@media(max-width:650px){.brand{gap:9px}.brand-emblem{width:36px;height:36px}.brand-wordmark{width:122px;height:36px}}
 </style>
+<link rel="icon" type="image/png" href="./assets/Craft_Emblem_Circle.png">
+<link rel="apple-touch-icon" href="./assets/Craft_Emblem_Circle.png">
 </head>
 <body>
 <div class="site-grid"></div><div class="background-line"></div>
 <header class="header" id="header">
 <nav class="nav">
-<a href="index.html" class="brand"><div class="brand-symbol">C</div><div><div class="brand-name">CRAFT</div><span class="brand-sub">INFRA & DESIGN</span></div></a>
+<a href="index.html" class="brand" aria-label="CRAFT INFRA & DESIGN home"><img class="brand-emblem" src="./assets/Craft_Emblem_Circle.png" alt="" /><img class="brand-wordmark" src="./assets/Craft_Text.png" alt="CRAFT INFRA & DESIGN" /></a>
 <div class="nav-links" id="navLinks">
 <a href="index.html">HOME</a><a href="about.html">ABOUT</a><a href="services.html">SERVICES</a><a href="projects.html">PROJECTS</a><a href="process.html">PROCESS</a><a href="contact.html" class="nav-contact active">CONTACT</a>
 </div>
