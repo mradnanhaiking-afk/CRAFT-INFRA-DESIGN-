@@ -1098,6 +1098,24 @@ footer {
 }
 
 
+/* BUTTON LABELS INSIDE THE GLASS CYLINDERS — NO ARROW ICONS */
+.round-action .circle {
+  width: 190px;
+  padding: 0 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #eee6d8;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.55px;
+  line-height: 1;
+  white-space: nowrap;
+  text-align: center;
+}
+@media(max-width:600px) {
+  .round-action .circle { width: 172px; padding: 0 15px; font-size: 8px; }
+}
 /* REFINED CYLINDRICAL GLASS ACTIONS */
 .round-action { gap:14px; min-height:58px; }
 .round-action .circle {
@@ -1240,21 +1258,11 @@ footer {
     <div class="hero-actions">
 
       <a href="projects.html" class="round-action">
-        <span class="circle">
-          <svg viewBox="0 0 24 24">
-            <path d="M5 12h14M13 5l7 7-7 7"/>
-          </svg>
-        </span>
-        EXPLORE PROJECTS
+        <span class="circle">EXPLORE PROJECTS</span>
       </a>
 
       <a href="contact.html" class="round-action">
-        <span class="circle">
-          <svg viewBox="0 0 24 24">
-            <path d="M7 17 17 7M7 7h10v10"/>
-          </svg>
-        </span>
-        START A PROJECT
+        <span class="circle">START A PROJECT</span>
       </a>
 
     </div>
@@ -1297,12 +1305,7 @@ footer {
     </p>
 
     <a href="about.html" class="round-action">
-      <span class="circle">
-        <svg viewBox="0 0 24 24">
-          <path d="M5 12h14M13 5l7 7-7 7"/>
-        </svg>
-      </span>
-      ABOUT OUR STUDIO
+      <span class="circle">ABOUT OUR STUDIO</span>
     </a>
   </div>
 
