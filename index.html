@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,6 +10,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" defer></script>
 
 <style>
 :root {
@@ -31,10 +35,12 @@ body{
   color:var(--paper);
   font-family:var(--body);
   -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
 }
 a{color:inherit;text-decoration:none}
 img{width:100%;height:100%;object-fit:cover;display:block}
 .wrap{width:min(1380px,calc(100% - 100px));margin:auto}
+
 .eyebrow{
   font:10px var(--mono);
   text-transform:uppercase;
@@ -51,7 +57,7 @@ img{width:100%;height:100%;object-fit:cover;display:block}
   background:var(--accent);
 }
 
-/* NAVIGATION */
+/* NAV */
 .nav{
   position:fixed;
   z-index:30;
@@ -108,22 +114,25 @@ img{width:100%;height:100%;object-fit:cover;display:block}
   display:flex;
   align-items:flex-end;
   overflow:hidden;
-  background:#252a23;
+  background:#151a16;
 }
-.hero-image{position:absolute;inset:0}
-.hero-image img{
-  filter:brightness(.64) saturate(.72);
-  transform:scale(1.025);
-  animation:heroZoom 16s ease-out forwards;
+#heroCanvas{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+  z-index:0;
 }
-@keyframes heroZoom{to{transform:scale(1)}}
 .hero:after{
   content:"";
   position:absolute;
   inset:0;
+  z-index:1;
   background:
   linear-gradient(90deg,rgba(9,13,10,.86),rgba(9,13,10,.48) 43%,rgba(9,13,10,.05)),
   linear-gradient(0deg,rgba(9,13,10,.76),transparent 55%);
+  pointer-events:none;
 }
 .hero-content{
   position:relative;
@@ -244,7 +253,7 @@ img{width:100%;height:100%;object-fit:cover;display:block}
   letter-spacing:.13em;
 }
 
-/* FEATURED PROJECT */
+/* FEATURED WORK */
 .feature{padding:0 0 145px}
 .feature-frame{
   height:660px;
@@ -479,7 +488,7 @@ footer{
   color:#81847b;
 }
 
-/* ANIMATION */
+/* REVEAL */
 .reveal{
   opacity:0;
   transform:translateY(26px);
@@ -536,7 +545,6 @@ footer{
     min-height:100svh;
     max-height:940px;
   }
-  .hero-image img{object-position:58% center}
   .hero-content{margin-bottom:105px}
   .hero-kicker{font-size:8px;margin-bottom:23px}
   .hero h1{font-size:clamp(60px,16vw,100px)}
@@ -600,28 +608,27 @@ footer{
 <body>
 
 <header class="nav">
-  <a class="brand" href="#top">
+  <a class="brand" href="./index.html">
     <strong>CRAFT<span style="color:var(--accent)">.</span></strong>
     <small>INFRA &amp; DESIGN</small>
   </a>
 
   <nav class="navlinks" id="navlinks">
-    <a href="#studio">Studio</a>
-    <a href="#services">Expertise</a>
-    <a href="#project">Featured work</a>
-    <a href="#process">Process</a>
-    <a class="nav-cta" href="#contact">Start a project ↗</a>
+    <a href="./about.html">Studio</a>
+    <a href="./services.html">Expertise</a>
+    <a href="./projects.html">Projects</a>
+    <a href="./work.html">Work</a>
+    <a href="./process.html">Process</a>
+    <a class="nav-cta" href="./contact.html">Start a project ↗</a>
   </nav>
 
-  <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+  <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
 </header>
 
 <main id="top">
 
 <section class="hero">
-  <div class="hero-image">
-    <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2200&q=88" alt="Contemporary architectural interior">
-  </div>
+  <canvas id="heroCanvas"></canvas>
 
   <div class="hero-content">
     <div class="hero-kicker">
@@ -642,8 +649,8 @@ footer{
       </p>
 
       <div class="hero-actions">
-        <a class="btn btn-fill" href="#services">Explore our expertise ↗</a>
-        <a class="btn" href="#contact">Discuss your project ↗</a>
+        <a class="btn btn-fill" href="./services.html">Explore our expertise ↗</a>
+        <a class="btn" href="./contact.html">Discuss your project ↗</a>
       </div>
     </div>
   </div>
@@ -682,26 +689,25 @@ footer{
 <section class="feature" id="project">
   <div class="wrap">
     <div class="feature-frame reveal">
-      <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2200&q=88" alt="Modern residential architectural concept">
+      <img src="./IMG-20261110-WA0000.jpg" alt="Architectural visualization">
 
-      <span class="feature-tag">Featured concept / 001</span>
+      <span class="feature-tag">Studio work / 001</span>
 
       <div class="feature-caption">
         <div>
-          <span class="eyebrow">The Courtyard House</span>
+          <span class="eyebrow">Selected visual work</span>
           <h2>Form meets<br>feeling.</h2>
         </div>
 
         <p>
-          An original architectural concept study by CRAFT INFRA &amp; DESIGN.
-          A study in light, material and the relationship between indoor
-          and outdoor living.
+          A look at the studio's visual language — how spaces are shaped
+          through light, material and detail before they are built.
         </p>
       </div>
     </div>
 
     <p style="font:9px var(--mono);color:#85877f;margin-top:13px">
-      CONCEPTUAL VISUAL DIRECTION — NOT A COMPLETED OR COMMISSIONED CLIENT PROJECT.
+      REPRESENTATIVE VISUAL DIRECTION — STUDIO WORK.
     </p>
   </div>
 </section>
@@ -821,7 +827,7 @@ footer{
       <h2>Make room for ideas.<br><em>Make them real.</em></h2>
     </div>
 
-    <a class="btn btn-fill reveal" href="#contact">
+    <a class="btn btn-fill reveal" href="./contact.html">
       Start a conversation ↗
     </a>
   </div>
@@ -879,11 +885,12 @@ footer{
       </div>
 
       <nav class="footer-nav">
-        <a href="#studio">Studio</a>
-        <a href="#services">Expertise</a>
-        <a href="#project">Featured work</a>
-        <a href="#process">Process</a>
-        <a href="#contact">Contact</a>
+        <a href="./about.html">Studio</a>
+        <a href="./services.html">Expertise</a>
+        <a href="./projects.html">Projects</a>
+        <a href="./work.html">Work</a>
+        <a href="./process.html">Process</a>
+        <a href="./contact.html">Contact</a>
       </nav>
     </div>
 
@@ -897,6 +904,7 @@ footer{
 </footer>
 
 <script>
+/* ============ MOBILE MENU ============ */
 const menuBtn = document.getElementById('menuBtn');
 const navlinks = document.getElementById('navlinks');
 
@@ -914,6 +922,7 @@ navlinks.querySelectorAll('a').forEach(link => {
   });
 });
 
+/* ============ REVEAL ON SCROLL ============ */
 const observer = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
@@ -927,13 +936,105 @@ document.querySelectorAll('.reveal').forEach(element => {
   observer.observe(element);
 });
 
+/* ============ NAV BACKGROUND ON SCROLL ============ */
 const nav = document.querySelector('.nav');
-
 window.addEventListener('scroll', () => {
   nav.style.background = window.scrollY > 40
     ? 'rgba(15,19,16,.91)'
     : 'rgba(15,19,16,.73)';
 }, { passive: true });
+
+/* ============ THREE.JS REACTIVE HERO ============ */
+(function initHeroScene() {
+  const canvas = document.getElementById("heroCanvas");
+  if (!canvas || typeof THREE === "undefined") return;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
+  camera.position.set(0, 0.5, 7);
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+
+  scene.add(new THREE.AmbientLight(0xffffff, 0.35));
+  const dir = new THREE.DirectionalLight(0xffffff, 0.9);
+  dir.position.set(4, 6, 4);
+  scene.add(dir);
+  const pt = new THREE.PointLight(0xc39a6b, 0.6);
+  pt.position.set(-4, 2, -3);
+  scene.add(pt);
+
+  const group = new THREE.Group();
+  scene.add(group);
+
+  const matDark = new THREE.MeshStandardMaterial({ color: 0x1a1a1a, roughness: 0.85, metalness: 0.1 });
+  const matMid = new THREE.MeshStandardMaterial({ color: 0x222222, roughness: 0.8, metalness: 0.15 });
+  const matDarker = new THREE.MeshStandardMaterial({ color: 0x151515, roughness: 0.9, metalness: 0.1 });
+
+  const b1 = new THREE.Mesh(new THREE.BoxGeometry(1.4, 2.6, 1.4), matDark);
+  b1.position.set(-1.6, 0.2, 0);
+  group.add(b1);
+
+  const b2 = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.8, 1.1), matMid);
+  b2.position.set(0.2, -0.4, 0.8);
+  group.add(b2);
+
+  const b3 = new THREE.Mesh(new THREE.BoxGeometry(0.9, 3.2, 0.9), matDarker);
+  b3.position.set(1.5, 0.6, -0.4);
+  group.add(b3);
+
+  for (let i = 0; i < 3; i++) {
+    const plane = new THREE.Mesh(
+      new THREE.PlaneGeometry(8, 8),
+      new THREE.MeshBasicMaterial({ color: 0xc39a6b, transparent: true, opacity: 0.04 })
+    );
+    plane.rotation.x = -Math.PI / 2;
+    plane.position.y = -1.8 + i * 0.05;
+    group.add(plane);
+  }
+
+  const lineMat = new THREE.LineBasicMaterial({ color: 0xc39a6b, transparent: true, opacity: 0.35 });
+  const lineGeo = new THREE.BufferGeometry().setFromPoints([
+    new THREE.Vector3(-3, -1.8, -2),
+    new THREE.Vector3(3, -1.8, -2),
+  ]);
+  group.add(new THREE.Line(lineGeo, lineMat));
+
+  const lineMat2 = new THREE.LineBasicMaterial({ color: 0xc39a6b, transparent: true, opacity: 0.2 });
+  const lineGeo2 = new THREE.BufferGeometry().setFromPoints([
+    new THREE.Vector3(-3, 2.4, 0),
+    new THREE.Vector3(3, 2.4, 0),
+  ]);
+  group.add(new THREE.Line(lineGeo2, lineMat2));
+
+  const mouse = { x: 0, y: 0 };
+  let scrollProgress = 0;
+
+  window.addEventListener("mousemove", (e) => {
+    mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+    mouse.y = (e.clientY / window.innerHeight) * 2 - 1;
+  });
+  window.addEventListener("scroll", () => {
+    scrollProgress = window.scrollY / window.innerHeight;
+  }, { passive: true });
+
+  function animate() {
+    requestAnimationFrame(animate);
+    group.rotation.y += (mouse.x * 0.4 + scrollProgress * 0.8 - group.rotation.y) * 0.05;
+    group.rotation.x += (-mouse.y * 0.2 - group.rotation.x) * 0.05;
+    const t = performance.now() * 0.001;
+    group.position.y = Math.sin(t * 1.4) * 0.12;
+    renderer.render(scene, camera);
+  }
+  animate();
+
+  window.addEventListener("resize", () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+})();
 </script>
 
 </body>
