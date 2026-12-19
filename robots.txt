@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mradnanhaiking-afk.github.io/CRAFT-INFRA-DESIGN-/sitemap.xml
+Sitemap: https://craft-infra-design.vercel.app/sitemap.xml
