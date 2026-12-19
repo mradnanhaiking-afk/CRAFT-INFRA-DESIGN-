@@ -1,111 +1,960 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About — CRAFT INFRA & DESIGN</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
-  <link rel="stylesheet" href="./assets/style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0d0d">
+  <meta name="description" content="Discover CRAFT INFRA & DESIGN — an architecture, planning and construction studio based in Ranchi, Jharkhand.">
+  <title>About Us | CRAFT INFRA & DESIGN</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    @font-face {
+      font-family: "BrushBlitz";
+      src: url("./assets/BrushBlitz-One.ttf") format("truetype");
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "PaintBurstThree";
+      src: url("./assets/Paint Burst Three.ttf") format("truetype");
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "PaintBurstTwo";
+      src: url("./assets/Paint Burst Two.otf") format("opentype");
+      font-display: swap;
+    }
+
+    :root {
+      --bg: #0b0d0d;
+      --surface: #141816;
+      --gold: #c2a47c;
+      --gold-light: #dfc6a2;
+      --white: #f2f0e9;
+      --muted: #969993;
+      --line: rgba(255,255,255,.12);
+      --serif: "Playfair Display", serif;
+      --sans: "Manrope", sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: var(--sans);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(1380px, 88%);
+      margin: auto;
+    }
+
+    .section {
+      padding: 120px 0;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .heading {
+      font-family: var(--serif);
+      font-size: clamp(43px, 6vw, 78px);
+      line-height: 1.08;
+      font-weight: 400;
+      letter-spacing: -2px;
+    }
+
+    .heading em {
+      color: var(--gold);
+      font-weight: 400;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    /* NAVIGATION */
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 20px 0;
+      background: rgba(10,12,12,.82);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      width: min(1500px, 90%);
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .brand-main {
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: 5px;
+    }
+
+    .brand-sub {
+      font-size: 8px;
+      letter-spacing: 4px;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .nav-links a {
+      font-size: 10px;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      color: #d0d0c9;
+      transition: .3s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--gold);
+    }
+
+    .nav-contact {
+      border: 1px solid rgba(194,164,124,.55);
+      padding: 12px 20px;
+      color: var(--gold) !important;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 0;
+      color: white;
+      font-size: 25px;
+      cursor: pointer;
+    }
+
+    /* PAGE HERO */
+
+    .page-hero {
+      min-height: 78vh;
+      position: relative;
+      display: flex;
+      align-items: end;
+      padding: 150px 0 90px;
+      background:
+        linear-gradient(90deg, rgba(7,9,8,.9), rgba(7,9,8,.2)),
+        linear-gradient(0deg, rgba(7,9,8,.7), transparent),
+        url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2200&q=90") center/cover;
+    }
+
+    .hero-content {
+      width: min(1380px, 88%);
+      margin: auto;
+    }
+
+    .hero-content h1 {
+      font-family: var(--serif);
+      font-size: clamp(65px, 10vw, 130px);
+      font-weight: 400;
+      line-height: .98;
+      letter-spacing: -4px;
+      margin: 25px 0;
+    }
+
+    .hero-content h1 em {
+      color: var(--gold-light);
+      font-weight: 400;
+      font-family: "BrushBlitz", var(--serif);
+    }
+
+    .hero-content p {
+      max-width: 480px;
+      color: #c1c3bc;
+      font-size: 13px;
+      line-height: 2;
+    }
+
+    /* INTRO */
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 100px;
+    }
+
+    .intro-number {
+      font-family: var(--serif);
+      font-size: 160px;
+      color: rgba(194,164,124,.13);
+      margin-top: 60px;
+      line-height: .9;
+    }
+
+    .intro-content h2 {
+      margin: 25px 0 30px;
+    }
+
+    .intro-content p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 2.1;
+      margin-bottom: 20px;
+    }
+
+    /* IMAGE */
+
+    .image-section {
+      height: 570px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .image-section img {
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(.7);
+      transition: transform 1s;
+    }
+
+    .image-section:hover img {
+      transform: scale(1.04);
+    }
+
+    .image-caption {
+      position: absolute;
+      left: 7%;
+      bottom: 50px;
+    }
+
+    .image-caption span {
+      color: var(--gold-light);
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .image-caption h2 {
+      font-family: var(--serif);
+      font-size: clamp(35px, 5vw, 65px);
+      font-weight: 400;
+      margin-top: 12px;
+    }
+
+    /* PHILOSOPHY */
+
+    .philosophy {
+      background: var(--surface);
+    }
+
+    .philosophy-header {
+      max-width: 800px;
+      margin-bottom: 70px;
+    }
+
+    .philosophy-header h2 {
+      margin: 25px 0;
+    }
+
+    .philosophy-header p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 2;
+      max-width: 550px;
+    }
+
+    .principles {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .principle {
+      padding: 40px 30px 40px 0;
+      border-right: 1px solid var(--line);
+      margin-right: 30px;
+    }
+
+    .principle:last-child {
+      border: 0;
+      margin: 0;
+    }
+
+    .principle span {
+      font-family: var(--serif);
+      font-size: 36px;
+      color: var(--gold);
+    }
+
+    .principle h3 {
+      font-family: var(--serif);
+      font-size: 27px;
+      font-weight: 400;
+      margin: 25px 0 15px;
+    }
+
+    .principle p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 2;
+      max-width: 280px;
+    }
+
+    /* FOUNDER */
+
+    .founder-grid {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 100px;
+      align-items: center;
+    }
+
+    .founder-image {
+      height: 650px;
+      overflow: hidden;
+      background: #242925;
+    }
+
+    .founder-image img {
+      height: 100%;
+      object-fit: cover;
+      object-position: center 25%;
+      filter: grayscale(100%);
+      transition: .8s;
+    }
+
+    .founder-image:hover img {
+      filter: grayscale(0%);
+      transform: scale(1.03);
+    }
+
+    .founder-content h2 {
+      margin: 25px 0;
+    }
+
+    .founder-content p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 2.1;
+      margin-bottom: 18px;
+    }
+
+    .founder-name {
+      font-family: "PaintBurstThree", var(--serif);
+      font-size: 38px;
+      color: var(--gold-light);
+      margin-top: 35px;
+    }
+
+    .founder-role {
+      font-size: 9px;
+      color: var(--muted);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 8px;
+    }
+
+    /* CTA */
+
+    .cta {
+      background: #141816;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta h2 {
+      margin: 25px auto;
+    }
+
+    .cta p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 2;
+      max-width: 480px;
+      margin: 0 auto 35px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 25px;
+      padding: 17px 25px;
+      background: var(--gold);
+      color: #111310;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: .3s;
+    }
+
+    .btn:hover {
+      background: var(--gold-light);
+      transform: translateY(-3px);
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: #090b0a;
+      padding: 35px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .footer-copy,
+    .footer-top {
+      font-size: 9px;
+      color: #858981;
+      letter-spacing: 1px;
+    }
+
+    .footer-brand {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 4px;
+    }
+
+    .footer-top {
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    /* WHATSAPP */
+
+    .whatsapp {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      z-index: 900;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--gold);
+      color: #111;
+      font-size: 23px;
+    }
+
+    /* ANIMATION */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: .9s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width: 900px) {
+      .intro-grid,
+      .founder-grid {
+        gap: 50px;
+      }
+
+      .nav-links {
+        gap: 18px;
+      }
+    }
+
+    @media(max-width: 650px) {
+      .section {
+        padding: 85px 0;
+      }
+
+      .menu-toggle {
+        display: block;
+        position: relative;
+        z-index: 1002;
+      }
+
+      .nav-links {
+        position: fixed;
+        inset: 0;
+        background: rgba(9,11,10,.98);
+        flex-direction: column;
+        justify-content: center;
+        gap: 30px;
+        transform: translateX(100%);
+        transition: .4s;
+        z-index: 1001;
+      }
+
+      .nav-links.active {
+        transform: translateX(0);
+      }
+
+      .nav-links a {
+        font-size: 14px;
+      }
+
+      .page-hero {
+        min-height: 75vh;
+      }
+
+      .hero-content h1 {
+        font-size: clamp(58px, 15vw, 85px);
+      }
+
+      .intro-grid,
+      .founder-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+      }
+
+      .intro-number {
+        font-size: 100px;
+        margin-top: 25px;
+      }
+
+      .heading {
+        font-size: 48px;
+      }
+
+      .image-section {
+        height: 420px;
+      }
+
+      .principles {
+        grid-template-columns: 1fr;
+      }
+
+      .principle,
+      .principle:last-child {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+        margin: 0;
+        padding: 30px 0;
+      }
+
+      .principle:last-child {
+        border-bottom: 0;
+      }
+
+      .founder-image {
+        height: 470px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    @media(prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
 </head>
+
 <body>
-  <header class="nav" id="nav">
+
+  <!-- NAVIGATION -->
+
+  <header class="navbar">
     <div class="nav-inner">
-      <a href="./index.html" class="logo">CRAFT<span>.</span></a>
-      <nav class="nav-links">
-        <a href="./index.html">Home</a>
-        <a href="./about.html" class="active">About</a>
-        <a href="./services.html">Services</a>
-        <a href="./projects.html">Projects</a>
-        <a href="./work.html">Work</a>
-        <a href="./contact.html">Contact</a>
+
+      <a href="index.html" class="brand">
+        <span class="brand-main">CRAFT</span>
+        <span class="brand-sub">INFRA & DESIGN</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="about.html" class="active">About</a>
+        <a href="services.html">Services</a>
+        <a href="projects.html">Projects</a>
+        <a href="process.html">Process</a>
+        <a href="contact.html" class="nav-contact">Let's Talk ↗</a>
       </nav>
-      <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
-    </div>
-    <div class="mobile-menu" id="mobileMenu">
-      <a href="./index.html">Home</a><a href="./about.html">About</a><a href="./services.html">Services</a>
-      <a href="./projects.html">Projects</a><a href="./work.html">Work</a><a href="./contact.html">Contact</a>
+
     </div>
   </header>
 
-  <section class="page-header">
-    <div class="container">
-      <p class="eyebrow reveal">About</p>
-      <h1 class="reveal">Er. Saif Ali</h1>
-      <p class="lead reveal">
-        CRAFT INFRA & DESIGN is an architecture, interior and execution studio based in Ranchi, Jharkhand.
-      </p>
-    </div>
-  </section>
 
-  <section class="section">
-    <div class="container">
-      <div class="about-grid">
-        <div class="about-text reveal">
-          <p>
-            CRAFT INFRA & DESIGN works across the full arc of a building — from the first concept sketch and planning drawings, through interiors, 3D visualization, structural coordination, and on-site execution.
-          </p>
-          <p>
-            The studio is led by Er. Saif Ali and operates from Ranchi, Jharkhand, serving clients who want a single point of responsibility from design to delivery.
-          </p>
-          <p>
-            Every project is approached as a design problem first — planning, light, material, and proportion — before it becomes a construction exercise.
-          </p>
-        </div>
-        <div class="about-facts reveal">
-          <div class="about-fact">
-            <p class="label">Principal</p>
-            <p class="value">Er. Saif Ali</p>
-          </div>
-          <div class="about-fact">
-            <p class="label">Studio</p>
-            <p class="value">Ranchi, Jharkhand</p>
-          </div>
-          <div class="about-fact">
-            <p class="label">Practice</p>
-            <p class="value">Design + Execution</p>
-          </div>
-          <div class="about-fact">
-            <p class="label">Contact</p>
-            <p class="value"><a href="tel:+918521579125">+91 85215 79125</a></p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+  <main>
 
-  <footer class="footer">
-    <div class="container footer-grid">
-      <div>
-        <p class="logo">CRAFT<span>.</span></p>
-        <p class="footer-about">Architecture, interiors, 3D visualization and turnkey execution. Ranchi, Jharkhand.</p>
+    <!-- PAGE HERO -->
+
+    <section class="page-hero">
+
+      <div class="hero-content">
+
+        <div class="eyebrow">About CRAFT INFRA & DESIGN</div>
+
+        <h1>
+          More than<br>
+          <em>architecture.</em>
+        </h1>
+
+        <p>
+          We believe meaningful spaces are created when thoughtful design,
+          practical thinking and careful execution come together.
+        </p>
+
       </div>
-      <div>
-        <p class="footer-head">Navigate</p>
-        <nav class="footer-nav">
-          <a href="./about.html">About</a><a href="./services.html">Services</a>
-          <a href="./projects.html">Projects</a><a href="./work.html">Work</a><a href="./contact.html">Contact</a>
-        </nav>
-      </div>
-      <div>
-        <p class="footer-head">Contact</p>
-        <div class="footer-contact">
-          <a href="tel:+918521579125">+91 85215 79125</a>
-          <a href="mailto:craftinfradesign.rmc@gmail.com">craftinfradesign.rmc@gmail.com</a>
-          <a href="https://instagram.com/craftinfra.ranchi" target="_blank" rel="noreferrer">@craftinfra.ranchi</a>
-          <span>Ranchi, Jharkhand, India</span>
+
+    </section>
+
+
+    <!-- ABOUT INTRO -->
+
+    <section class="section">
+
+      <div class="container intro-grid">
+
+        <div class="reveal">
+
+          <div class="eyebrow">Who We Are</div>
+
+          <div class="intro-number">01</div>
+
         </div>
+
+        <div class="intro-content reveal">
+
+          <h2 class="heading">
+            Creating spaces<br>
+            with <em>meaning.</em>
+          </h2>
+
+          <p>
+            CRAFT INFRA & DESIGN is an architecture and construction studio
+            based in Ranchi, Jharkhand. We work across architectural planning,
+            interior and exterior design, 3D visualization and construction.
+          </p>
+
+          <p>
+            Our approach is rooted in understanding the purpose of every
+            space before shaping its form. We believe good design should
+            look considered, work intelligently and respond to the people
+            who use it.
+          </p>
+
+          <p>
+            From early concepts to project execution, our focus remains
+            on thoughtful solutions, design clarity and attention to detail.
+          </p>
+
+        </div>
+
       </div>
+
+    </section>
+
+
+    <!-- STUDIO IMAGE -->
+
+    <section class="image-section">
+
+      <img
+        src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2200&q=90"
+        alt="Contemporary architectural interior"
+        loading="lazy"
+      >
+
+      <div class="image-caption reveal">
+        <span>Our Perspective</span>
+        <h2>Architecture with intention.</h2>
+      </div>
+
+    </section>
+
+
+    <!-- PHILOSOPHY -->
+
+    <section class="section philosophy">
+
+      <div class="container">
+
+        <div class="philosophy-header reveal">
+
+          <div class="eyebrow">Our Philosophy</div>
+
+          <h2 class="heading">
+            Three principles.<br>
+            One <em>direction.</em>
+          </h2>
+
+          <p>
+            Every design decision should have a purpose. These principles
+            guide the way we approach spaces, materials and the people
+            behind every project.
+          </p>
+
+        </div>
+
+
+        <div class="principles">
+
+          <div class="principle reveal">
+            <span>01</span>
+            <h3>Clarity</h3>
+            <p>
+              A strong project begins with a clear understanding of needs,
+              priorities and possibilities.
+            </p>
+          </div>
+
+          <div class="principle reveal">
+            <span>02</span>
+            <h3>Function</h3>
+            <p>
+              Spaces should support everyday life through intelligent
+              planning and practical design.
+            </p>
+          </div>
+
+          <div class="principle reveal">
+            <span>03</span>
+            <h3>Craft</h3>
+            <p>
+              Attention to materials, proportions and details gives
+              every design its character.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- FOUNDER -->
+
+    <section class="section">
+
+      <div class="container founder-grid">
+
+        <div class="founder-image reveal">
+
+          <!-- Replace with the actual founder photograph -->
+          <img
+            src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=1200&q=90"
+            alt="Founder portrait placeholder"
+            loading="lazy"
+          >
+
+        </div>
+
+
+        <div class="founder-content reveal">
+
+          <div class="eyebrow">Leadership</div>
+
+          <h2 class="heading">
+            The vision<br>
+            behind <em>CRAFT.</em>
+          </h2>
+
+          <p>
+            Every studio is shaped by the thinking behind its work.
+            At CRAFT INFRA & DESIGN, our direction is guided by a commitment
+            to purposeful design, thoughtful planning and meaningful spaces.
+          </p>
+
+          <p>
+            We approach each project with an open mind, a clear process
+            and an understanding that every client and every site brings
+            its own requirements.
+          </p>
+
+          <div class="founder-name">Er. Saif Ali</div>
+
+          <div class="founder-role">
+            Founder · CRAFT INFRA & DESIGN
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- CTA -->
+
+    <section class="section cta">
+
+      <div class="container reveal">
+
+        <div class="eyebrow" style="justify-content:center">
+          Let's Work Together
+        </div>
+
+        <h2 class="heading">
+          Have an idea<br>
+          worth <em>building?</em>
+        </h2>
+
+        <p>
+          Tell us what you have in mind. Let's start with a conversation
+          about your next space.
+        </p>
+
+        <a href="contact.html" class="btn">
+          Start a Conversation <span>↗</span>
+        </a>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <div class="container footer-inner">
+
+      <div class="footer-copy">
+        © <span id="year"></span> CRAFT INFRA & DESIGN. ALL RIGHTS RESERVED.
+      </div>
+
+      <a href="index.html" class="footer-brand">CRAFT</a>
+
+      <a href="#top" class="footer-top">Back to top ↑</a>
+
     </div>
-    <div class="container footer-bottom">
-      <span>© 2026 CRAFT INFRA & DESIGN</span><span>Er. Saif Ali — Ranchi</span>
-    </div>
+
   </footer>
 
-  <script src="./assets/main.js" defer></script>
+
+  <!-- WHATSAPP -->
+
+  <a
+    class="whatsapp"
+    href="https://wa.me/918521579125"
+    target="_blank"
+    rel="noopener"
+    aria-label="Chat on WhatsApp"
+  >
+    ↗
+  </a>
+
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("active");
+      document.body.classList.toggle("menu-open");
+
+      menuToggle.textContent =
+        navLinks.classList.contains("active") ? "✕" : "☰";
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+        document.body.classList.remove("menu-open");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach(element => {
+      observer.observe(element);
+    });
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+  </script>
+
 </body>
 </html>
