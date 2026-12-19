@@ -533,50 +533,100 @@ section.content {
   transform: rotate(45deg);
 }
 
-/* PROJECT */
-
-.project {
+/* PAPER PLAN TO BUILDING */
+.build-journey {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: #141714;
+}
+.build-journey-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 35px;
+  margin-bottom: 58px;
+}
+.build-journey-heading .section-text { max-width: 390px; }
+.build-stages {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 75px;
-  align-items: center;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid rgba(189,161,122,.35);
+  border-bottom: 1px solid var(--line);
 }
-
-.project-image {
-  height: 550px;
+.build-stage {
+  min-width: 0;
+  padding: 25px 22px 30px 0;
   position: relative;
-  overflow: hidden;
+  border-right: 1px solid var(--line);
 }
-
-.project-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: brightness(.78) saturate(.7);
-  transition: .8s;
-}
-
-.project-image:hover img { transform: scale(1.045); }
-
-.project-tag {
-  position: absolute;
-  top: 22px;
-  left: 22px;
-  padding: 11px 15px;
-  background: rgba(16,18,16,.65);
-  backdrop-filter: blur(15px);
-  border: 1px solid var(--line);
+.build-stage:not(:first-child) { padding-left: 22px; }
+.build-stage:last-child { border-right: 0; }
+.build-stage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--gold);
   font-size: 9px;
+  font-weight: 700;
   letter-spacing: 2px;
 }
-
-.project-copy .section-text { margin: 25px 0; }
-
-.project-disclaimer {
-  color: #878981;
-  font-size: 10px;
-  line-height: 1.8;
-  margin: 20px 0 28px;
+.build-stage-art {
+  height: 165px;
+  margin: 25px 0 24px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  position: relative;
+  background:
+    linear-gradient(rgba(189,161,122,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(189,161,122,.055) 1px, transparent 1px);
+  background-size: 18px 18px;
+  border: 1px solid rgba(189,161,122,.14);
+}
+.build-stage-art svg {
+  width: 82%;
+  height: 82%;
+  max-width: 210px;
+  fill: none;
+  stroke: #c6b18f;
+  stroke-width: 1.35;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.build-stage h3 {
+  font: 700 22px var(--heading);
+  margin-bottom: 11px;
+}
+.build-stage p {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.85;
+  max-width: 230px;
+}
+.build-journey-note {
+  margin-top: 24px;
+  color: #8e9088;
+  font-size: 9px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+@media(max-width: 950px) {
+  .build-stages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .build-stage:nth-child(2) { border-right: 0; }
+  .build-stage:nth-child(3) { padding-left: 0; }
+  .build-stage:nth-child(1), .build-stage:nth-child(2) { border-bottom: 1px solid var(--line); }
+}
+@media(max-width: 600px) {
+  .build-journey-heading { display: block; margin-bottom: 38px; }
+  .build-journey-heading .section-text { margin-top: 18px; }
+  .build-stages { grid-template-columns: 1fr 1fr; }
+  .build-stage { padding: 18px 12px 22px 0; }
+  .build-stage:not(:first-child) { padding-left: 12px; }
+  .build-stage:nth-child(3) { padding-left: 0; }
+  .build-stage-art { height: 125px; margin: 18px 0; }
+  .build-stage h3 { font-size: 18px; }
+  .build-stage p { font-size: 10px; }
 }
 
 /* FOUNDER */
@@ -1110,49 +1160,93 @@ footer {
 
 </section>
 
-<!-- FEATURED PROJECT -->
+<!-- PAPER PLAN TO BUILDING -->
 
-<section class="content project">
+<section class="content build-journey">
 
-  <div class="project-image reveal">
-    <img
-      src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85"
-      alt="Contemporary residential architecture concept"
-    >
-    <div class="project-tag">FEATURED CONCEPT / 001</div>
-  </div>
-
-  <div class="project-copy reveal">
-
-    <div class="section-label">03 / SELECTED WORK</div>
-
-    <h2 class="section-title">
-      The Courtyard<br>
-      <em>House.</em>
-    </h2>
-
+  <div class="build-journey-heading reveal">
+    <div>
+      <div class="section-label">03 / FROM DRAWING TO DELIVERY</div>
+      <h2 class="section-title">
+        From paper plan<br>
+        to <em>reality.</em>
+      </h2>
+    </div>
     <p class="section-text">
-      A residential concept exploring natural light, open spaces,
-      material expression and a stronger connection between
-      indoor and outdoor living.
+      Every built space starts with an idea. We shape that idea through
+      planning, detailed design and visualization before it becomes a
+      structure on site.
     </p>
+  </div>
 
-    <p class="project-disclaimer">
-      The Courtyard House — An original architectural concept study
-      by CRAFT INFRA & DESIGN. This is a conceptual visualization,
-      not a completed or commissioned project.
-    </p>
+  <div class="build-stages">
 
-    <a href="projects.html" class="round-action">
-      <span class="circle">
-        <svg viewBox="0 0 24 24">
-          <path d="M5 12h14M13 5l7 7-7 7"/>
+    <article class="build-stage reveal">
+      <div class="build-stage-top"><span>01 / CONCEPT</span><span>01</span></div>
+      <div class="build-stage-art" aria-hidden="true">
+        <svg viewBox="0 0 220 150">
+          <path d="M24 28L187 18L198 118L34 132Z"/>
+          <path d="M45 43L103 39L106 91L46 96Z M103 39L164 35L168 84L106 91 M46 96L106 91L111 119L51 123Z M106 91L168 84L173 113L111 119Z"/>
+          <path d="M75 41V94 M137 37V87 M49 69H103 M109 64H165 M78 95V121 M139 88V116"/>
+          <path d="M24 18L187 8 M14 28L24 132 M198 118L208 108"/>
+          <path d="M35 18L35 11 M187 18L187 8 M24 132L24 140 M198 118L208 118"/>
+          <path d="M14 76H24 M208 58H198"/>
         </svg>
-      </span>
-      VIEW PROJECT
-    </a>
+      </div>
+      <h3>Paper Plan</h3>
+      <p>Ideas take shape through sketches, space planning and the first layout of the project.</p>
+    </article>
+
+    <article class="build-stage reveal">
+      <div class="build-stage-top"><span>02 / DETAIL</span><span>02</span></div>
+      <div class="build-stage-art" aria-hidden="true">
+        <svg viewBox="0 0 220 150">
+          <path d="M28 22H190V126H28Z M39 33H102V76H39Z M111 33H179V76H111Z M39 85H83V115H39Z M92 85H179V115H92Z"/>
+          <path d="M102 22V126 M28 80H190 M83 85V115 M111 33V76"/>
+          <path d="M52 45H88 M52 54H88 M123 45H165 M123 54H165 M49 96H73 M103 96H165"/>
+          <path d="M28 14V8H190V14 M20 22H14V126H20 M198 22H204V126H198"/>
+          <path d="M108 22V14 M108 126V134 M28 80H20 M190 80H200"/>
+        </svg>
+      </div>
+      <h3>Technical Drawings</h3>
+      <p>Floor plans, dimensions, elevations and working details prepare the design for execution.</p>
+    </article>
+
+    <article class="build-stage reveal">
+      <div class="build-stage-top"><span>03 / VISUALIZE</span><span>03</span></div>
+      <div class="build-stage-art" aria-hidden="true">
+        <svg viewBox="0 0 220 150">
+          <path d="M35 63L110 23L187 62L111 103Z"/>
+          <path d="M35 63V119L111 143V103 M187 62V119L111 143"/>
+          <path d="M58 75L110 48L164 75 M58 75V111L111 129V91 M164 75V111L111 129"/>
+          <path d="M82 62V94 M137 62V96 M110 48V83"/>
+          <path d="M35 63L111 103L187 62 M111 103V143"/>
+          <path d="M25 57L110 12L198 56"/>
+        </svg>
+      </div>
+      <h3>3D Visualization</h3>
+      <p>A realistic digital view helps explore the form, materials, lighting and spaces before building.</p>
+    </article>
+
+    <article class="build-stage reveal">
+      <div class="build-stage-top"><span>04 / BUILD</span><span>04</span></div>
+      <div class="build-stage-art" aria-hidden="true">
+        <svg viewBox="0 0 220 150">
+          <path d="M42 130V53L110 18L178 53V130Z"/>
+          <path d="M32 53L110 10L188 53 M42 53H178"/>
+          <path d="M58 68H91V101H58Z M103 68H137V101H103Z M149 68H164V130H149Z"/>
+          <path d="M54 111H92V130H54Z M103 111H137V130H103Z"/>
+          <path d="M110 18V130 M42 53L110 88L178 53"/>
+          <path d="M28 130H192 M35 137H185"/>
+        </svg>
+      </div>
+      <h3>Construction</h3>
+      <p>With the design approved, the project moves to the site and takes shape through execution.</p>
+    </article>
 
   </div>
+
+  <div class="build-journey-note">A clear process. From the first line to the finished structure.</div>
 
 </section>
 
