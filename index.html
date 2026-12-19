@@ -307,20 +307,22 @@ button { font: inherit; }
 
 .hero-portrait {
   position: absolute;
-  top: 0;
-  right: 0;
-  width: 55%;
-  height: 100%;
+  top: 9%;
+  right: 5%;
+  width: 39%;
+  height: 82%;
   overflow: hidden;
   z-index: 1;
+  border: 1px solid rgba(189,161,122,.38);
+  box-shadow: 0 24px 70px rgba(0,0,0,.34);
 }
 
 .hero-portrait img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 25%;
-  filter: grayscale(25%) brightness(.70);
+  object-position: center 18%;
+  filter: grayscale(12%) brightness(.82) contrast(1.04);
   animation: portraitMotion 22s ease-in-out infinite alternate;
 }
 
@@ -345,16 +347,16 @@ button { font: inherit; }
   inset: 0;
   z-index: 2;
   background:
-    linear-gradient(90deg, var(--bg) 0%, rgba(16,18,16,.85) 15%, rgba(16,18,16,.20) 65%, rgba(16,18,16,.15) 100%),
-    linear-gradient(0deg, var(--bg) 0%, transparent 35%, rgba(16,18,16,.15) 100%);
+    linear-gradient(0deg, rgba(8,11,9,.58) 0%, transparent 42%),
+    linear-gradient(180deg, rgba(8,11,9,.10), transparent 28%);
 }
 
 .hero-portrait::after {
   content: "";
   position: absolute;
-  inset: 35px;
+  inset: 13px;
   z-index: 3;
-  border: 1px solid rgba(189,161,122,.18);
+  border: 1px solid rgba(232,215,185,.38);
   pointer-events: none;
 }
 
@@ -639,17 +641,19 @@ section.content {
 .process-item span {
   color: var(--gold);
   font-size: 9px;
+  font-weight: 700;
   letter-spacing: 2px;
 }
 
 .process-item h3 {
-  font: 25px var(--heading);
+  font: 700 25px var(--heading);
   margin: 24px 0 13px;
 }
 
 .process-item p {
   color: var(--muted);
   font-size: 11px;
+  font-weight: 700;
   line-height: 1.8;
 }
 
@@ -784,7 +788,7 @@ footer {
 
   .hero { min-height: 850px; }
   .hero-content { width: 75%; }
-  .hero-portrait { width: 70%; opacity: .75; }
+  .hero-portrait { width: 48%; height: 78%; top: 11%; right: 4%; opacity: .9; }
 
   section.content { padding: 90px 7%; }
 
@@ -818,17 +822,18 @@ footer {
   .hero h1 { font-size: clamp(58px, 15vw, 82px); }
 
   .hero-portrait {
-    width: 100%;
-    height: 65%;
-    top: 35%;
-    opacity: .55;
-  }
+  width: 76%;
+  height: 52%;
+  top: 42%;
+  right: 5%;
+  opacity: .78;
+}
 
   .hero-portrait::before {
-    background:
-      linear-gradient(90deg, rgba(16,18,16,.85), transparent 100%),
-      linear-gradient(0deg, var(--bg), transparent 70%);
-  }
+  background:
+    linear-gradient(0deg, rgba(8,11,9,.72), transparent 55%),
+    linear-gradient(180deg, rgba(8,11,9,.10), transparent 30%);
+}
 
   .hero-founder-label { right: 8%; bottom: 10%; }
   .hero-location { left: 7%; bottom: 28px; font-size: 8px; }
