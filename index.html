@@ -1,169 +1,192 @@
-/* ============ LENIS SMOOTH SCROLL ============ */
-let lenis;
-if (typeof Lenis !== "undefined" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  lenis = new Lenis({
-    duration: 1.1,
-    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-    smoothWheel: true,
-  });
-  function raf(time) {
-    lenis.raf(time);
-    requestAnimationFrame(raf);
-  }
-  requestAnimationFrame(raf);
-}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRAFT INFRA & DESIGN — Architecture, Interiors, Execution</title>
+  <meta name="description" content="CRAFT INFRA & DESIGN — Architecture, interiors, 3D visualization and turnkey execution. Ranchi, Jharkhand." />
 
-/* ============ NAV ============ */
-const nav = document.getElementById("nav");
-if (nav) {
-  window.addEventListener("scroll", () => {
-    nav.classList.toggle("scrolled", window.scrollY > 40);
-  }, { passive: true });
-}
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
-const navToggle = document.getElementById("navToggle");
-const mobileMenu = document.getElementById("mobileMenu");
-if (navToggle && mobileMenu) {
-  navToggle.addEventListener("click", () => {
-    navToggle.classList.toggle("open");
-    mobileMenu.classList.toggle("open");
-  });
-}
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" defer></script>
 
-/* ============ GSAP REVEAL ============ */
-if (typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger);
+  <link rel="stylesheet" href="./assets/style.css" />
+</head>
+<body>
 
-  // Hero reveal on load
-  gsap.utils.toArray(".hero .reveal").forEach((el, i) => {
-    gsap.fromTo(el,
-      { y: 50, opacity: 0 },
-      { y: 0, opacity: 1, duration: 1, ease: "power3.out", delay: 0.2 + i * 0.12 }
-    );
-  });
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="./index.html" class="logo">CRAFT<span>.</span></a>
+      <nav class="nav-links">
+        <a href="./index.html" class="active">Home</a>
+        <a href="./about.html">About</a>
+        <a href="./services.html">Services</a>
+        <a href="./projects.html">Projects</a>
+        <a href="./work.html">Work</a>
+        <a href="./contact.html">Contact</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="./index.html" class="active">Home</a>
+      <a href="./about.html">About</a>
+      <a href="./services.html">Services</a>
+      <a href="./projects.html">Projects</a>
+      <a href="./work.html">Work</a>
+      <a href="./contact.html">Contact</a>
+    </div>
+  </header>
 
-  // Scroll reveal for rest
-  gsap.utils.toArray(".section .reveal").forEach((el) => {
-    gsap.fromTo(el,
-      { y: 40, opacity: 0 },
-      {
-        y: 0, opacity: 1, duration: 0.9, ease: "power2.out",
-        scrollTrigger: { trigger: el, start: "top 85%" },
-      }
-    );
-  });
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <canvas id="heroCanvas"></canvas>
+    <div class="hero-overlay"></div>
 
-  // Index rows stagger
-  gsap.utils.toArray(".index-row").forEach((row, i) => {
-    gsap.fromTo(row,
-      { y: 30, opacity: 0 },
-      {
-        y: 0, opacity: 1, duration: 0.7, ease: "power2.out", delay: i * 0.06,
-        scrollTrigger: { trigger: row, start: "top 88%" },
-      }
-    );
-  });
-}
+    <div class="hero-content">
+      <p class="eyebrow reveal">Ranchi, Jharkhand — Design & Execution Studio</p>
+      <h1 class="hero-title reveal">
+        CRAFT<br />
+        INFRA &<br />
+        <span class="bronze">DESIGN.</span>
+      </h1>
+      <p class="hero-sub reveal">
+        Architecture, interiors, 3D visualization and turnkey execution — from first drawing to final building.
+      </p>
+      <div class="hero-cta reveal">
+        <a href="./services.html" class="btn btn-primary">Explore Services</a>
+        <a href="./contact.html" class="btn btn-ghost">Start a Project</a>
+      </div>
+    </div>
 
-/* ============ THREE.JS REACTIVE HERO ============ */
-(function initHeroScene() {
-  const canvas = document.getElementById("heroCanvas");
-  if (!canvas || typeof THREE === "undefined") return;
+    <div class="scroll-hint">Scroll</div>
+  </section>
 
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
-  camera.position.set(0, 0.5, 7);
+  <!-- ============ SERVICES INDEX ============ -->
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">What we do</p>
+      <h2 class="section-title">Six disciplines, one studio.</h2>
 
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-  renderer.setSize(window.innerWidth, window.innerHeight);
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+      <div class="index-list">
+        <a href="./services.html" class="index-row">
+          <span class="index-num">01</span>
+          <span class="index-name">Architecture & Planning</span>
+          <span class="index-desc">Concept, drawings, approvals</span>
+        </a>
+        <a href="./services.html" class="index-row">
+          <span class="index-num">02</span>
+          <span class="index-name">Interior & Exterior Design</span>
+          <span class="index-desc">Material, light, detail</span>
+        </a>
+        <a href="./services.html" class="index-row">
+          <span class="index-num">03</span>
+          <span class="index-name">3D Elevation & Visualization</span>
+          <span class="index-desc">Realistic presentation</span>
+        </a>
+        <a href="./services.html" class="index-row">
+          <span class="index-num">04</span>
+          <span class="index-name">Construction & Execution</span>
+          <span class="index-desc">On-site delivery</span>
+        </a>
+        <a href="./services.html" class="index-row">
+          <span class="index-num">05</span>
+          <span class="index-name">Renovation & Remodeling</span>
+          <span class="index-desc">Rework, restore, upgrade</span>
+        </a>
+        <a href="./services.html" class="index-row">
+          <span class="index-num">06</span>
+          <span class="index-name">Turnkey Projects</span>
+          <span class="index-desc">Single-point delivery</span>
+        </a>
+      </div>
+    </div>
+  </section>
 
-  // Lights
-  scene.add(new THREE.AmbientLight(0xffffff, 0.35));
-  const dir = new THREE.DirectionalLight(0xffffff, 0.9);
-  dir.position.set(4, 6, 4);
-  scene.add(dir);
-  const pt = new THREE.PointLight(0xc8a97e, 0.6);
-  pt.position.set(-4, 2, -3);
-  scene.add(pt);
+  <!-- ============ PROCESS PREVIEW ============ -->
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">How it works</p>
+      <h2 class="section-title">From drawing to delivery.</h2>
 
-  // Group for mouse/scroll reaction
-  const group = new THREE.Group();
-  scene.add(group);
+      <div class="process-grid">
+        <div class="process-cell reveal">
+          <span class="index-num">01</span>
+          <h3>Planning</h3>
+          <p>Brief, site study and concept direction.</p>
+        </div>
+        <div class="process-cell reveal">
+          <span class="index-num">02</span>
+          <h3>Structure</h3>
+          <p>Drawings, structural coordination and approvals.</p>
+        </div>
+        <div class="process-cell reveal">
+          <span class="index-num">03</span>
+          <h3>Interiors</h3>
+          <p>Material palettes, lighting and detail design.</p>
+        </div>
+        <div class="process-cell reveal">
+          <span class="index-num">04</span>
+          <h3>Visualization</h3>
+          <p>Realistic 3D presentation before execution.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  // Architectural massing volumes
-  const matDark = new THREE.MeshStandardMaterial({ color: 0x1a1a1a, roughness: 0.85, metalness: 0.1 });
-  const matMid = new THREE.MeshStandardMaterial({ color: 0x222222, roughness: 0.8, metalness: 0.15 });
-  const matDarker = new THREE.MeshStandardMaterial({ color: 0x151515, roughness: 0.9, metalness: 0.1 });
+  <!-- ============ CONTACT CTA ============ -->
+  <section class="section cta-section">
+    <div class="container center">
+      <p class="eyebrow">Next step</p>
+      <h2 class="section-title" style="margin-left:auto;margin-right:auto;">Tell us about your project.</h2>
+      <a href="mailto:craftinfradesign.rmc@gmail.com" class="cta-email">craftinfradesign.rmc@gmail.com</a>
+      <div class="cta-links">
+        <a href="tel:+918521579125">+91 85215 79125</a>
+        <a href="https://instagram.com/craftinfra.ranchi" target="_blank" rel="noreferrer">@craftinfra.ranchi</a>
+      </div>
+    </div>
+  </section>
 
-  const b1 = new THREE.Mesh(new THREE.BoxGeometry(1.4, 2.6, 1.4), matDark);
-  b1.position.set(-1.6, 0.2, 0);
-  group.add(b1);
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="logo">CRAFT<span>.</span></p>
+        <p class="footer-about">Architecture, interiors, 3D visualization and turnkey execution. Ranchi, Jharkhand.</p>
+      </div>
+      <div>
+        <p class="footer-head">Navigate</p>
+        <nav class="footer-nav">
+          <a href="./about.html">About</a>
+          <a href="./services.html">Services</a>
+          <a href="./projects.html">Projects</a>
+          <a href="./work.html">Work</a>
+          <a href="./contact.html">Contact</a>
+        </nav>
+      </div>
+      <div>
+        <p class="footer-head">Contact</p>
+        <div class="footer-contact">
+          <a href="tel:+918521579125">+91 85215 79125</a>
+          <a href="mailto:craftinfradesign.rmc@gmail.com">craftinfradesign.rmc@gmail.com</a>
+          <a href="https://instagram.com/craftinfra.ranchi" target="_blank" rel="noreferrer">@craftinfra.ranchi</a>
+          <span>Ranchi, Jharkhand, India</span>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 CRAFT INFRA & DESIGN</span>
+      <span>Er. Saif Ali — Ranchi</span>
+    </div>
+  </footer>
 
-  const b2 = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.8, 1.1), matMid);
-  b2.position.set(0.2, -0.4, 0.8);
-  group.add(b2);
-
-  const b3 = new THREE.Mesh(new THREE.BoxGeometry(0.9, 3.2, 0.9), matDarker);
-  b3.position.set(1.5, 0.6, -0.4);
-  group.add(b3);
-
-  // Floor planes
-  for (let i = 0; i < 3; i++) {
-    const plane = new THREE.Mesh(
-      new THREE.PlaneGeometry(8, 8),
-      new THREE.MeshBasicMaterial({ color: 0xc8a97e, transparent: true, opacity: 0.04 })
-    );
-    plane.rotation.x = -Math.PI / 2;
-    plane.position.y = -1.8 + i * 0.05;
-    group.add(plane);
-  }
-
-  // Bronze accent lines (drawing annotation feel)
-  const lineMat = new THREE.LineBasicMaterial({ color: 0xc8a97e, transparent: true, opacity: 0.35 });
-  const lineGeo = new THREE.BufferGeometry().setFromPoints([
-    new THREE.Vector3(-3, -1.8, -2),
-    new THREE.Vector3(3, -1.8, -2),
-  ]);
-  group.add(new THREE.Line(lineGeo, lineMat));
-
-  const lineMat2 = new THREE.LineBasicMaterial({ color: 0xc8a97e, transparent: true, opacity: 0.2 });
-  const lineGeo2 = new THREE.BufferGeometry().setFromPoints([
-    new THREE.Vector3(-3, 2.4, 0),
-    new THREE.Vector3(3, 2.4, 0),
-  ]);
-  group.add(new THREE.Line(lineGeo2, lineMat2));
-
-  // Mouse & scroll state
-  const mouse = { x: 0, y: 0 };
-  let scrollProgress = 0;
-
-  window.addEventListener("mousemove", (e) => {
-    mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
-    mouse.y = (e.clientY / window.innerHeight) * 2 - 1;
-  });
-  window.addEventListener("scroll", () => {
-    scrollProgress = window.scrollY / window.innerHeight;
-  }, { passive: true });
-
-  function animate() {
-    requestAnimationFrame(animate);
-
-    // Reactive rotation
-    group.rotation.y += (mouse.x * 0.4 + scrollProgress * 0.8 - group.rotation.y) * 0.05;
-    group.rotation.x += (-mouse.y * 0.2 - group.rotation.x) * 0.05;
-
-    // Gentle float
-    const t = performance.now() * 0.001;
-    group.position.y = Math.sin(t * 1.4) * 0.12;
-
-    renderer.render(scene, camera);
-  }
-  animate();
-
-  window.addEventListener("resize", () => {
-    camera.aspect = window.innerWidth / window.innerHeight;
-    camera.updateProjectionMatrix();
-    renderer.setSize(window.innerWidth, window.innerHeight);
-  });
-})();
+  <script src="./assets/main.js" defer></script>
+</body>
+</html>
