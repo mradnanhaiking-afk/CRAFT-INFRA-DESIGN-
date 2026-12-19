@@ -1,0 +1,237 @@
+/* ============ PAGE HEADER (shared by inner pages) ============ */
+.page-header {
+  padding: 10rem 0 4rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.page-header h1 {
+  font-family: "Archivo", sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  line-height: 0.95;
+  color: #fff;
+  margin-top: 1rem;
+}
+.page-header p.lead {
+  margin-top: 1.5rem;
+  max-width: 34rem;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text-dim);
+}
+
+/* ============ SERVICE BLOCKS ============ */
+.service-block {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  padding: 3.5rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+@media (min-width: 900px) {
+  .service-block { grid-template-columns: 100px 1fr 1fr; gap: 2.5rem; }
+}
+.service-block .num {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--bronze);
+}
+.service-block h2 {
+  font-family: "Archivo", sans-serif;
+  font-weight: 600;
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+.service-block p {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--text-dim);
+}
+.service-block .service-link {
+  display: inline-block;
+  margin-top: 1rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--bronze);
+  border-bottom: 1px solid rgba(200, 169, 126, 0.4);
+  padding-bottom: 2px;
+}
+
+/* ============ GALLERY GRID (projects / work) ============ */
+.gallery-grid {
+  margin-top: 4rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+@media (min-width: 768px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1100px) { .gallery-grid { grid-template-columns: repeat(3, 1fr); } }
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--smoke);
+  aspect-ratio: 4 / 3;
+}
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.gallery-item:hover img { transform: scale(1.05); }
+.gallery-item .caption {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 1.25rem;
+  background: linear-gradient(to top, rgba(10,10,10,0.9), transparent);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* ============ ABOUT ============ */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  margin-top: 4rem;
+}
+@media (min-width: 900px) { .about-grid { grid-template-columns: 1fr 1fr; } }
+.about-text p {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--text-dim);
+  margin-bottom: 1.25rem;
+}
+.about-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.about-fact {
+  border-left: 2px solid var(--bronze);
+  padding-left: 1.25rem;
+}
+.about-fact .label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--bronze);
+}
+.about-fact .value {
+  margin-top: 0.4rem;
+  font-family: "Archivo", sans-serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+/* ============ PROCESS TIMELINE ============ */
+.timeline { margin-top: 4rem; border-left: 1px solid rgba(255, 255, 255, 0.12); padding-left: 2rem; }
+.timeline-step { position: relative; padding-bottom: 3rem; }
+.timeline-step::before {
+  content: "";
+  position: absolute;
+  left: -2.4rem;
+  top: 0.35rem;
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: var(--bronze);
+}
+.timeline-step .step-num {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  color: var(--bronze);
+  letter-spacing: 0.18em;
+}
+.timeline-step h3 {
+  font-family: "Archivo", sans-serif;
+  font-weight: 600;
+  font-size: 1.6rem;
+  color: #fff;
+  margin-top: 0.5rem;
+}
+.timeline-step p {
+  margin-top: 0.75rem;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--text-dim);
+  max-width: 40rem;
+}
+
+/* ============ CONTACT FORM ============ */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  margin-top: 4rem;
+}
+@media (min-width: 900px) { .contact-grid { grid-template-columns: 1fr 1fr; } }
+.contact-form { display: flex; flex-direction: column; gap: 1.25rem; }
+.contact-form label {
+  display: block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--bronze);
+  margin-bottom: 0.5rem;
+}
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0.5rem;
+  padding: 0.9rem 1rem;
+  color: #fff;
+  font-family: "Inter", sans-serif;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.25s ease;
+}
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+  border-color: rgba(200, 169, 126, 0.6);
+}
+.contact-form textarea { min-height: 140px; resize: vertical; }
+.contact-form button {
+  align-self: flex-start;
+  background: var(--bronze);
+  color: var(--charcoal);
+  border: none;
+  border-radius: 999px;
+  padding: 0.9rem 2rem;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity 0.25s ease;
+}
+.contact-form button:hover { opacity: 0.85; }
+.contact-info { display: flex; flex-direction: column; gap: 1.75rem; }
+.contact-info .item .label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--bronze);
+}
+.contact-info .item .value {
+  margin-top: 0.4rem;
+  font-family: "Archivo", sans-serif;
+  font-size: 1.15rem;
+  color: #fff;
+}
+.contact-info .item a:hover { color: var(--bronze); }
