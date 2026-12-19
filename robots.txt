@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mradnanhaiking-afk.github.io/CRAFT-INFRA-DESIGN-/sitemap.xml
