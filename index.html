@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101310">
+<meta name="theme-color" content="#f2efe8">
 <meta name="description" content="CRAFT INFRA & DESIGN — Architecture, planning, interiors, 3D visualization and construction in Ranchi, Jharkhand.">
 <title>CRAFT — Architecture, Infra & Design</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
@@ -17,104 +17,122 @@
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" defer></script>
 
 <style>
-:root {
-  --bg:#101310;
-  --paper:#e9e7df;
-  --muted:#a5a79e;
-  --line:rgba(235,235,222,.16);
-  --accent:#c39a6b;
-  --sans:"Manrope",sans-serif;
-  --body:"DM Sans",sans-serif;
-  --mono:"DM Mono",monospace;
+:root{
+  --bg:#f2efe8;
+  --bg-2:#e9e4d8;
+  --ink:#1c2a22;
+  --ink-soft:#4a564c;
+  --ink-mute:#8a9088;
+  --line:rgba(28,42,34,.16);
+  --line-soft:rgba(28,42,34,.08);
+  --accent:#8a5a3b;
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --sans:"Inter",sans-serif;
+  --mono:"JetBrains Mono",monospace;
 }
-*{box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{
-  margin:0;
   background:var(--bg);
-  color:var(--paper);
-  font-family:var(--body);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-weight:300;
   -webkit-font-smoothing:antialiased;
   overflow-x:hidden;
+  line-height:1.6;
 }
 a{color:inherit;text-decoration:none}
 img{width:100%;height:100%;object-fit:cover;display:block}
-.wrap{width:min(1380px,calc(100% - 100px));margin:auto}
+.wrap{width:min(1320px,calc(100% - 96px));margin:auto}
 
-.eyebrow{
-  font:10px var(--mono);
+.label{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.24em;
   text-transform:uppercase;
-  letter-spacing:.13em;
-  color:var(--accent);
-  display:flex;
-  align-items:center;
-  gap:12px;
+  color:var(--ink-mute);
 }
-.eyebrow:before{
-  content:"";
-  width:25px;
-  height:1px;
-  background:var(--accent);
-}
+.label-accent{color:var(--accent)}
 
 /* NAV */
 .nav{
   position:fixed;
-  z-index:30;
-  top:18px;
-  left:50%;
-  transform:translateX(-50%);
-  width:min(1440px,calc(100% - 48px));
-  height:76px;
-  padding:0 28px;
+  top:0;left:0;right:0;
+  z-index:50;
+  padding:22px 0;
+  transition:padding .4s ease,background .4s ease,border-color .4s ease;
+  border-bottom:1px solid transparent;
+}
+.nav.scrolled{
+  padding:14px 0;
+  background:rgba(242,239,232,.86);
+  backdrop-filter:blur(16px);
+  border-bottom-color:var(--line-soft);
+}
+.nav-inner{
+  width:min(1320px,calc(100% - 96px));
+  margin:auto;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  border:1px solid rgba(255,255,255,.15);
-  border-radius:4px;
-  background:rgba(15,19,16,.73);
-  backdrop-filter:blur(22px);
-  transition:.3s;
 }
-.brand{display:flex;flex-direction:column;gap:2px;line-height:1}
+.brand{
+  display:flex;
+  align-items:baseline;
+  gap:10px;
+}
 .brand strong{
-  font:800 22px var(--sans);
-  letter-spacing:-.09em;
+  font-family:var(--serif);
+  font-weight:600;
+  font-size:24px;
+  letter-spacing:-.02em;
+  color:var(--ink);
 }
 .brand small{
-  font:9px var(--mono);
-  letter-spacing:.19em;
-  color:#c6bca9;
-}
-.navlinks{display:flex;align-items:center;gap:34px}
-.navlinks a{font-size:11px;color:#d0d0c8;transition:.25s}
-.navlinks a:hover{color:var(--accent)}
-.nav-cta{
-  padding:14px 18px;
-  border:1px solid rgba(195,154,107,.65);
-  color:#e6c9a5!important;
-  font-size:10px!important;
-  letter-spacing:.08em;
+  font-family:var(--mono);
+  font-size:9px;
+  letter-spacing:.24em;
+  color:var(--ink-mute);
   text-transform:uppercase;
 }
+.nav-links{
+  display:flex;
+  align-items:center;
+  gap:38px;
+}
+.nav-links a{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  transition:color .25s ease;
+}
+.nav-links a:hover{color:var(--accent)}
+.nav-cta{
+  padding:10px 18px;
+  border:1px solid var(--ink);
+  color:var(--ink)!important;
+  transition:background .25s ease,color .25s ease;
+}
+.nav-cta:hover{background:var(--ink);color:var(--bg)!important}
 .menu-btn{
   display:none;
   background:none;
   border:0;
-  color:white;
-  font-size:25px;
+  color:var(--ink);
+  font-size:22px;
   cursor:pointer;
 }
 
 /* HERO */
 .hero{
-  height:min(900px,100svh);
-  min-height:700px;
   position:relative;
+  min-height:100vh;
   display:flex;
   align-items:flex-end;
+  padding-bottom:80px;
   overflow:hidden;
-  background:#151a16;
 }
 #heroCanvas{
   position:absolute;
@@ -124,478 +142,511 @@ img{width:100%;height:100%;object-fit:cover;display:block}
   display:block;
   z-index:0;
 }
-.hero:after{
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:1;
-  background:
-  linear-gradient(90deg,rgba(9,13,10,.86),rgba(9,13,10,.48) 43%,rgba(9,13,10,.05)),
-  linear-gradient(0deg,rgba(9,13,10,.76),transparent 55%);
-  pointer-events:none;
-}
 .hero-content{
   position:relative;
   z-index:2;
-  width:min(1380px,calc(100% - 100px));
-  margin:0 auto 112px;
+  width:min(1320px,calc(100% - 96px));
+  margin:0 auto;
+  padding-top:160px;
 }
-.hero-kicker{
-  font:10px var(--mono);
-  letter-spacing:.18em;
-  text-transform:uppercase;
-  color:#d3c4ae;
-  margin-bottom:30px;
+.hero-eyebrow{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin-bottom:42px;
 }
-.hero h1{
-  font:500 clamp(68px,10.5vw,158px)/.86 var(--sans);
-  letter-spacing:-.095em;
-  margin:0;
-  max-width:1000px;
+.hero-eyebrow .line{
+  width:36px;height:1px;background:var(--ink-mute);
 }
-.hero h1 span{
-  font-family:Georgia,serif;
-  font-weight:400;
+.hero-title{
+  font-family:var(--serif);
+  font-weight:500;
+  font-size:clamp(58px,9.5vw,148px);
+  line-height:.9;
+  letter-spacing:-.025em;
+  color:var(--ink);
+  max-width:1100px;
+}
+.hero-title em{
   font-style:italic;
-  color:#d3b18a;
+  font-weight:400;
+  color:var(--accent);
 }
 .hero-bottom{
+  margin-top:56px;
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:60px;
+}
+.hero-copy{
+  max-width:400px;
+  font-size:14px;
+  line-height:1.85;
+  color:var(--ink-soft);
+}
+.hero-actions{
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:14px;
+  padding:16px 26px;
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  border:1px solid var(--ink);
+  color:var(--ink);
+  transition:background .3s ease,color .3s ease;
+}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn-fill{
+  background:var(--ink);
+  color:var(--bg);
+}
+.btn-fill:hover{background:var(--accent);border-color:var(--accent)}
+.hero-meta{
+  position:absolute;
+  right:48px;
+  bottom:80px;
+  z-index:3;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:6px;
+  font-family:var(--mono);
+  font-size:9px;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--ink-mute);
+}
+.hero-scroll{
+  position:absolute;
+  left:48px;
+  bottom:80px;
+  z-index:3;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  font-family:var(--mono);
+  font-size:9px;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--ink-mute);
+}
+.hero-scroll .bar{
+  width:1px;height:48px;background:var(--ink-mute);
+}
+
+/* SECTION PRIMITIVES */
+.section{padding:140px 0}
+.section-head{
+  display:grid;
+  grid-template-columns:240px 1fr;
+  gap:60px;
+  margin-bottom:80px;
+  align-items:start;
+}
+.section-head .left .label{display:block;margin-bottom:14px}
+.section-head .left .num{
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:38px;
+  color:var(--accent);
+  line-height:1;
+}
+.section-title{
+  font-family:var(--serif);
+  font-weight:500;
+  font-size:clamp(38px,5.5vw,76px);
+  line-height:1;
+  letter-spacing:-.02em;
+  color:var(--ink);
+}
+.section-title em{font-style:italic;color:var(--accent)}
+
+/* STUDIO / INTRO */
+.intro{
+  background:var(--bg);
+  border-top:1px solid var(--line-soft);
+}
+.intro-body{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:80px;
+  align-items:start;
+}
+.intro-body p{
+  font-size:15px;
+  line-height:1.95;
+  color:var(--ink-soft);
+  margin-bottom:22px;
+  max-width:460px;
+}
+.intro-facts{
+  border-top:1px solid var(--line);
+  padding-top:8px;
+}
+.fact{
+  display:grid;
+  grid-template-columns:120px 1fr;
+  gap:24px;
+  padding:18px 0;
+  border-bottom:1px solid var(--line);
+  align-items:baseline;
+}
+.fact .k{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-mute)}
+.fact .v{font-family:var(--serif);font-size:20px;color:var(--ink);font-weight:500}
+
+/* SERVICES */
+.services{
+  background:var(--bg-2);
+  border-top:1px solid var(--line-soft);
+  border-bottom:1px solid var(--line-soft);
+}
+.service-list{
+  border-top:1px solid var(--line);
+}
+.service-row{
+  display:grid;
+  grid-template-columns:70px 1fr 1.4fr 40px;
+  gap:32px;
+  align-items:baseline;
+  padding:32px 0;
+  border-bottom:1px solid var(--line);
+  transition:padding .35s ease,background .35s ease;
+  position:relative;
+}
+.service-row:hover{
+  padding-left:20px;
+  padding-right:20px;
+  background:rgba(28,42,34,.03);
+}
+.service-row .num{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.2em;
+  color:var(--accent);
+}
+.service-row h3{
+  font-family:var(--serif);
+  font-weight:500;
+  font-size:clamp(22px,2.4vw,34px);
+  line-height:1.1;
+  letter-spacing:-.01em;
+  color:var(--ink);
+}
+.service-row p{
+  font-size:13px;
+  line-height:1.75;
+  color:var(--ink-soft);
+  max-width:420px;
+}
+.service-row .arrow{
+  font-family:var(--serif);
+  font-size:26px;
+  color:var(--accent);
+  text-align:right;
+  transition:transform .35s ease;
+}
+.service-row:hover .arrow{transform:translateX(6px)}
+
+/* PROCESS */
+.process-list{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:0;
+  border-top:1px solid var(--line);
+}
+.step{
+  padding:32px 28px 40px 0;
+  border-right:1px solid var(--line);
+  min-height:280px;
+  position:relative;
+}
+.step:not(:first-child){padding-left:28px}
+.step:last-child{border-right:0}
+.step .num{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--accent);
+  display:block;
+  margin-bottom:14px;
+}
+.step h3{
+  font-family:var(--serif);
+  font-weight:500;
+  font-size:30px;
+  line-height:1.1;
+  color:var(--ink);
+  margin-bottom:16px;
+}
+.step p{
+  font-size:13px;
+  line-height:1.8;
+  color:var(--ink-soft);
+  max-width:230px;
+}
+
+/* SELECTED WORK */
+.work-frame{
+  position:relative;
+  height:min(660px,72vh);
+  overflow:hidden;
+  background:var(--bg-2);
+}
+.work-frame img{
+  filter:saturate(.85) contrast(1.02);
+  transition:transform 1.4s cubic-bezier(.2,.8,.2,1);
+}
+.work-frame:hover img{transform:scale(1.03)}
+.work-frame:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(0deg,rgba(28,42,34,.42),transparent 55%);
+}
+.work-caption{
+  position:absolute;
+  left:44px;
+  right:44px;
+  bottom:40px;
+  z-index:2;
   display:flex;
   align-items:flex-end;
   justify-content:space-between;
   gap:40px;
-  margin-top:42px;
+  color:var(--bg);
 }
-.hero-copy{
-  max-width:390px;
-  color:#d0d0c7;
-  font-size:14px;
-  line-height:1.8;
+.work-caption h3{
+  font-family:var(--serif);
+  font-weight:500;
+  font-size:clamp(38px,5vw,74px);
+  line-height:.95;
+  letter-spacing:-.02em;
 }
-.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
-.btn{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:24px;
-  padding:17px 21px;
-  font-size:10px;
-  letter-spacing:.1em;
+.work-caption p{
+  font-size:12px;
+  line-height:1.75;
+  color:rgba(242,239,232,.82);
+  max-width:280px;
+}
+.work-meta{
+  margin-top:18px;
+  display:flex;
+  justify-content:space-between;
+  font-family:var(--mono);
+  font-size:9px;
+  letter-spacing:.22em;
   text-transform:uppercase;
-  border:1px solid rgba(255,255,255,.4);
-  transition:.3s;
-}
-.btn:hover{background:var(--paper);color:#151713}
-.btn-fill{
-  background:var(--accent);
-  border-color:var(--accent);
-  color:#171712;
-}
-.btn-fill:hover{background:#dfbd94}
-.hero-index{
-  position:absolute;
-  right:50px;
-  bottom:44px;
-  z-index:3;
-  font:9px var(--mono);
-  letter-spacing:.16em;
-  writing-mode:vertical-rl;
-}
-.hero-scroll{
-  position:absolute;
-  left:50px;
-  bottom:42px;
-  z-index:3;
-  font:9px var(--mono);
-  letter-spacing:.16em;
-  display:flex;
-  gap:14px;
-  align-items:center;
-}
-.hero-scroll:after{
-  content:"";
-  height:45px;
-  width:1px;
-  background:var(--accent);
-}
-
-/* INTRO */
-.intro{padding:150px 0 145px}
-.intro-grid{
-  display:grid;
-  grid-template-columns:1fr 1.3fr;
-  gap:12%;
-}
-.intro-aside p{
-  font-size:12px;
-  color:var(--muted);
-  line-height:1.8;
-  max-width:260px;
-}
-.intro h2{
-  font:500 clamp(38px,5vw,72px)/1.08 var(--sans);
-  letter-spacing:-.065em;
-  margin:0;
-}
-.intro h2 em{
-  font-family:Georgia,serif;
-  font-weight:400;
-  color:var(--accent);
-}
-.intro-foot{
-  margin-top:55px;
-  padding-top:22px;
-  border-top:1px solid var(--line);
-  display:flex;
-  justify-content:space-between;
-  color:var(--muted);
-  font:9px var(--mono);
-  letter-spacing:.13em;
-}
-
-/* FEATURED WORK */
-.feature{padding:0 0 145px}
-.feature-frame{
-  height:660px;
-  position:relative;
-  overflow:hidden;
-  background:#252a23;
-}
-.feature-frame img{
-  filter:brightness(.72) saturate(.78);
-  transition:transform 1.2s;
-}
-.feature-frame:hover img{transform:scale(1.035)}
-.feature-frame:after{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:linear-gradient(0deg,rgba(7,10,8,.75),transparent 60%);
-}
-.feature-caption{
-  position:absolute;
-  z-index:2;
-  left:48px;
-  right:48px;
-  bottom:42px;
-  display:flex;
-  justify-content:space-between;
-  align-items:flex-end;
-  gap:25px;
-}
-.feature-caption h2{
-  font:500 clamp(42px,6vw,82px)/.95 var(--sans);
-  letter-spacing:-.075em;
-  margin:12px 0 0;
-}
-.feature-caption p{
-  font-size:11px;
-  line-height:1.7;
-  max-width:260px;
-}
-.feature-tag{
-  position:absolute;
-  z-index:2;
-  top:28px;
-  left:30px;
-  border:1px solid rgba(255,255,255,.35);
-  padding:10px 13px;
-  font:9px var(--mono);
-  letter-spacing:.13em;
-  background:rgba(10,14,11,.28);
-  backdrop-filter:blur(12px);
-}
-
-/* SERVICES */
-.services{
-  padding:130px 0 140px;
-  background:#e8e5dc;
-  color:#171a16;
-}
-.services .eyebrow{color:#80613e}
-.services .eyebrow:before{background:#80613e}
-.services-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:flex-end;
-  margin-bottom:70px;
-  gap:30px;
-}
-.services h2{
-  font:500 clamp(48px,7vw,94px)/.92 var(--sans);
-  letter-spacing:-.085em;
-  margin:22px 0 0;
-}
-.services-head p{
-  max-width:260px;
-  color:#66675f;
-  font-size:12px;
-  line-height:1.8;
-}
-.service-list{border-top:1px solid rgba(20,24,19,.25)}
-.service-row{
-  display:grid;
-  grid-template-columns:80px 1fr 1fr 50px;
-  gap:20px;
-  align-items:center;
-  padding:27px 0;
-  border-bottom:1px solid rgba(20,24,19,.25);
-  transition:.3s;
-}
-.service-row:hover{padding-left:14px;padding-right:14px}
-.number{
-  font:10px var(--mono);
-  color:#8b7256;
-}
-.service-row h3{
-  font:500 clamp(20px,2.5vw,32px) var(--sans);
-  letter-spacing:-.05em;
-  margin:0;
-}
-.service-row p{font-size:11px;color:#696a62;margin:0}
-.arrow{font-size:23px;color:#8b7256;text-align:right}
-
-/* PROCESS */
-.method{padding:140px 0}
-.method-head{
-  display:flex;
-  justify-content:space-between;
-  align-items:flex-end;
-  gap:30px;
-  margin-bottom:75px;
-}
-.method h2{
-  font:500 clamp(48px,7vw,88px)/.94 var(--sans);
-  letter-spacing:-.08em;
-  margin:20px 0 0;
-}
-.method-head p{
-  font-size:12px;
-  color:var(--muted);
-  line-height:1.8;
-  max-width:260px;
-}
-.steps{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  border-top:1px solid var(--line);
-}
-.step{
-  padding:28px 24px 0 0;
-  min-height:210px;
-  border-right:1px solid var(--line);
-}
-.step:not(:first-child){padding-left:25px}
-.step:last-child{border:0}
-.step h3{
-  font:500 22px var(--sans);
-  margin:48px 0 12px;
-}
-.step p{
-  font-size:11px;
-  color:var(--muted);
-  line-height:1.8;
-  max-width:210px;
+  color:var(--ink-mute);
 }
 
 /* STATEMENT */
 .statement{
-  padding:115px 0;
-  background:#1a201a;
-  position:relative;
-  overflow:hidden;
+  background:var(--ink);
+  color:var(--bg);
+  padding:130px 0;
+  text-align:center;
 }
-.statement-inner{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:40px;
-  position:relative;
-  z-index:1;
-}
+.statement .label{color:var(--accent);display:block;margin-bottom:30px}
 .statement h2{
-  font:500 clamp(40px,6vw,76px)/1 var(--sans);
-  letter-spacing:-.075em;
-  margin:20px 0 0;
+  font-family:var(--serif);
+  font-weight:500;
+  font-size:clamp(40px,6vw,84px);
+  line-height:1;
+  letter-spacing:-.02em;
+  max-width:1000px;
+  margin:0 auto;
 }
-.statement h2 em{
-  font-family:Georgia,serif;
-  font-weight:400;
-  color:var(--accent);
-}
+.statement h2 em{font-style:italic;color:var(--accent)}
 
 /* CONTACT */
-.contact{padding:145px 0 120px}
 .contact-grid{
   display:grid;
   grid-template-columns:1fr 1fr;
-  gap:10%;
-  align-items:end;
-}
-.contact h2{
-  font:500 clamp(54px,8vw,110px)/.9 var(--sans);
-  letter-spacing:-.09em;
-  margin:22px 0 30px;
-}
-.contact h2 em{
-  font-family:Georgia,serif;
-  font-weight:400;
-  color:var(--accent);
+  gap:80px;
+  align-items:start;
 }
 .contact-copy{
-  font-size:13px;
-  line-height:1.8;
-  color:var(--muted);
-  max-width:350px;
+  font-size:15px;
+  line-height:1.95;
+  color:var(--ink-soft);
+  max-width:420px;
 }
-.contact-links{border-top:1px solid var(--line)}
+.contact-links{
+  border-top:1px solid var(--line);
+}
 .contact-link{
-  display:flex;
-  justify-content:space-between;
+  display:grid;
+  grid-template-columns:110px 1fr 20px;
   gap:20px;
-  padding:20px 0;
+  align-items:baseline;
+  padding:22px 0;
   border-bottom:1px solid var(--line);
-  font-size:13px;
+  transition:padding .3s ease;
 }
-.contact-link span:last-child{color:var(--accent)}
+.contact-link:hover{padding-left:10px}
+.contact-link .k{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-mute)}
+.contact-link .v{font-family:var(--serif);font-size:22px;font-weight:500;color:var(--ink)}
+.contact-link .arrow{font-family:var(--serif);font-size:20px;color:var(--accent);text-align:right}
 
 /* FOOTER */
 footer{
+  background:var(--bg);
   border-top:1px solid var(--line);
-  padding:35px 0 28px;
+  padding:64px 0 32px;
 }
 .footer-top{
-  display:flex;
-  justify-content:space-between;
-  gap:30px;
-  align-items:flex-start;
+  display:grid;
+  grid-template-columns:1.4fr 1fr 1fr;
+  gap:60px;
+  margin-bottom:70px;
 }
 .footer-brand strong{
-  font:800 27px var(--sans);
-  letter-spacing:-.09em;
+  font-family:var(--serif);
+  font-weight:600;
+  font-size:36px;
+  letter-spacing:-.02em;
+  display:block;
+  margin-bottom:10px;
 }
-.footer-brand p{font-size:10px;color:var(--muted)}
-.footer-nav{display:flex;gap:24px;flex-wrap:wrap}
-.footer-nav a{font-size:10px;color:var(--muted)}
+.footer-brand p{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--ink-mute);
+  line-height:1.9;
+}
+.footer-col h4{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--accent);
+  font-weight:400;
+  margin-bottom:20px;
+}
+.footer-col a, .footer-col span{
+  display:block;
+  font-size:13px;
+  color:var(--ink-soft);
+  padding:5px 0;
+  transition:color .25s ease;
+}
+.footer-col a:hover{color:var(--ink)}
 .footer-bottom{
+  border-top:1px solid var(--line);
+  padding-top:24px;
   display:flex;
   justify-content:space-between;
-  margin-top:65px;
-  padding-top:18px;
-  border-top:1px solid var(--line);
-  font:9px var(--mono);
-  letter-spacing:.12em;
-  color:#81847b;
+  gap:20px;
+  font-family:var(--mono);
+  font-size:9px;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--ink-mute);
 }
 
 /* REVEAL */
 .reveal{
   opacity:0;
-  transform:translateY(26px);
-  transition:opacity .8s ease,transform .8s ease;
+  transform:translateY(28px);
+  transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1);
 }
 .reveal.visible{opacity:1;transform:translateY(0)}
 
 /* TABLET */
-@media(max-width:900px){
-  .wrap,.hero-content{width:calc(100% - 52px)}
-  .navlinks{gap:17px}
-  .navlinks a{font-size:10px}
-  .hero{min-height:680px}
-  .hero-bottom{align-items:flex-start;flex-direction:column;gap:22px}
-  .intro-grid{grid-template-columns:1fr;gap:35px}
-  .feature-frame{height:540px}
-  .services-head,.method-head{align-items:flex-start;flex-direction:column}
-  .steps{grid-template-columns:repeat(2,1fr)}
-  .step:nth-child(2),.step:nth-child(4){border-right:0;padding-left:20px}
-  .contact-grid{grid-template-columns:1fr;gap:45px}
+@media(max-width:960px){
+  .wrap,.nav-inner,.hero-content{width:calc(100% - 56px)}
+  .nav-links{gap:22px}
+  .nav-links a{font-size:9px}
+  .hero-bottom{flex-direction:column;align-items:flex-start;gap:36px}
+  .section{padding:100px 0}
+  .section-head{grid-template-columns:1fr;gap:28px;margin-bottom:56px}
+  .intro-body{grid-template-columns:1fr;gap:48px}
+  .service-row{grid-template-columns:50px 1fr 40px;gap:20px}
+  .service-row p{display:none}
+  .process-list{grid-template-columns:1fr 1fr}
+  .step{border-right:0;border-bottom:1px solid var(--line);padding:28px 24px 32px 0}
+  .step:nth-child(even){border-right:0}
+  .step:nth-child(odd){border-right:1px solid var(--line);padding-right:28px}
+  .step:not(:first-child){padding-left:0}
+  .contact-grid{grid-template-columns:1fr;gap:48px}
+  .footer-top{grid-template-columns:1fr 1fr;gap:40px}
 }
 
 /* MOBILE */
-@media(max-width:640px){
-  .wrap,.hero-content{width:calc(100% - 38px)}
-  .nav{
-    top:10px;
-    width:calc(100% - 20px);
-    height:66px;
-    padding:0 19px;
-  }
-  .navlinks{
+@media(max-width:600px){
+  .wrap,.nav-inner,.hero-content{width:calc(100% - 36px)}
+  .nav{padding:14px 0}
+  .brand strong{font-size:20px}
+  .nav-links{
     display:none;
     position:absolute;
-    top:65px;
-    left:0;
-    right:0;
-    padding:22px;
-    background:rgba(15,19,16,.97);
-    border:1px solid var(--line);
+    top:100%;left:0;right:0;
     flex-direction:column;
     align-items:stretch;
     gap:0;
-  }
-  .navlinks.open{display:flex}
-  .navlinks a{
-    padding:14px 4px;
+    padding:16px 18px;
+    background:rgba(242,239,232,.97);
+    border-top:1px solid var(--line);
     border-bottom:1px solid var(--line);
-    font-size:12px;
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{
+    padding:14px 4px;
+    border-bottom:1px solid var(--line-soft);
+    font-size:11px;
+  }
+  .nav-links .nav-cta{
+    margin-top:12px;
+    text-align:center;
+    border-bottom:1px solid var(--ink);
   }
   .menu-btn{display:block}
-  .hero{
-    height:850px;
-    min-height:100svh;
-    max-height:940px;
-  }
-  .hero-content{margin-bottom:105px}
-  .hero-kicker{font-size:8px;margin-bottom:23px}
-  .hero h1{font-size:clamp(60px,16vw,100px)}
-  .hero-bottom{margin-top:28px}
-  .hero-copy{font-size:12px}
+  .hero{min-height:100svh;padding-bottom:60px}
+  .hero-content{padding-top:130px}
+  .hero-eyebrow{margin-bottom:30px}
+  .hero-title{font-size:clamp(48px,13vw,84px)}
+  .hero-bottom{margin-top:40px;gap:28px}
+  .hero-copy{font-size:13px}
   .hero-actions{width:100%}
-  .btn{padding:15px 14px;font-size:9px}
-  .hero-index{right:18px;bottom:24px}
-  .hero-scroll{left:19px;bottom:23px}
-  .intro{padding:100px 0}
-  .intro h2{font-size:43px}
-  .intro-foot{font-size:8px;gap:15px}
-  .feature{padding-bottom:95px}
-  .feature-frame{height:480px}
-  .feature-caption{
-    left:22px;
-    right:22px;
-    bottom:24px;
-    display:block;
-  }
-  .feature-caption h2{font-size:49px}
-  .feature-caption p{margin-top:14px}
-  .feature-tag{left:16px;top:16px}
-  .services{padding:95px 0}
-  .services h2,.method h2{font-size:55px}
-  .services-head{margin-bottom:45px}
-  .service-row{
-    grid-template-columns:32px 1fr 22px;
-    gap:10px;
-    padding:22px 0;
-  }
-  .service-row h3{font-size:18px}
-  .service-row p{display:none}
-  .method{padding:100px 0}
-  .method-head{margin-bottom:45px}
-  .step{min-height:190px;padding:20px 12px 20px 0}
-  .step:not(:first-child){padding-left:14px}
-  .step:nth-child(3){padding-left:0}
-  .step h3{font-size:19px;margin-top:40px}
-  .step p{font-size:10px}
-  .statement{padding:85px 0}
-  .statement-inner{display:block}
-  .statement h2{font-size:46px}
-  .statement .btn{margin-top:30px}
-  .contact{padding:100px 0 85px}
-  .contact h2{font-size:65px}
-  .contact-grid{gap:35px}
-  .contact-link{font-size:10px}
-  .footer-top{display:block}
-  .footer-nav{margin-top:28px;gap:16px}
-  .footer-bottom{margin-top:45px;font-size:8px;gap:15px}
+  .btn{flex:1;justify-content:center;padding:15px 14px;font-size:9px}
+  .hero-meta{right:18px;bottom:20px;font-size:8px}
+  .hero-scroll{left:18px;bottom:20px;font-size:8px}
+  .section{padding:84px 0}
+  .section-title{font-size:clamp(32px,9vw,52px)}
+  .section-head .left .num{font-size:30px}
+  .intro-body p{font-size:14px}
+  .fact{grid-template-columns:90px 1fr;gap:16px;padding:14px 0}
+  .fact .v{font-size:17px}
+  .service-row{grid-template-columns:34px 1fr 20px;gap:14px;padding:22px 0}
+  .service-row h3{font-size:20px}
+  .service-row .arrow{font-size:20px}
+  .process-list{grid-template-columns:1fr}
+  .step{border-right:0!important;border-bottom:1px solid var(--line);padding:24px 0 28px!important;min-height:0}
+  .step:last-child{border-bottom:0}
+  .step h3{font-size:24px}
+  .work-frame{height:440px}
+  .work-caption{left:22px;right:22px;bottom:24px;flex-direction:column;align-items:flex-start;gap:14px}
+  .work-caption h3{font-size:38px}
+  .work-meta{font-size:8px;flex-direction:column;gap:4px}
+  .statement{padding:84px 0}
+  .statement h2{font-size:clamp(32px,9vw,48px)}
+  .contact-grid{gap:40px}
+  .contact-link{grid-template-columns:80px 1fr 16px;gap:14px;padding:16px 0}
+  .contact-link .v{font-size:16px}
+  .footer-top{grid-template-columns:1fr;gap:36px;margin-bottom:48px}
+  .footer-brand strong{font-size:30px}
+  .footer-bottom{flex-direction:column;gap:8px;font-size:8px}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -607,268 +658,300 @@ footer{
 
 <body>
 
-<header class="nav">
-  <a class="brand" href="./index.html">
-    <strong>CRAFT<span style="color:var(--accent)">.</span></strong>
-    <small>INFRA &amp; DESIGN</small>
-  </a>
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="./index.html">
+      <strong>CRAFT</strong>
+      <small>Infra &amp; Design</small>
+    </a>
 
-  <nav class="navlinks" id="navlinks">
-    <a href="./about.html">Studio</a>
-    <a href="./services.html">Expertise</a>
-    <a href="./projects.html">Projects</a>
-    <a href="./work.html">Work</a>
-    <a href="./process.html">Process</a>
-    <a class="nav-cta" href="./contact.html">Start a project ↗</a>
-  </nav>
+    <nav class="nav-links" id="navLinks">
+      <a href="./about.html">Studio</a>
+      <a href="./services.html">Expertise</a>
+      <a href="./projects.html">Projects</a>
+      <a href="./work.html">Work</a>
+      <a href="./process.html">Process</a>
+      <a class="nav-cta" href="./contact.html">Enquire</a>
+    </nav>
 
-  <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">☰</button>
+  </div>
 </header>
 
-<main id="top">
+<main>
 
+<!-- HERO -->
 <section class="hero">
   <canvas id="heroCanvas"></canvas>
 
   <div class="hero-content">
-    <div class="hero-kicker">
-      Ranchi, Jharkhand / Architecture + Execution Studio
+    <div class="hero-eyebrow reveal">
+      <span class="line"></span>
+      <span class="label label-accent">Ranchi, Jharkhand — Studio 2026</span>
     </div>
 
-    <h1>
+    <h1 class="hero-title reveal">
       Spaces with<br>
-      purpose.<br>
-      <span>Built to last.</span>
+      purpose,<br>
+      <em>built to last.</em>
     </h1>
 
     <div class="hero-bottom">
-      <p class="hero-copy">
-        We shape thoughtful spaces through architecture, interior design,
-        3D visualization and considered execution — from the first line
-        on paper to the final detail.
+      <p class="hero-copy reveal">
+        An architecture and execution studio shaping thoughtful
+        environments — from first drawings and 3D visualization
+        to the final built detail.
       </p>
 
-      <div class="hero-actions">
-        <a class="btn btn-fill" href="./services.html">Explore our expertise ↗</a>
-        <a class="btn" href="./contact.html">Discuss your project ↗</a>
+      <div class="hero-actions reveal">
+        <a class="btn btn-fill" href="./services.html">Our expertise</a>
+        <a class="btn" href="./contact.html">Start a project</a>
       </div>
     </div>
   </div>
 
-  <div class="hero-scroll">SCROLL TO EXPLORE</div>
-  <div class="hero-index">CRAFT / 001 — STUDIO</div>
+  <div class="hero-scroll">
+    <span class="bar"></span>
+    <span>Scroll</span>
+  </div>
+  <div class="hero-meta">
+    <span>01 — Architecture</span>
+    <span>02 — Interiors</span>
+    <span>03 — Execution</span>
+  </div>
 </section>
 
-<section class="intro" id="studio">
+<!-- STUDIO -->
+<section class="section intro" id="studio">
   <div class="wrap">
-    <div class="intro-grid">
-      <div class="intro-aside reveal">
-        <span class="eyebrow">01 / The studio</span>
+    <div class="section-head">
+      <div class="left reveal">
+        <span class="label">01 / Studio</span>
+        <span class="num">A</span>
+      </div>
+      <h2 class="section-title reveal">
+        Good architecture is not just seen.<br>
+        It is <em>experienced.</em>
+      </h2>
+    </div>
+
+    <div class="intro-body">
+      <div class="reveal">
         <p>
-          Independent thinking. Practical planning.
-          A clear point of view on every space we shape.
+          CRAFT INFRA &amp; DESIGN is an architecture, interior and
+          execution studio based in Ranchi, Jharkhand. The practice
+          works across the full arc of a project — planning, drawing,
+          3D visualization and on-site delivery.
+        </p>
+        <p>
+          Led by Er. Saif Ali, the studio treats every project as a
+          design problem first: light, proportion, material and
+          circulation, before it becomes a construction exercise.
         </p>
       </div>
 
-      <div class="reveal">
-        <h2>
-          Good architecture is not just seen.
-          It is <em>experienced.</em>
-        </h2>
-
-        <div class="intro-foot">
-          <span>CRAFT INFRA &amp; DESIGN</span>
-          <span>RANCHI, INDIA</span>
-          <span>DESIGN / DETAIL / DELIVERY</span>
+      <div class="intro-facts reveal">
+        <div class="fact">
+          <span class="k">Principal</span>
+          <span class="v">Er. Saif Ali</span>
+        </div>
+        <div class="fact">
+          <span class="k">Studio</span>
+          <span class="v">Ranchi, Jharkhand</span>
+        </div>
+        <div class="fact">
+          <span class="k">Practice</span>
+          <span class="v">Design + Execution</span>
+        </div>
+        <div class="fact">
+          <span class="k">Focus</span>
+          <span class="v">Residential · Commercial</span>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="feature" id="project">
+<!-- SELECTED WORK -->
+<section class="section" id="work">
   <div class="wrap">
-    <div class="feature-frame reveal">
+    <div class="section-head">
+      <div class="left reveal">
+        <span class="label">02 / Visual language</span>
+        <span class="num">B</span>
+      </div>
+      <h2 class="section-title reveal">
+        A studied eye for form,<br>
+        light and <em>material.</em>
+      </h2>
+    </div>
+
+    <div class="work-frame reveal">
       <img src="./IMG-20261110-WA0000.jpg" alt="Architectural visualization">
-
-      <span class="feature-tag">Studio work / 001</span>
-
-      <div class="feature-caption">
-        <div>
-          <span class="eyebrow">Selected visual work</span>
-          <h2>Form meets<br>feeling.</h2>
-        </div>
-
+      <div class="work-caption">
+        <h3>Representative<br>studio work.</h3>
         <p>
-          A look at the studio's visual language — how spaces are shaped
-          through light, material and detail before they are built.
+          A look at the studio's visual direction — how spaces are
+          imagined through light, material and architectural detail.
         </p>
       </div>
     </div>
 
-    <p style="font:9px var(--mono);color:#85877f;margin-top:13px">
-      REPRESENTATIVE VISUAL DIRECTION — STUDIO WORK.
-    </p>
+    <div class="work-meta">
+      <span>STUDIO IMAGERY — VISUAL DIRECTION</span>
+      <span>NOT A COMMISSIONED PROJECT</span>
+    </div>
   </div>
 </section>
 
-<section class="services" id="services">
+<!-- SERVICES -->
+<section class="section services" id="services">
   <div class="wrap">
-
-    <div class="services-head">
-      <div class="reveal">
-        <span class="eyebrow">02 / What we do</span>
-        <h2>One vision.<br>Every discipline.</h2>
+    <div class="section-head">
+      <div class="left reveal">
+        <span class="label">03 / Expertise</span>
+        <span class="num">C</span>
       </div>
-
-      <p class="reveal">
-        From early-stage ideas to on-site execution,
-        each discipline works toward one coherent outcome.
-      </p>
+      <h2 class="section-title reveal">
+        Six disciplines,<br>
+        <em>one studio.</em>
+      </h2>
     </div>
 
     <div class="service-list">
-
       <a class="service-row reveal" href="./services.html">
-        <span class="number">01</span>
+        <span class="num">01</span>
         <h3>Architecture &amp; Planning</h3>
-        <p>Concepts, layouts, drawings and spatial planning.</p>
-        <span class="arrow">↗</span>
+        <p>Concept, layout, drawings and spatial planning — the design direction is set here.</p>
+        <span class="arrow">→</span>
       </a>
-
       <a class="service-row reveal" href="./services.html">
-        <span class="number">02</span>
+        <span class="num">02</span>
         <h3>Interior &amp; Exterior Design</h3>
-        <p>Materials, finishes, lighting and elevations.</p>
-        <span class="arrow">↗</span>
+        <p>Material palettes, lighting, furniture layout and façade detail as one language.</p>
+        <span class="arrow">→</span>
       </a>
-
       <a class="service-row reveal" href="./services.html">
-        <span class="number">03</span>
+        <span class="num">03</span>
         <h3>3D Elevation &amp; Visualization</h3>
-        <p>Detailed models and architectural presentation.</p>
-        <span class="arrow">↗</span>
+        <p>Realistic presentation of elevations, interiors and massing before execution.</p>
+        <span class="arrow">→</span>
       </a>
-
       <a class="service-row reveal" href="./services.html">
-        <span class="number">04</span>
+        <span class="num">04</span>
         <h3>Construction &amp; Execution</h3>
-        <p>Coordinated implementation and site delivery.</p>
-        <span class="arrow">↗</span>
+        <p>On-site delivery with structural coordination, material procurement and supervision.</p>
+        <span class="arrow">→</span>
       </a>
-
       <a class="service-row reveal" href="./services.html">
-        <span class="number">05</span>
+        <span class="num">05</span>
         <h3>Renovation &amp; Remodeling</h3>
-        <p>Reworking spaces with clarity and purpose.</p>
-        <span class="arrow">↗</span>
+        <p>Reworking existing spaces — layout, façade, interiors, with minimal disruption.</p>
+        <span class="arrow">→</span>
       </a>
-
       <a class="service-row reveal" href="./services.html">
-        <span class="number">06</span>
+        <span class="num">06</span>
         <h3>Turnkey Projects</h3>
-        <p>Integrated design and project execution.</p>
-        <span class="arrow">↗</span>
+        <p>Single-point responsibility from concept to handover under one studio.</p>
+        <span class="arrow">→</span>
       </a>
-
     </div>
   </div>
 </section>
 
-<section class="method" id="process">
+<!-- PROCESS -->
+<section class="section" id="process">
   <div class="wrap">
-
-    <div class="method-head">
-      <div class="reveal">
-        <span class="eyebrow">03 / Our approach</span>
-        <h2>From first thought<br>to final form.</h2>
+    <div class="section-head">
+      <div class="left reveal">
+        <span class="label">04 / Process</span>
+        <span class="num">D</span>
       </div>
-
-      <p class="reveal">
-        A considered process keeps the design intent clear
-        while practical decisions move the project forward.
-      </p>
+      <h2 class="section-title reveal">
+        From first thought<br>
+        to <em>final form.</em>
+      </h2>
     </div>
 
-    <div class="steps">
-
+    <div class="process-list">
       <article class="step reveal">
-        <span class="number">01 / DISCOVER</span>
+        <span class="num">01 / Discover</span>
         <h3>Understand</h3>
-        <p>Brief, site context, priorities and the way the space needs to work.</p>
+        <p>Brief, site context, priorities and how the space needs to work.</p>
       </article>
-
       <article class="step reveal">
-        <span class="number">02 / DESIGN</span>
+        <span class="num">02 / Design</span>
         <h3>Develop</h3>
         <p>Planning, drawings, material direction and design coordination.</p>
       </article>
-
       <article class="step reveal">
-        <span class="number">03 / VISUALIZE</span>
+        <span class="num">03 / Visualize</span>
         <h3>Experience</h3>
-        <p>3D views and detail studies to communicate the design intent.</p>
+        <p>3D views and detail studies to communicate design intent.</p>
       </article>
-
       <article class="step reveal">
-        <span class="number">04 / DELIVER</span>
+        <span class="num">04 / Deliver</span>
         <h3>Execute</h3>
         <p>Implementation, coordination and attention to the final details.</p>
       </article>
-
     </div>
   </div>
 </section>
 
+<!-- STATEMENT -->
 <section class="statement">
-  <div class="wrap statement-inner">
-    <div class="reveal">
-      <span class="eyebrow">A better built environment</span>
-      <h2>Make room for ideas.<br><em>Make them real.</em></h2>
-    </div>
-
-    <a class="btn btn-fill reveal" href="./contact.html">
-      Start a conversation ↗
-    </a>
+  <div class="wrap">
+    <span class="label reveal">A better built environment</span>
+    <h2 class="reveal">
+      Make room for ideas.<br>
+      <em>Make them real.</em>
+    </h2>
   </div>
 </section>
 
-<section class="contact" id="contact">
-  <div class="wrap contact-grid">
-
-    <div class="reveal">
-      <span class="eyebrow">04 / Get in touch</span>
-      <h2>Have a space<br>in <em>mind?</em></h2>
-
-      <p class="contact-copy">
-        Tell us what you are planning. Share your brief,
-        site details or early ideas and start a conversation
-        with CRAFT INFRA &amp; DESIGN.
-      </p>
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="left reveal">
+        <span class="label">05 / Contact</span>
+        <span class="num">E</span>
+      </div>
+      <h2 class="section-title reveal">
+        Have a space<br>
+        in <em>mind?</em>
+      </h2>
     </div>
 
-    <div class="contact-links reveal">
+    <div class="contact-grid">
+      <p class="contact-copy reveal">
+        Tell us what you are planning. Share your brief, site details
+        or early ideas — and start a conversation with
+        CRAFT INFRA &amp; DESIGN.
+      </p>
 
-      <a class="contact-link" href="mailto:craftinfradesign.rmc@gmail.com">
-        <span>Email</span>
-        <span>craftinfradesign.rmc@gmail.com ↗</span>
-      </a>
-
-      <a class="contact-link" href="tel:+918521579125">
-        <span>Call</span>
-        <span>+91 85215 79125 ↗</span>
-      </a>
-
-      <a class="contact-link" href="https://www.instagram.com/craftinfra.ranchi/" target="_blank" rel="noopener">
-        <span>Instagram</span>
-        <span>@craftinfra.ranchi ↗</span>
-      </a>
-
-      <div class="contact-link">
-        <span>Studio</span>
-        <span>Ranchi, Jharkhand, India</span>
+      <div class="contact-links reveal">
+        <a class="contact-link" href="mailto:craftinfradesign.rmc@gmail.com">
+          <span class="k">Email</span>
+          <span class="v">craftinfradesign.rmc@gmail.com</span>
+          <span class="arrow">→</span>
+        </a>
+        <a class="contact-link" href="tel:+918521579125">
+          <span class="k">Call</span>
+          <span class="v">+91 85215 79125</span>
+          <span class="arrow">→</span>
+        </a>
+        <a class="contact-link" href="https://www.instagram.com/craftinfra.ranchi/" target="_blank" rel="noopener">
+          <span class="k">Instagram</span>
+          <span class="v">@craftinfra.ranchi</span>
+          <span class="arrow">→</span>
+        </a>
+        <div class="contact-link">
+          <span class="k">Studio</span>
+          <span class="v">Ranchi, Jharkhand</span>
+          <span class="arrow"></span>
+        </div>
       </div>
-
     </div>
   </div>
 </section>
@@ -877,145 +960,162 @@ footer{
 
 <footer>
   <div class="wrap">
-
     <div class="footer-top">
       <div class="footer-brand">
-        <strong>CRAFT<span style="color:var(--accent)">.</span></strong>
-        <p>INFRA &amp; DESIGN — RANCHI, INDIA</p>
+        <strong>CRAFT</strong>
+        <p>Infra &amp; Design<br>Ranchi, Jharkhand — India</p>
       </div>
 
-      <nav class="footer-nav">
+      <div class="footer-col">
+        <h4>Navigate</h4>
         <a href="./about.html">Studio</a>
         <a href="./services.html">Expertise</a>
         <a href="./projects.html">Projects</a>
         <a href="./work.html">Work</a>
         <a href="./process.html">Process</a>
         <a href="./contact.html">Contact</a>
-      </nav>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="tel:+918521579125">+91 85215 79125</a>
+        <a href="mailto:craftinfradesign.rmc@gmail.com">craftinfradesign.rmc@gmail.com</a>
+        <a href="https://www.instagram.com/craftinfra.ranchi/" target="_blank" rel="noopener">@craftinfra.ranchi</a>
+        <span>Er. Saif Ali</span>
+      </div>
     </div>
 
     <div class="footer-bottom">
       <span>© 2026 CRAFT INFRA &amp; DESIGN</span>
-      <span>Architecture / Interiors / Visualization / Execution</span>
-      <span>Er. Saif Ali</span>
+      <span>Architecture · Interiors · Visualization · Execution</span>
     </div>
-
   </div>
 </footer>
 
 <script>
-/* ============ MOBILE MENU ============ */
-const menuBtn = document.getElementById('menuBtn');
-const navlinks = document.getElementById('navlinks');
+/* NAV SCROLL STATE */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+}, { passive: true });
 
+/* MOBILE MENU */
+const menuBtn = document.getElementById('menuBtn');
+const navLinks = document.getElementById('navLinks');
 menuBtn.addEventListener('click', () => {
-  const open = navlinks.classList.toggle('open');
+  const open = navLinks.classList.toggle('open');
   menuBtn.setAttribute('aria-expanded', String(open));
   menuBtn.textContent = open ? '×' : '☰';
 });
-
-navlinks.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => {
-    navlinks.classList.remove('open');
+navLinks.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
     menuBtn.setAttribute('aria-expanded', 'false');
     menuBtn.textContent = '☰';
   });
 });
 
-/* ============ REVEAL ON SCROLL ============ */
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      observer.unobserve(entry.target);
+/* REVEAL ON SCROLL */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      io.unobserve(e.target);
     }
   });
 }, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-document.querySelectorAll('.reveal').forEach(element => {
-  observer.observe(element);
-});
+/* LENIS SMOOTH SCROLL */
+if (typeof Lenis !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const lenis = new Lenis({
+    duration: 1.15,
+    easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    smoothWheel: true
+  });
+  function raf(time) {
+    lenis.raf(time);
+    requestAnimationFrame(raf);
+  }
+  requestAnimationFrame(raf);
+}
 
-/* ============ NAV BACKGROUND ON SCROLL ============ */
-const nav = document.querySelector('.nav');
-window.addEventListener('scroll', () => {
-  nav.style.background = window.scrollY > 40
-    ? 'rgba(15,19,16,.91)'
-    : 'rgba(15,19,16,.73)';
-}, { passive: true });
-
-/* ============ THREE.JS REACTIVE HERO ============ */
+/* THREE.JS REACTIVE HERO */
 (function initHeroScene() {
-  const canvas = document.getElementById("heroCanvas");
-  if (!canvas || typeof THREE === "undefined") return;
+  const canvas = document.getElementById('heroCanvas');
+  if (!canvas || typeof THREE === 'undefined') return;
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
-  camera.position.set(0, 0.5, 7);
+  const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 100);
+  camera.position.set(0, 0.6, 7.2);
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-  renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+  renderer.setSize(window.innerWidth, window.innerHeight);
 
-  scene.add(new THREE.AmbientLight(0xffffff, 0.35));
-  const dir = new THREE.DirectionalLight(0xffffff, 0.9);
-  dir.position.set(4, 6, 4);
+  scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+  const dir = new THREE.DirectionalLight(0xffffff, 0.85);
+  dir.position.set(4, 6, 5);
   scene.add(dir);
-  const pt = new THREE.PointLight(0xc39a6b, 0.6);
+  const pt = new THREE.PointLight(0x8a5a3b, 0.5);
   pt.position.set(-4, 2, -3);
   scene.add(pt);
 
   const group = new THREE.Group();
   scene.add(group);
 
-  const matDark = new THREE.MeshStandardMaterial({ color: 0x1a1a1a, roughness: 0.85, metalness: 0.1 });
-  const matMid = new THREE.MeshStandardMaterial({ color: 0x222222, roughness: 0.8, metalness: 0.15 });
-  const matDarker = new THREE.MeshStandardMaterial({ color: 0x151515, roughness: 0.9, metalness: 0.1 });
+  const mat1 = new THREE.MeshStandardMaterial({ color: 0x2b3a30, roughness: 0.85, metalness: 0.05 });
+  const mat2 = new THREE.MeshStandardMaterial({ color: 0x3a4a3e, roughness: 0.8, metalness: 0.08 });
+  const mat3 = new THREE.MeshStandardMaterial({ color: 0x1c2a22, roughness: 0.9, metalness: 0.05 });
 
-  const b1 = new THREE.Mesh(new THREE.BoxGeometry(1.4, 2.6, 1.4), matDark);
-  b1.position.set(-1.6, 0.2, 0);
+  const b1 = new THREE.Mesh(new THREE.BoxGeometry(1.4, 2.6, 1.4), mat1);
+  b1.position.set(-1.7, 0.2, 0);
   group.add(b1);
 
-  const b2 = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.8, 1.1), matMid);
+  const b2 = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.8, 1.1), mat2);
   b2.position.set(0.2, -0.4, 0.8);
   group.add(b2);
 
-  const b3 = new THREE.Mesh(new THREE.BoxGeometry(0.9, 3.2, 0.9), matDarker);
-  b3.position.set(1.5, 0.6, -0.4);
+  const b3 = new THREE.Mesh(new THREE.BoxGeometry(0.9, 3.2, 0.9), mat3);
+  b3.position.set(1.6, 0.6, -0.4);
   group.add(b3);
 
   for (let i = 0; i < 3; i++) {
     const plane = new THREE.Mesh(
-      new THREE.PlaneGeometry(8, 8),
-      new THREE.MeshBasicMaterial({ color: 0xc39a6b, transparent: true, opacity: 0.04 })
+      new THREE.PlaneGeometry(9, 9),
+      new THREE.MeshBasicMaterial({ color: 0x8a5a3b, transparent: true, opacity: 0.05 })
     );
     plane.rotation.x = -Math.PI / 2;
     plane.position.y = -1.8 + i * 0.05;
     group.add(plane);
   }
 
-  const lineMat = new THREE.LineBasicMaterial({ color: 0xc39a6b, transparent: true, opacity: 0.35 });
-  const lineGeo = new THREE.BufferGeometry().setFromPoints([
-    new THREE.Vector3(-3, -1.8, -2),
-    new THREE.Vector3(3, -1.8, -2),
-  ]);
-  group.add(new THREE.Line(lineGeo, lineMat));
+  const lineMat = new THREE.LineBasicMaterial({ color: 0x8a5a3b, transparent: true, opacity: 0.35 });
+  group.add(new THREE.Line(
+    new THREE.BufferGeometry().setFromPoints([
+      new THREE.Vector3(-3.2, -1.8, -2),
+      new THREE.Vector3(3.2, -1.8, -2)
+    ]),
+    lineMat
+  ));
 
-  const lineMat2 = new THREE.LineBasicMaterial({ color: 0xc39a6b, transparent: true, opacity: 0.2 });
-  const lineGeo2 = new THREE.BufferGeometry().setFromPoints([
-    new THREE.Vector3(-3, 2.4, 0),
-    new THREE.Vector3(3, 2.4, 0),
-  ]);
-  group.add(new THREE.Line(lineGeo2, lineMat2));
+  const lineMat2 = new THREE.LineBasicMaterial({ color: 0x8a5a3b, transparent: true, opacity: 0.2 });
+  group.add(new THREE.Line(
+    new THREE.BufferGeometry().setFromPoints([
+      new THREE.Vector3(-3.2, 2.4, 0),
+      new THREE.Vector3(3.2, 2.4, 0)
+    ]),
+    lineMat2
+  ));
 
   const mouse = { x: 0, y: 0 };
   let scrollProgress = 0;
 
-  window.addEventListener("mousemove", (e) => {
+  window.addEventListener('mousemove', e => {
     mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
     mouse.y = (e.clientY / window.innerHeight) * 2 - 1;
   });
-  window.addEventListener("scroll", () => {
+  window.addEventListener('scroll', () => {
     scrollProgress = window.scrollY / window.innerHeight;
   }, { passive: true });
 
@@ -1029,7 +1129,7 @@ window.addEventListener('scroll', () => {
   }
   animate();
 
-  window.addEventListener("resize", () => {
+  window.addEventListener('resize', () => {
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
     renderer.setSize(window.innerWidth, window.innerHeight);
