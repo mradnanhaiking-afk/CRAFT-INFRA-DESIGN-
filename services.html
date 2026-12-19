@@ -11,6 +11,12 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
   <link rel="stylesheet" href="./assets/style.css" />
+  <style>
+    .service-project-image{display:block;width:min(100%,420px);height:190px;object-fit:cover;margin:20px 0 22px;border:1px solid rgba(189,161,122,.28);filter:brightness(.84) saturate(.78);transition:filter .35s,transform .5s}
+    .service-block:hover .service-project-image{filter:brightness(1) saturate(1);transform:translateY(-3px)}
+    @media(max-width:700px){.service-project-image{height:170px}}
+  </style>
+
 </head>
 <body>
   <header class="nav" id="nav">
@@ -42,6 +48,7 @@
       <div class="service-block reveal">
         <span class="num">01</span>
         <h2>Architecture & Planning</h2>
+          <img class="service-project-image" src="./IMG-20261110-WA0001.jpg" alt="Architectural design project" loading="lazy" />
         <div>
           <p>Concept development, site study, planning drawings, and coordination for approvals. The design direction is set here — massing, orientation, light, and circulation.</p>
           <a href="./contact.html" class="service-link">Discuss this service →</a>
@@ -50,6 +57,7 @@
       <div class="service-block reveal">
         <span class="num">02</span>
         <h2>Interior & Exterior Design</h2>
+          <img class="service-project-image" src="./IMG-20261110-WA0002.jpg" alt="Interior design project" loading="lazy" />
         <div>
           <p>Material palettes, lighting design, furniture layout, and façade detail. Interior and exterior are treated as one continuous language, not separate packages.</p>
           <a href="./contact.html" class="service-link">Discuss this service →</a>
@@ -58,6 +66,7 @@
       <div class="service-block reveal">
         <span class="num">03</span>
         <h2>3D Elevation & Visualization</h2>
+          <img class="service-project-image" src="./IMG-20261109-WA0004.jpg" alt="3D visualization and elevation" loading="lazy" />
         <div>
           <p>Realistic 3D presentation of elevations, interiors, and massing — so the building can be seen and evaluated before execution begins.</p>
           <a href="./contact.html" class="service-link">Discuss this service →</a>
@@ -66,6 +75,7 @@
       <div class="service-block reveal">
         <span class="num">04</span>
         <h2>Construction & Execution</h2>
+          <img class="service-project-image" src="./file_00000000c7a88211903240506bc1a716.png" alt="Construction site" loading="lazy" />
         <div>
           <p>On-site delivery with structural coordination, material procurement, and supervision — keeping the built result aligned with the design intent.</p>
           <a href="./contact.html" class="service-link">Discuss this service →</a>
@@ -74,6 +84,7 @@
       <div class="service-block reveal">
         <span class="num">05</span>
         <h2>Renovation & Remodeling</h2>
+          <img class="service-project-image" src="./IMG-20261110-WA0000.jpg" alt="Renovation and remodeling project" loading="lazy" />
         <div>
           <p>Reworking existing spaces — layout changes, structural upgrades, façade refresh, and interior remodelling with minimal disruption.</p>
           <a href="./contact.html" class="service-link">Discuss this service →</a>
