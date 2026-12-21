@@ -131,6 +131,80 @@ section.content{padding:75px 7%}.section-intro{grid-template-columns:1fr;gap:22p
 <link rel="icon" type="image/png" href="./assets/Craft_Emblem_Circle.png">
 <link rel="apple-touch-icon" href="./assets/Craft_Emblem_Circle.png">
   <link rel="stylesheet" href="./assets/mobile-responsive.css">
+<style>
+/* Services page: mobile layout for the "One vision. Multiple disciplines." section */
+@media (max-width:650px) {
+  #our-services .section-intro {
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:18px;
+    margin-bottom:34px;
+    align-items:start;
+  }
+  #our-services .section-intro > div,
+  #our-services .section-intro p { min-width:0; width:100%; }
+  #our-services .section-intro .section-title {
+    max-width:100%;
+    font-size:clamp(37px,10.2vw,48px);
+    line-height:1.08;
+    letter-spacing:-.6px;
+    overflow-wrap:normal;
+  }
+  #our-services .section-intro p {
+    max-width:100%;
+    font-size:12px;
+    line-height:1.85;
+  }
+  #our-services .service-item {
+    display:grid;
+    grid-template-columns:30px minmax(0,1fr);
+    gap:12px;
+    align-items:start;
+    padding:25px 0;
+  }
+  #our-services .service-number {
+    grid-column:1;
+    grid-row:1;
+    padding-top:3px;
+    font-size:13px;
+  }
+  #our-services .service-copy {
+    grid-column:2;
+    grid-row:1;
+    min-width:0;
+  }
+  #our-services .service-copy h2 {
+    font-size:clamp(24px,7vw,30px);
+    line-height:1.18;
+    overflow-wrap:normal;
+  }
+  #our-services .service-copy p {
+    max-width:100%;
+    font-size:11px;
+    line-height:1.8;
+  }
+  #our-services .service-visual {
+    grid-column:2;
+    grid-row:2;
+    width:100%;
+    height:clamp(165px,52vw,220px);
+    min-width:0;
+    margin-top:5px;
+  }
+}
+@media (max-width:380px) {
+  #our-services .service-item {
+    grid-template-columns:26px minmax(0,1fr);
+    gap:9px;
+  }
+  #our-services .section-intro .section-title {
+    font-size:clamp(35px,10vw,40px);
+  }
+  #our-services .service-copy h2 {
+    font-size:24px;
+  }
+}
+</style>
 </head>
 <body>
 <div class="site-grid"></div><div class="background-line"></div>
