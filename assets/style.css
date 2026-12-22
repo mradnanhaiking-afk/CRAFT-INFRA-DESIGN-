@@ -601,3 +601,11 @@ body::before {
   color: var(--ink);
 }
 .contact-info .item a:hover { color: var(--accent); }
+
+
+/* Reveal fallback for the Work page */
+.reveal { transition: opacity .7s ease; }
+.reveal.visible { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1 !important; transition: none !important; }
+}
