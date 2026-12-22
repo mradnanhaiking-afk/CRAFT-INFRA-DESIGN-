@@ -1266,5 +1266,27 @@ document.getElementById("year").textContent =
   new Date().getFullYear();
 </script>
 
+
+<style>
+/* About page founder portrait: preserve the complete head on narrow screens. */
+@media (max-width: 600px) {
+  .founder-image {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    aspect-ratio: 4 / 5 !important;
+    background: #101210;
+  }
+  .founder-image img {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+    object-position: center top !important;
+    transform: none !important;
+  }
+}
+</style>
+
 </body>
 </html>
