@@ -1288,5 +1288,32 @@ document.getElementById("year").textContent =
 }
 </style>
 
+
+<style>
+/* About hero: align the founder portrait to the top so the head is not cropped. */
+.page-hero .hero-image {
+  background: #101210;
+}
+.page-hero .hero-image img {
+  object-fit: cover !important;
+  object-position: center 12% !important;
+  transform: none !important;
+}
+@media (max-width: 950px) {
+  .page-hero .hero-image img {
+    object-position: center 8% !important;
+  }
+}
+@media (max-width: 600px) {
+  .page-hero .hero-image {
+    height: 48% !important;
+    min-height: 0;
+  }
+  .page-hero .hero-image img {
+    object-position: center 5% !important;
+  }
+}
+</style>
+
 </body>
 </html>
